@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-28",
+  "version": "0.1.19-beta.1",
+  "release_url": "https://github.com/MikaPST/filewarden/releases/tag/v0.1.19-beta.1",
+  "prerelease": true,
+  "draft": false,
+  "published_archive": {
+    "tag": "v0.1.19-beta.1",
+    "commit": "ecaade2e2a2190fc4cc2d4f53d3e412463912963",
+    "sha256": "29dacec4d6f910670c6cca41d38bd957800d2af939cda6688f6f3fb847ed2415",
+    "bytes": 4466679,
+    "files": 376,
+    "all_members_match_tag": true,
+    "published_checksum_matches": true,
+    "svg_files": 71
+  },
+  "main_checks": {
+    "run": 46172981654,
+    "jobs": 21,
+    "result": "success"
+  },
+  "tag_checks_and_publication": {
+    "run": 46173467467,
+    "attempt": 2,
+    "jobs": 22,
+    "result": "success",
+    "first_attempt": "WP-CLI installation failed on several runners before plugin tests; failed jobs rerun without changing the tag"
+  },
+  "github_php_versions": [
+    "8.2",
+    "8.3",
+    "8.4"
+  ],
+  "github_wordpress": [
+    "6.8",
+    "latest"
+  ],
+  "upgrade_sources": [
+    "0.1.11-dev",
+    "0.1.12-dev",
+    "0.1.13-dev",
+    "0.1.14-dev",
+    "0.1.15-dev",
+    "0.1.16-dev",
+    "0.1.17-dev",
+    "0.1.19-alpha.1"
+  ],
+  "sql_fix": "Empty optional audit date bounds use NULLIF, compatible with strict MySQL; populated inclusive bounds and existing access checks preserved",
+  "local_publication_rechecks": {
+    "version": "0.1.19-beta.1",
+    "publication_candidate_commit": "ecaade2e2a2190fc4cc2d4f53d3e412463912963",
+    "local_zip_sha256": "be4b148c38e96d1083fb9cbc0b89ba4375987c36c156957e7d1adef9f106450f",
+    "local_zip_bytes": 4466851,
+    "files": 376,
+    "all_members_match_sources": true,
+    "changes_from_owner_tested_zip": [
+      "filewarden/README.md",
+      "filewarden/docs/releases/v0.1.19-beta.1.md",
+      "filewarden/includes/AuditHistory.php"
+    ],
+    "strict_mysql_fix": "NULLIF on empty date bounds; same fixed predicates and parameters",
+    "local_targeted_sql_with_empty_and_inclusive_dates": "passed",
+    "local_phpunit": {
+      "tests": 122,
+      "assertions": 436
+    },
+    "local_phpcs": "passed",
+    "plugin_check_220_cli": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "remote_ui_performance": "indeterminate as documented; not treated as passed"
+  },
+  "historical_owner_candidate_report": "docs/validation/v0.1.19-beta.1-local.json",
+  "remote_pcp_performance_ui": "indeterminate: HTTP 400/body 0 on enqueued_scripts_size; matching upstream #1445 documented, not treated as passed",
+  "wordpress_org_submission": false,
+  "local_services": "test HTTP server and disposable database stopped; fixtures preserved"
+}
