@@ -1,0 +1,51 @@
+"""Check current release metadata and local documentation links, including ZIPs."""
+import argparse
+import posixpath
+import re
+import zipfile
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDES = ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md',
+          'docs/setup.md', 'docs/deployment.md', 'docs/backup.md',
+          'docs/checklist-stable.md', 'docs/architecture.md', 'docs/permissions.md',
+          'docs/security.md', 'docs/roadmap.md', 'docs/testing.md',
+          'docs/languages.md', 'docs/specifications/requirements.md']
+
+
+def verify(read, exists):
+    entry = read('filewarden.php')
+    version = re.search(r'^ \* Version: (\S+)', entry, re.M)[1]
+    assert f"define( 'FILEWARDEN_VERSION', '{version}' );" in entry
+    readme = read('readme.txt')
+    assert re.search(r'^Stable tag: (\S+)', readme, re.M)[1] == version
+    for label in ('Requires at least', 'Requires PHP'):
+        assert re.search(r'^ \* ' + label + r': (\S+)', entry, re.M)[1] == re.search(r'^' + label + r': (\S+)', readme, re.M)[1]
+    guides = GUIDES + [f'docs/releases/v{version}.md']
+    for guide in guides:
+        contents = read(guide)
+        for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', contents):
+            target = target.strip().strip('<>')
+            url = urlsplit(target)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(guide), unquote(url.path)))
+            assert not resolved.startswith('../') and not resolved.startswith('/'), (guide, target)
+            assert exists(resolved), f'Broken local link: {guide} -> {target}'
+    return version, len(guides)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--archive', type=Path)
+    args = parser.parse_args()
+    if args.archive:
+        with zipfile.ZipFile(args.archive) as package:
+            names = set(package.namelist())
+            assert all(n.startswith('filewarden/') for n in names)
+            assert not any('/site/' in n or '/.tools/' in n or '/docs/history/' in n for n in names)
+            version, count = verify(lambda p: package.read('filewarden/' + p).decode('utf-8-sig'), lambda p: 'filewarden/' + p in names)
+    else:
+        version, count = verify(lambda p: (ROOT / p).read_text(encoding='utf-8-sig'), lambda p: (ROOT / p).is_file())
+    print(f'{version}: metadata and local links verified in {count} current guides.')

@@ -3,7 +3,7 @@
 ## Mission and status
 FileWarden is a **free, open-source WordPress document-management plugin** licensed **GPL-2.0-or-later**. Prioritize secure private document storage, strict inherited access control, reliable auditability, accessibility, and maintainability.
 
-**Current status: Beta preview, owner preproduction accepted and approved for GitHub publication after checks. Read SUIVI.md for the current implementation, test evidence, pending work and release approval. Never describe the plugin as production-ready or safe for confidential files without deployment acceptance. Single-site WordPress only.**
+**Current status: 1.0.0-rc.1 GitHub prerelease publication explicitly approved by the owner on 29 November 2026; repository/readme and public validation report refresh also approved. Public baseline: 0.1.19-beta.1. The owner approved the embedded Office SVG/WDP compatibility fix on 29 November 2026. Read SUIVI.md for the current implementation, test evidence, pending work and release approval. Never describe the plugin as production-ready or safe for confidential files without deployment acceptance. Single-site WordPress only.**
 
 ## Source of truth and workflow
 Read `SUIVI.md` first for the current batch, remaining work, evidence and owner approvals. Check Git state before relying on that snapshot. The owner requires a consolidated request summary and explicit agreement before coding each new batch, plus separate explicit approval before publishing its release/tag. Keep this short status file current; do not reconstruct completed work from the entire chat history when the recorded evidence suffices.
@@ -20,18 +20,18 @@ Before changing code, read:
 Follow documented decisions. If requirements conflict or are incomplete, explain the trade-off and ask for a decision rather than silently redefining behavior. Do not create features beyond the agreed milestone without approval. Keep specifications and documentation aligned with implementation. Communicate with the project owner **in French**; write code identifiers and developer-facing technical comments in clear English.
 
 ## Confirmed functional rules
-- Nested folders, categories, tags, and strict inherited access policies.
+- Nested folders and strict inherited access policies. Categories and tags are future scope.
 - Public, authenticated-user, and WordPress-role access; ordinary users receive the **intersection** of the policies of the document and all ancestor folders.
 - WordPress administrators have global **content read access**, implemented using an explicit capability assigned to administrators by default. This does **not** bypass separate edit, delete, permission-management, or settings capabilities.
 - For V1, viewing/previewing/downloading share one `read` permission. A preview is not DRM and cannot prevent an authorized user from saving content.
 - Permanent logical document URLs, with authorization enforced on **every** request; never expose physical storage paths.
 - Document details open first, with preview and download actions. Preview supports PDF and images, in configurable modal or dedicated-page layouts.
 - Trash retention: **30 days** by default; automatic cleanup, configurable.
-- Same-name upload: warn and offer rename or a new version; version replacement requires edit authorization.
-- Version history is optional; when enabled, retain up to **10 versions** by default, configurable.
+- Exact-content duplicate review offers an independent numbered copy, without replacing the original.
+- File version history and replacement are future scope, with no active default retention setting.
 - Maximum upload size: **50 MB** by default, configurable and bounded by server limits.
 - Audit log retention: **365 days** by default, configurable.
-- Native shortcode, Gutenberg and Elementor integrations; admin and authorized frontend uploads; grid/list/explorer displays.
+- Native shortcode usable in existing WordPress/Elementor shortcode blocks/widgets; admin uploads and grid/list displays. Dedicated editor widgets, delegated frontend uploads and an additional explorer view are future scope.
 - French and English localization.
 - Multiple-file ZIP download and S3/MinIO are **future scope**, not V1.
 
@@ -41,7 +41,7 @@ Follow documented decisions. If requirements conflict or are incomplete, explain
 3. Centralize access decisions in one authorization service. Check authorization server-side for metadata, listings, download, preview, thumbnails, versions, search, and all mutations. Never trust hidden UI controls.
 4. Validate authentication and WordPress capabilities on every privileged operation. Use nonces for CSRF protection where appropriate; **nonces are not authorization**.
 5. Use WordPress database APIs with prepared statements; sanitize inputs, validate schemas, and escape outputs at the appropriate context. Apply least privilege.
-6. Default to the extension/content allowlist and server-side MIME checks. The owner-approved 0.1.16-dev exception is an explicit, confirmed and audited all-format setting: content refused by the strict validator may only become an opaque `application/octet-stream` protected attachment, without inline preview or execution. Preserve size/provenance/path/permission/storage/integrity checks in both modes; never let a browser flag enable this setting. Treat SVG/HTML and active content as unsafe. Handle temporary files and errors safely.
+6. Default to the extension/content allowlist and server-side MIME checks. The owner-approved 0.1.16-dev exception is an explicit, confirmed and audited all-format setting: content refused by the strict validator may only become an opaque `application/octet-stream` protected attachment, without inline preview or execution. Preserve size/provenance/path/permission/storage/integrity checks in both modes; never let a browser flag enable this setting. Treat standalone SVG/HTML and active content as unsafe. The owner-approved RC exception permits only validated static SVG and bounded WDP images inside OOXML media paths; it does not enable standalone imports, generic ZIP SVGs or inline previews. Handle temporary files and errors safely.
 7. For private binary responses, use appropriate cache headers and secure content-disposition/MIME handling. Implement HTTP Range support for PDFs only with correct authorization and boundary validation.
 8. Prevent leaks through direct URLs, public thumbnails, backups, logs, REST responses, error messages, and caches.
 9. Log sensitive actions and access denials without unnecessarily collecting personal data; respect retention settings.
@@ -50,7 +50,7 @@ Follow documented decisions. If requirements conflict or are incomplete, explain
 12. Do not claim absolute security or compatibility that has not been tested.
 
 ## Technical approach
-- Target compatibility (not yet verified): WordPress **6.8+**, PHP **8.2+**, MySQL **8.0+** / MariaDB **10.11+**. Recommend HTTPS and currently supported PHP releases.
+- Compatibility targets; consult version-specific evidence in docs/testing.md rather than assuming every candidate has passed: WordPress **6.8+**, PHP **8.2+**, MySQL **8.0+** / MariaDB **10.11+**. Recommend HTTPS and currently supported PHP releases.
 - Modular PHP services for documents, folders, permissions, storage, audit, and REST/HTTP controllers.
 - Use a versioned REST namespace `filewarden/v1` for metadata and mutations; browser-compatible secure routes for binary content.
 - Use the WordPress table prefix dynamically; migrations must be repeatable and safe.
@@ -116,5 +116,7 @@ This document is the authoritative source for FileWarden's visual identity and d
 6. Summarize files changed, decisions made, remaining risks, and suggested next step.
 7. Ask before destructive changes, dependency overhauls, release publication, or changing agreed requirements.
 
-## First milestone: v0.1.0 secure foundation
-Prioritize activation/bootstrap, schema migrations, storage diagnostics, safe upload/download proof of concept, inherited ACL enforcement, audit events, and security-focused tests. Do **not** build the full visual file manager or announce a stable release before the secure foundation passes its acceptance criteria.
+## Current stage: release candidate preparation
+Freeze functionality except explicitly approved bug fixes. Update current documentation and metadata, preserve historical evidence, validate the exact candidate and record open manual gates. Publishing a GitHub RC/tag or submitting to WordPress.org requires separate owner approval. Leave the unrelated untracked site/ directory untouched.
+
+Historical RC1 snapshot, prior to RC2 security fixes. Do not backport the RC2 transaction changes into this historical tag.

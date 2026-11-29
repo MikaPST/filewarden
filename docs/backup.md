@@ -1,6 +1,6 @@
-# Sauvegarde et migration — 0.1.19-dev
+# Sauvegarde et migration
 
-Candidat local pour préproduction. Aucun compte, mot de passe WordPress, clé de stockage source, chemin physique, état de vérification ou jeton de session n’est importé. Les versions de fichiers et leurs historiques restent hors périmètre.
+Guide courant pour la préparation 1.0.0-rc.1, basé sur le protocole validé de la Bêta. Les résultats RC restent à distinguer des preuves historiques. Aucun compte, mot de passe WordPress, clé de stockage source, chemin physique, état de vérification ou jeton de session n’est importé. Les versions de fichiers et leurs historiques restent hors périmètre.
 
 ## Utilisation
 
@@ -56,7 +56,7 @@ L’export visite les fichiers directement en mémoire bornée avant chiffrement
 
 ## Recette locale et limites de preuve
 
-Voir `docs/validation/v0.1.19-dev-local.json` et les notes du candidat corrigé (les preuves des précédents ZIP restent historiques) pour les commandes, résultats et limites effectivement vérifiés. La migration entre deux WordPress locaux avec préfixes, domaines, clés et IDs différents est indispensable ; un export seul n’est pas une preuve de restauration. La vérification HTTPS du stockage sur l’hébergement réel reste distincte de la recette locale d’un moteur de chiffrement dans une fixture contrôlée.
+Voir le [guide de validation](testing.md), la [liste stable](checklist-stable.md) et les résultats versionnés dans le dépôt source ; les preuves des précédents ZIP restent historiques. La migration entre deux WordPress locaux avec préfixes, domaines, clés et IDs différents est indispensable ; un export seul n’est pas une preuve de restauration. La vérification HTTPS du stockage sur l’hébergement réel reste distincte de la recette locale d’un moteur de chiffrement dans une fixture contrôlée.
 
 ## Descriptions (schéma 9)
 

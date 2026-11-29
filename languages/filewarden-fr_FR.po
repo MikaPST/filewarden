@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: \nLast-Translator: \nLanguage-Team: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPOT-Creation-Date: 2026-11-15T10:29:20+00:00\nPO-Revision-Date: 2026-11-15T10:29:20+00:00\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: FileWarden 1.0.0-rc.1\nReport-Msgid-Bugs-To: https://github.com/MikaPST/filewarden/issues\nPOT-Creation-Date: 2026-11-29 00:00+0000\nPO-Revision-Date: 2026-11-29 00:00+0000\nLast-Translator: Michaël PASTOR\nLanguage-Team: FileWarden contributors\nLanguage: fr_FR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "FileWarden"
 msgstr "FileWarden"
@@ -7,8 +7,8 @@ msgstr "FileWarden"
 msgid "https://filewarden.org"
 msgstr "https://filewarden.org"
 
-msgid "Private document management for WordPress (Beta preview)."
-msgstr "Gestion documentaire privée pour WordPress (version Bêta)."
+msgid "Private document management for WordPress (release candidate)."
+msgstr "Gestion documentaire privée pour WordPress (version candidate)."
 
 msgid "Michaël PASTOR"
 msgstr "Michaël PASTOR"

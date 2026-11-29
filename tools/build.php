@@ -39,6 +39,9 @@ $files[] = 'assets/diagnostic.js';
 $files[] = 'assets/wordpress-tables.js';
 $files[] = 'assets/audit-filters.js';
 $files[] = 'docs/backup.md';
+foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
+    $files[] = $guide;
+}
 $files[] = 'docs/releases/v' . $version . '.md';
 $files[] = 'assets/illustrations/folder-welcome.png';
 $files[] = 'assets/branding/filewarden-logo-512.png';
