@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.18-dev — périmètre validé
 
 Validation du propriétaire et GO de développement reçus le 22 novembre 2026. Développement des sept axes réalisé ; recette locale et contrôle final du ZIP validés le 23 novembre. Livraison locale pour préproduction uniquement, sans publication GitHub.

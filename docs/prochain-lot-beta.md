@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Prochain lot — retour Plugin Check du propriétaire
 
 Rapport reçu le 28 novembre 2026 pendant la préparation de l’Alpha. Généré à 14:43:45 sur la préproduction du propriétaire. GO explicite reçu ensuite pour préparer la Bêta en corrigeant les dix signalements. Candidat : `0.1.19-beta.1`, sans nouvel ajout fonctionnel. Le rapport brut et ses liens d’administration ne sont pas publiés dans le dépôt.

@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.13-dev — publication du correctif validé
 
 Le propriétaire a autorisé le 14 novembre 2026 la publication du candidat **0.1.12-dev.1** sous le numéro **0.1.13-dev**. Le [tableau des dix évolutions](lot-v0.1.12-dev.1.md), ses preuves et son ancienne empreinte restent conservés comme historique.

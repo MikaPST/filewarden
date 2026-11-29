@@ -86,7 +86,7 @@ final class Lifecycle {
 	 * @return array Result metadata.
 	 * @throws \InvalidArgumentException If the request or confirmation is invalid.
 	 * @throws \UnexpectedValueException On name collision.
-	 * @throws \RuntimeException On corrupt copy.
+	 * Copy integrity and transaction failures propagate from their validators.
 	 */
 	public function transfer( $operation, $uuid, $destination, $name, $proof ) {
 		if ( 'copy' === $operation && 0 === $destination ) {
@@ -115,54 +115,63 @@ final class Lifecycle {
 			if ( $repo->duplicate( $destination, $name ) ) {
 				throw new \UnexpectedValueException( 'Duplicate name.' );
 			}
-			$this->service->audit->record( 'document_' . $operation . '_requested', (int) $row['id'] );
-			if ( 'move' === $operation ) {
-				$fields = array(
-					'folder_id' => $destination,
-					'name'      => $name,
-				);
-				if ( 0 === $destination ) {
-					$fields['retained_rules'] = wp_json_encode( $plan['record']['retained_rules'] );
-				}
-				$repo->update_document(
-					(int) $row['id'],
-					$fields
-				);
-			} else {
-				$stream = $this->service->storage->open( $row['storage_key'], (int) $row['size'] );
-				try {
-					$path = stream_get_meta_data( $stream )['uri'];
-					$key  = $this->service->storage->put( $path, (int) $row['size'] );
-				} finally {
-					// phpcs:ignore WordPress.WP.AlternativeFunctions -- Closing deletes the private decrypted temporary file.
-					fclose( $stream );
-				}
-				$verification = $this->service->storage->open( $key, (int) $row['size'] );
-				try {
-					$hash = hash_init( 'sha256' );
-					hash_update_stream( $hash, $verification );
-					if ( ! hash_equals( $row['sha256'], hash_final( $hash ) ) ) {
-						throw new \RuntimeException( 'Copy verification failed.' );
+			$repo->require_transactions();
+			LibraryActions::transaction(
+				function () use ( $operation, &$row, $destination, $name, $repo, $plan, &$key, &$uuid ) {
+					$this->service->audit->record( 'document_' . $operation . '_requested', (int) $row['id'] );
+					if ( 'move' === $operation ) {
+						$fields = array(
+							'folder_id' => $destination,
+							'name'      => $name,
+						);
+						if ( 0 === $destination ) {
+							$fields['retained_rules'] = wp_json_encode( $plan['record']['retained_rules'] );
+						}
+						$repo->update_document(
+							(int) $row['id'],
+							$fields
+						);
+					} else {
+						$stream = $this->service->storage->open( $row['storage_key'], (int) $row['size'] );
+						try {
+							$path = stream_get_meta_data( $stream )['uri'];
+							$key  = $this->service->storage->put( $path, (int) $row['size'] );
+						} finally {
+							// phpcs:ignore WordPress.WP.AlternativeFunctions -- Closing deletes the private decrypted temporary file.
+							fclose( $stream );
+						}
+						$verification = $this->service->storage->open( $key, (int) $row['size'] );
+						try {
+							$hash = hash_init( 'sha256' );
+							hash_update_stream( $hash, $verification );
+							if ( ! hash_equals( $row['sha256'], hash_final( $hash ) ) ) {
+								throw new \RuntimeException( 'Copy verification failed.' );
+							}
+						} finally {
+							// phpcs:ignore WordPress.WP.AlternativeFunctions -- Close private verification stream.
+							fclose( $verification );
+						}
+						unset( $row['id'], $row['created_by'], $row['created_at'] );
+						$row['uuid']        = wp_generate_uuid4();
+						$row['storage_key'] = $key;
+						$row['folder_id']   = $destination;
+						$row['name']        = $name;
+						$row['id']          = $repo->insert( 'documents', $row );
+						$uuid               = $row['uuid'];
 					}
-				} finally {
-					// phpcs:ignore WordPress.WP.AlternativeFunctions -- Close private verification stream.
-					fclose( $verification );
+					$this->service->audit->record( 'document_' . $operation . '_completed', (int) $row['id'] );
 				}
-				unset( $row['id'], $row['created_by'], $row['created_at'] );
-				$row['uuid']        = wp_generate_uuid4();
-				$row['storage_key'] = $key;
-				$row['folder_id']   = $destination;
-				$row['name']        = $name;
-				$row['id']          = $repo->insert( 'documents', $row );
-				$key                = null;
-				$uuid               = $row['uuid'];
-			}
-			$this->service->audit->record( 'document_' . $operation . '_completed', (int) $row['id'] );
+			);
+			$key = null;
 			return $this->service->metadata( $repo->document( $uuid ) );
 		} finally {
 			try {
 				if ( null !== $key ) {
-					$this->service->storage->remove( $key );
+					global $wpdb;
+					$persisted = $repo->document( $uuid, true );
+					if ( ! $wpdb->last_error && ( ! $persisted || $persisted['storage_key'] !== $key ) ) {
+						$this->service->storage->remove( $key );
+					}
 				}
 			} finally {
 				if ( $folder_lock ) {
@@ -215,24 +224,29 @@ final class Lifecycle {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions -- Close verified private stream before restoring metadata.
 				fclose( $stream );
 			}
-			$event = $restore ? 'document_restored' : 'document_trashed';
-			$this->service->audit->record( $event . '_requested', (int) $row['id'] );
-			$fields = array(
-				'trashed_at' => $restore ? null : current_time( 'mysql', true ),
-				'folder_id'  => $folder,
+			$repo->require_transactions();
+			LibraryActions::transaction(
+				function () use ( $restore, $row, $folder, $repo ) {
+					$event = $restore ? 'document_restored' : 'document_trashed';
+					$this->service->audit->record( $event . '_requested', (int) $row['id'] );
+					$fields = array(
+						'trashed_at' => $restore ? null : current_time( 'mysql', true ),
+						'folder_id'  => $folder,
+					);
+					if ( $restore ) {
+						$fields['trash_origin'] = null; }
+					if ( ! $restore ) {
+						$fields['trash_origin'] = wp_json_encode(
+							array(
+								'folder_id' => $folder,
+								'path'      => DocumentCollection::path( $repo, $folder ),
+							)
+						);
+					}
+					$repo->update_document( (int) $row['id'], $fields );
+					$this->service->audit->record( $event, (int) $row['id'] );
+				}
 			);
-			if ( $restore ) {
-				$fields['trash_origin'] = null; }
-			if ( ! $restore ) {
-				$fields['trash_origin'] = wp_json_encode(
-					array(
-						'folder_id' => $folder,
-						'path'      => DocumentCollection::path( $repo, $folder ),
-					)
-				);
-			}
-			$repo->update_document( (int) $row['id'], $fields );
-			$this->service->audit->record( $event, (int) $row['id'] );
 			return $folder;
 		} finally {
 			if ( $folder_lock ) {

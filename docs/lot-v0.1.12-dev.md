@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.12-dev — réalisation et réception
 
 > **Compte rendu historique non conforme au périmètre original.** Le tableau ci-dessous avait repris une numérotation reconstruite et ne prouve pas l’implémentation des dix demandes originales. Il est remplacé par [le compte rendu correctif](lot-v0.1.12-dev.1.md) et la référence fonctionnelle originale. La release déjà publiée reste inchangée.

@@ -316,7 +316,7 @@ final class AdminController {
 			$result = 'Remove subfolders first.' === $error->getMessage() ? 'subfolders' : 'denied';
 		} catch ( \InvalidArgumentException $error ) {
 			$result = match ( $error->getMessage() ) {
-				'Transactional storage required.' => 'transaction',
+				'Transactional storage required.', 'Transactional WordPress options required.' => 'transaction',
 				'Recovery transaction unavailable.', 'Recovery read failed.', 'Recovery write failed.', 'Folder deletion failed.', 'Recovery commit failed.', 'Recovery rules invalid.' => 'recovery',
 				'Destination rules changed. Review again.' => 'review',
 				'Invalid filename or file size.', 'Upload exceeds server limit.' => 'size',
@@ -332,7 +332,7 @@ final class AdminController {
 				'Table metadata unavailable.' => 'transaction_metadata',
 				'Plugin table missing.' => 'transaction_missing',
 				'Database repair pending.' => 'database_pending',
-				'Transactional storage required.' => 'transaction',
+				'Transactional storage required.', 'Transactional WordPress options required.' => 'transaction',
 				'Recovery transaction unavailable.', 'Recovery read failed.', 'Recovery write failed.', 'Folder deletion failed.', 'Recovery commit failed.', 'Recovery rules invalid.' => 'recovery',
 				'Upload failed at storage.' => 'storage',
 				'Upload failed at database.' => 'database',

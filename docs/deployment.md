@@ -1,37 +1,29 @@
-# Déploiement et organisation des fichiers
+# Mise à jour et déploiement
 
-## Organisation attendue
+Le code se trouve dans `wp-content/plugins/filewarden`. En mode géré, les documents persistants se trouvent séparément dans `wp-content/filewarden-storage` et leur clé dans la base. Les dossiers de la bibliothèque sont virtuels.
 
-```text
-wp-content/
-├── plugins/
-│   └── filewarden/           # Code de l’extension, remplacé lors des mises à jour
-│       ├── filewarden.php
-│       ├── includes/
-│       ├── assets/
-│       └── languages/
-└── filewarden-storage/       # Documents chiffrés persistants (mode standard)
-```
+## Avant une mise à jour
 
-Ne pas créer `wp-content/filewarden` pour le code : WordPress charge les extensions depuis `wp-content/plugins`. Les dossiers documentaires affichés dans FileWarden sont virtuels et enregistrés dans la base de données ; ils ne correspondent pas à des sous-dossiers physiques nommés dans le stockage.
+- Conserver une sauvegarde indépendante et vérifiée de la base, du stockage et de la configuration du site ; protéger les clés et mots de passe.
+- Relever la version de départ, le Diagnostic, les éventuelles tâches en cours et les paramètres particuliers de l’hébergement.
+- Tester le ZIP exact sur une copie de préproduction représentative. Les preuves d’une autre version ne valident pas automatiquement cette archive.
 
-## Procédure standard de mise à jour
+## Installer la nouvelle version
 
-1. Télécharger `filewarden-<version>.zip` dans les fichiers joints de la release GitHub, et non l’archive « Source code ».
-2. Dans WordPress, ouvrir **Extensions → Ajouter une extension → Téléverser une extension**.
-3. Choisir le ZIP et confirmer le remplacement de FileWarden. Ne pas désinstaller l’extension pour effectuer une mise à jour.
-4. Vérifier la version, les diagnostics du stockage, la liste des documents et l’aperçu d’un document de test. Vérifier également le refus d’accès avec un compte non autorisé.
+Dans Extensions → Ajouter → Téléverser une extension, utiliser le ZIP FileWarden joint à la release et confirmer le remplacement. Ne pas désinstaller pour mettre à jour. Une mise à jour standard ne demande pas de réécrire `wp-config.php` et ne remplace pas les documents par le contenu du ZIP.
 
-Le ZIP généré par `tools/build.php` contient un unique dossier `filewarden/`. Il ne contient ni documents, ni configuration WordPress, ni outils de déploiement. WordPress se charge de son extraction dans le dossier des extensions. Aucune modification de `wp-config.php` n’est nécessaire pour une mise à jour standard.
+Après activation, vérifier la version, le Diagnostic, les réglages, la fiche/description, les liens déjà publiés et les octets d’un document de test. Refaire les contrôles autorisé/non autorisé, un import, une mise en corbeille/restauration et une sauvegarde portable suivie d’un essai de restauration séparé. Vérifier les journaux PHP et les caches publics.
 
-WordPress peut utiliser ses propres dossiers `upgrade` et `upgrade-temp-backup` : ne pas les confondre avec les anciens restes des interventions manuelles FileWarden.
+La préparation RC conserve le schéma 9 et le manifeste 3 de la Bêta ; elle n’introduit pas de migration fonctionnelle. Les tâches anciennes encore verrouillées peuvent différer une migration : terminer ou annuler depuis l’interface prévue avant d’intervenir sur des fichiers.
 
-## Sauvegardes et interventions manuelles
+## En cas d’incident
 
-La procédure standard remplace les anciens scripts ponctuels FTPS de développement. Ne plus déposer de copies PHP, de dossiers `fw-stage-*`, `filewarden-stage-*`, `fw-backup-*` ou `filewarden-fix-backup-*` à la racine de `wp-content`.
+Limiter les nouvelles écritures et identifier précisément l’erreur. Ne pas supprimer des clés, des fichiers privés ou un checkpoint pour tenter de débloquer le site. Consulter le Diagnostic et les journaux serveur en protégeant leurs données.
 
-Conserver les sauvegardes hors de la racine publique du site ou sur le poste de maintenance. Une sauvegarde complète des documents nécessite le stockage chiffré **et** la base WordPress contenant sa clé ; une copie du code du plugin ne constitue pas une sauvegarde des documents.
+Une ancienne version du code ne constitue pas à elle seule une procédure de retour arrière : un schéma ou un état de tâche peut avoir évolué. Restaurer une sauvegarde indépendante cohérente base + stockage + configuration sur un environnement isolé, puis vérifier les droits et les octets avant bascule. La procédure réelle de reprise reste un point de [validation de la stable](checklist-stable.md).
 
-Pour nettoyer des restes historiques : inventorier les chemins exacts, confirmer qu’ils ne sont pas utilisés, archiver leur contenu hors du site, vérifier chaque fichier, puis supprimer uniquement les copies inventoriées. Ne jamais effectuer une suppression générale sur le préfixe `filewarden*` : elle pourrait englober le stockage des documents.
+## Nettoyage autorisé
 
-Tout outil de diagnostic exceptionnel doit être limité dans le temps, protégé par un secret et supprimé après l’intervention, y compris en cas d’échec. Aucune sauvegarde de code n’est conservée dans un emplacement public par cette procédure.
+Les outils, caches de tests et anciennes copies manuelles de développement ne sont pas des documents utilisateur. Inventorier chaque chemin avant d’archiver ou supprimer une copie. Ne jamais supprimer globalement des chemins portant le préfixe `filewarden` : cela pourrait englober le stockage. La désactivation et la désinstallation ne suppriment pas automatiquement les documents.
+
+Les sauvegardes et outils d’intervention restent hors du Web. Une conversion MyISAM → InnoDB est volontaire, confirmée et bornée ; elle exige une sauvegarde indépendante et l’arrêt des écritures externes. Un ALTER TABLE n’offre pas un rollback global. Voir [Sauvegarde et migration](backup.md) et [Sécurité](security.md).

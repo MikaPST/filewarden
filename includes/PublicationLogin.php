@@ -90,7 +90,7 @@ final class PublicationLogin {
 	 * @param array        $input Submitted setting.
 	 * @param AuditService $audit Existing audit service.
 	 * @throws \DomainException For unauthorized writes.
-	 * @throws \RuntimeException When persistence cannot be confirmed.
+	 * Persistence and audit failures are propagated from the transaction.
 	 */
 	public static function save( array $input, AuditService $audit ) {
 		if ( ! current_user_can( 'filewarden_manage_settings' ) ) {
@@ -100,11 +100,16 @@ final class PublicationLogin {
 		$repository = new Repository();
 		$lock       = $repository->lock( 'access-rules' );
 		try {
-			update_option( self::OPTION, $value, false );
-			if ( get_option( self::OPTION ) !== $value ) {
-				throw new \RuntimeException( 'Login settings save failed.' );
-			}
-			$audit->record( 'settings_changed', 0 );
+			LibraryActions::options_transaction(
+				array( self::OPTION ),
+				static function () use ( $value, $audit ) {
+					update_option( self::OPTION, $value, false );
+					if ( get_option( self::OPTION ) !== $value ) {
+						throw new \RuntimeException( 'Login settings save failed.' );
+					}
+					$audit->record( 'settings_changed', 0 );
+				}
+			);
 		} finally {
 			$repository->unlock( $lock );
 		}

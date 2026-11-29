@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.15-dev — lot validé
 
 Le propriétaire a donné le GO global le 14 novembre 2026 et autorisé par avance le push, le tag et la préversion avec ZIP **uniquement après réussite des tests**. Son dernier choix remplace les essais de pictogramme plein : **dossier sécurisé en contour** dans le menu WordPress. Le cahier des dix évolutions originales reste applicable en non-régression.

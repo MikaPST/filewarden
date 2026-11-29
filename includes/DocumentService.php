@@ -189,16 +189,22 @@ final class DocumentService {
 			if ( '' === $name || strlen( $name ) > 255 ) {
 				throw new \InvalidArgumentException( 'Invalid folder name.' );
 			}
-			$this->audit->record( 'folder_create_requested', $parent_id );
-			$id = $this->repository->insert(
-				'folders',
-				array(
-					'name'      => $name,
-					'parent_id' => $parent_id,
-					'policy'    => $policy,
-				)
+			$this->repository->require_transactions();
+			$id = null;
+			LibraryActions::transaction(
+				function () use ( $parent_id, $name, $policy, &$id ) {
+					$this->audit->record( 'folder_create_requested', $parent_id );
+					$id = $this->repository->insert(
+						'folders',
+						array(
+							'name'      => $name,
+							'parent_id' => $parent_id,
+							'policy'    => $policy,
+						)
+					);
+					$this->audit->record( 'folder_created', $id );
+				}
 			);
-			$this->audit->record( 'folder_created', $id );
 			return $id;
 		} finally {
 			$this->repository->unlock( $lock ); }
@@ -379,32 +385,42 @@ final class DocumentService {
 			}
 			$stage = 'database';
 			$uuid  = wp_generate_uuid4();
-			$id    = $this->repository->insert(
-				'documents',
-				array(
-					'uuid'        => $uuid,
-					'folder_id'   => $folder,
-					'name'        => $name,
-					'description' => $description,
-					'storage_key' => $key,
-					'mime'        => $mime,
-					'size'        => $size,
-					'sha256'      => $digest,
-					'policy'      => $policy,
-				)
+			$this->repository->require_transactions();
+			$record = null;
+			LibraryActions::transaction(
+				function () use ( $uuid, $folder, $name, $description, $key, $mime, $size, $digest, $policy, &$stage, &$record ) {
+					$id     = $this->repository->insert(
+						'documents',
+						array(
+							'uuid'        => $uuid,
+							'folder_id'   => $folder,
+							'name'        => $name,
+							'description' => $description,
+							'storage_key' => $key,
+							'mime'        => $mime,
+							'size'        => $size,
+							'sha256'      => $digest,
+							'policy'      => $policy,
+						)
+					);
+					$record = $this->repository->document( $uuid );
+					if ( ! $record || (int) $record['folder_id'] !== $folder || (int) $record['id'] !== $id ) {
+						throw new \RuntimeException( 'Destination verification failed.' );
+					}
+					$stage = 'audit';
+					$this->audit->record( 'document_uploaded', $id );
+				}
 			);
-			// Once persisted, never delete the referenced file if audit logging subsequently fails.
-			$key    = null;
-			$record = $this->repository->document( $uuid );
-			if ( ! $record || (int) $record['folder_id'] !== $folder || (int) $record['id'] !== $id ) {
-				throw new \RuntimeException( 'Destination verification failed.' );
-			}
-			$stage = 'audit';
-			$this->audit->record( 'document_uploaded', $id );
+			$key = null;
 			return $this->metadata( $record );
 		} catch ( \Throwable $error ) {
 			if ( null !== $key ) {
-				$this->storage->remove( $key );
+				global $wpdb;
+				$persisted = isset( $uuid ) ? $this->repository->document( $uuid, true ) : null;
+				// Preserve bytes whenever a lost commit acknowledgement cannot be resolved safely.
+				if ( ! $wpdb->last_error && ( ! $persisted || $persisted['storage_key'] !== $key ) ) {
+					$this->storage->remove( $key );
+				}
 			}
 			if ( $stage ) {
 				$this->audit->record( 'upload_failed_' . $stage, $folder );

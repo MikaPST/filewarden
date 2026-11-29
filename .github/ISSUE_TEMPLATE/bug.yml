@@ -1,0 +1,42 @@
+name: Bug report / Signaler un bug
+description: Report a reproducible FileWarden problem with a synthetic example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suspected security vulnerabilities must use **Security → Report a vulnerability**.
+        Use synthetic examples here. Never attach private documents, credentials, cookies or encryption keys.
+  - type: input
+    id: version
+    attributes:
+      label: FileWarden version
+      placeholder: 1.0.0-rc.2
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / Environnement
+      description: WordPress/PHP versions, database engine and relevant plugins; omit server secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / Étapes
+      description: Include the account's role/capabilities and a minimal synthetic example when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / Résultat obtenu
+      description: Include an error reference or a redacted screenshot if useful.
+    validations:
+      required: true

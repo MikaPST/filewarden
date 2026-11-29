@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Sauvegarde et migration — approche validée pour 0.1.18-dev
 
 Demande reçue le 22 novembre 2026 : sauvegarder/exporter et importer/restaurer toute la bibliothèque sur une autre installation, avec protection chiffrée. **Le propriétaire valide explicitement l’ensemble de l’approche puis la démonstration graphique interactive.** La validation porte sur le périmètre, la conception décrite ici et la disposition de `filewarden-sauvegarde-migration-018.html` ; le GO global a ensuite été donné et le développement est terminé avec recette locale concluante le 23 novembre. Ce document conserve la conception validée. Les paramètres finalement retenus figurent dans [le guide implémenté](backup.md) et [les notes](releases/v0.1.18-dev.md).

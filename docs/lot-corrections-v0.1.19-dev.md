@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Corrections de préproduction — 0.1.19-dev
 
 GO reçu le 28 novembre 2026. Même version de développement ; livraison d’un ZIP de recette après contrôles locaux. Aucun accord de publication GitHub, tag ou Alpha.

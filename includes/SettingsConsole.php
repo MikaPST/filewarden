@@ -75,7 +75,7 @@ final class SettingsConsole {
 	 * @param AuditService $audit Audit persistence.
 	 * @throws \DomainException Without settings capability.
 	 * @throws \InvalidArgumentException For invalid values.
-	 * @throws \RuntimeException When settings persistence cannot be verified.
+	 * Persistence and audit failures propagate from the transaction.
 	 */
 	public static function save( array $source, AuditService $audit ) {
 		if ( ! current_user_can( 'filewarden_manage_settings' ) ) {
@@ -126,16 +126,21 @@ final class SettingsConsole {
 			if ( $after && ! $before && '1' !== ( $source['all_types_confirmed'] ?? null ) ) {
 				throw new \InvalidArgumentException( 'Import confirmation required.' );
 			}
-			$audit->record( 'settings_changed' );
-			foreach ( $values as $name => $value ) {
-				update_option( $name, $value );
-				if ( (string) get_option( $name ) !== (string) $value ) {
-					throw new \RuntimeException( 'Settings could not be saved.' );
+			LibraryActions::options_transaction(
+				array_keys( $values ),
+				static function () use ( $values, $audit, $before, $after ) {
+					$audit->record( 'settings_changed' );
+					foreach ( $values as $name => $value ) {
+						update_option( $name, $value );
+						if ( (string) get_option( $name ) !== (string) $value ) {
+							throw new \RuntimeException( 'Settings could not be saved.' );
+						}
+					}
+					if ( $before !== $after ) {
+						$audit->record( $after ? 'all_file_types_enabled' : 'all_file_types_disabled' );
+					}
 				}
-			}
-			if ( $before !== $after ) {
-				$audit->record( $after ? 'all_file_types_enabled' : 'all_file_types_disabled' );
-			}
+			);
 		} finally {
 			$repo->unlock( $lock );
 		}

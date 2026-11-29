@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.19-dev — lot autorisé
 
 La passe suivante validée le 28 novembre est décrite dans [les corrections de préproduction](lot-corrections-v0.1.19-dev.md). Elle remplace notamment l’accès au tri Type prévu initialement ci-dessous par son retrait de l’interface, avec conservation du filtre par extension.

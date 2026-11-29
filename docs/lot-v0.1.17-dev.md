@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.17-dev — lot développé pour recette locale
 
 Première demande reçue le 20 novembre 2026. GO de développement donné le même jour après validation du récapitulatif. Livraison demandée : ZIP local testé, destiné à l’installation manuelle par le propriétaire en préproduction. Aucun push, tag ni publication GitHub demandé pour ce candidat.

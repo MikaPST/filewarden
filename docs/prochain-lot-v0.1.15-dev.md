@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.15-dev — cahier du lot validé
 
 GO global reçu le 14 novembre 2026. Push, tag et release avec ZIP autorisés par avance uniquement après réussite des tests. Le dernier choix pour le point 09 est le **dossier sécurisé en contour** ; les variantes pleines ne sont pas retenues. Les décisions de conception ci-dessous fixent le périmètre. L’état réel d’implémentation et les preuves figurent dans [le compte rendu du lot](lot-v0.1.15-dev.md) et SUIVI.md.

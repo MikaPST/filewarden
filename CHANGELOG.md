@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.0-rc.2 — local security review, 2026-11-29
+
+- Roll back document/folder mutations and plugin setting changes if required audit writes fail; nested operations use savepoints instead of prematurely committing a selection.
+- Clear option caches after completion or rollback; require InnoDB for the WordPress options table when changing settings, without automatic conversion.
+- Add bounded offensive HTTP, tampered cryptographic-stream and real database fault-injection regressions. Preserve RC1 proof and package. No independent pentest certification or public release implied.
+
+## 1.0.0-rc.1 — local preparation, 2026-11-29
+
+- Refresh current guides, stable-readiness checklist, metadata and private GitHub security reporting; preserve historical guides and Beta proof.
+- Accept a restricted static SVG subset and structurally bounded WDP images inside OOXML media paths. Standalone SVG, active content, macros, external relationships and archive limits retain their restrictions.
+- Local preparation only; no RC release/tag or stable approval implied. See docs/releases/v1.0.0-rc.1.md.
+
 ## 0.1.19-beta.1 — candidat Bêta, corrections Plugin Check
 
 - Corrige les dix points du rapport propriétaire : métadonnées readme, appel de traduction déconseillé et sept constructions SQL. Requêtes fixes, identifiants/valeurs préparés, mêmes limites, capacités et transactions ; aucun contrôle PCP ignoré.

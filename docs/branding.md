@@ -1,5 +1,8 @@
 # FileWarden — Brand & Design Guidelines
 
+> Référence graphique approuvée, conservée pour la préparation RC du 29 novembre 2026. Les sections datées décrivent des évolutions historiques ; les dernières décisions applicables prévalent. Aucun asset, couleur de marque ou pictogramme n’est modifié. Voir la [documentation courante](README.md).
+
+
 ## Corrections de préproduction v19 — 28 novembre 2026
 
 Le tableau Documents reste une liste : chevron unique fin à droite du libellé (gris au repos, navy et orienté selon le tri actif), sans raccourci Type ; espace réservé aux quatre actions et marge entre accès effectif et actions. Les liens Annuler des modales sont centrés sous la validation, avec marge basse et un seul conteneur de défilement. Les pictogrammes fonctionnels de sous-dossiers héritent de la couleur des liens de la palette publique, sans recoloration des icônes de fichiers. Les trois cartes d’accès refusé s’alignent sur le séparateur et la marque avec marges identiques. La pastille sombre représente background/surface/accent (#101a2b / #192840 / #76d6ce) ; Personnalisé continue de refléter les couleurs saisies.

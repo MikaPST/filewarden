@@ -125,13 +125,14 @@ try {
 } finally { remove_filter('query',$fail_export); $wpdb->suppress_errors($previous_errors); }
 fw_assert(2 === $export_reads, 'Export failure did not exercise the second batch.');
 
+// Compare exact persisted strings: cache invalidation restores normal get_option() DB types.
 // Partial settings save cannot reset any other category.
 update_option( 'filewarden_trash_days', 47 );
 update_option( 'filewarden_audit_days', 123 );
 FileWarden\SettingsConsole::save( array( 'upload_mb' => '25' ), $service->audit );
-fw_assert( 47 === get_option( 'filewarden_trash_days' ) && 123 === get_option( 'filewarden_audit_days' ) && 25 === get_option( 'filewarden_upload_mb' ), 'Partial settings save reset another category.' );
+fw_assert( '47' === (string) get_option( 'filewarden_trash_days' ) && '123' === (string) get_option( 'filewarden_audit_days' ) && '25' === (string) get_option( 'filewarden_upload_mb' ), 'Partial settings save reset another category.' );
 fw_reject( fn() => FileWarden\SettingsConsole::save( array( 'upload_mb' => '26', 'audit_days' => '0' ), $service->audit ), InvalidArgumentException::class, 'Invalid settings combination accepted.' );
-fw_assert( 25 === get_option( 'filewarden_upload_mb' ), 'Invalid settings combination partially changed values.' );
+fw_assert( '25' === (string) get_option( 'filewarden_upload_mb' ), 'Invalid settings combination partially changed values.' );
 update_option( 'filewarden_upload_mb', 50 ); update_option( 'filewarden_trash_days', 30 ); update_option( 'filewarden_audit_days', 365 );
 file_put_contents( getenv( 'FILEWARDEN_FIXTURES' ), wp_json_encode( $ids ) );
 $zip_fixture = tempnam( sys_get_temp_dir(), 'fw-archive-' );

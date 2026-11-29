@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security report / Signalement de sécurité privé
+    url: https://github.com/MikaPST/filewarden/security/advisories/new
+    about: Report suspected vulnerabilities privately, without public exploit details.
+  - name: Documentation
+    url: https://github.com/MikaPST/filewarden/blob/main/docs/README.md
+    about: Setup, permissions, backup, testing and stable-readiness guides.

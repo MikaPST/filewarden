@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.17-dev — dernières corrections de recette
 
 GO reçu le 22 novembre 2026. Même version 0.1.17-dev et schéma 6 ; ZIP local testé pour installation manuelle en préproduction. Aucun push, tag ou release GitHub. Conserver fonctionnalités, autorisations, documents et réglages existants.

@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Compléments de la 0.1.18-dev — décisions et historique
 
 **État au 23 novembre : GO consolidé reçu, développement effectué et recette locale réussie.** Les mentions « réservé à la suivante » et « pas encore codé » ci-dessous décrivent les étapes antérieures, remplacées par ce GO. Voir le périmètre effectif dans [le lot de corrections](lot-corrections-v0.1.18-dev.md). Elementor, IP, filtres, bandeau Code court et Diagnostic sont inclus dans le ZIP local corrigé ; aucune publication GitHub n'est autorisée.

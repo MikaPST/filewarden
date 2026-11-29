@@ -133,4 +133,98 @@ final class FileValidatorTest extends TestCase {
         $path = $this->zip(array('mimetype'=>FileValidator::MIMES['odt'],'content.xml'=>'<o:document-content xmlns:o="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:x="http://www.w3.org/1999/xlink"><o:section x:href="file:///private/secret"/></o:document-content>'));
         $this->expectException(\InvalidArgumentException::class); FileValidator::validate($path,'odt');
     }
+
+    private function presentation(array $members): string {
+        return $this->zip(array_merge([
+            '[Content_Types].xml'=>'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>',
+            'ppt/presentation.xml'=>'<p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>',
+        ],$members));
+    }
+
+    private function wdp(): string {
+        // Minimal bounded JPEG XR directory and opaque plane, not a decoder fixture.
+        return "II\xBC\x01" . pack('Vv',8,2)
+            . pack('vvVV',0xbcc0,4,1,38)
+            . pack('vvVV',0xbcc1,4,1,8)
+            . pack('V',0) . "WMPHOTO\0";
+    }
+
+    public function test_static_office_svg_and_wdp_preserve_package_bytes(): void {
+        $svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><style>.Office_Fill { fill:#E7E6E6; }</style><defs/><path class="Office_Fill" d="M0 0L24 24" fill-opacity="0.5"/></svg>';
+        $path=$this->presentation(['ppt/media/icon.svg'=>$svg,'ppt/media/image.wdp'=>$this->wdp()]);
+        $before=hash_file('sha256',$path);
+        $this->assertSame(FileValidator::MIMES['pptx'],FileValidator::validate($path,'pptx'));
+        $this->assertSame($before,hash_file('sha256',$path));
+    }
+
+    /** @dataProvider unsafe_svg */
+    public function test_office_svg_rejects_active_and_unsupported_content(string $svg): void {
+        $path=$this->presentation(['ppt/media/icon.svg'=>$svg]);
+        $this->expectException(\InvalidArgumentException::class);
+        FileValidator::validate($path,'pptx');
+    }
+
+    public static function unsafe_svg(): array {
+        $wrap=static fn($inside)=>'<svg xmlns="http://www.w3.org/2000/svg">'.$inside.'</svg>';
+        return [
+            [$wrap('<script>alert(1)</script>')],
+            ['<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>'],
+            [$wrap('<foreignObject><html xmlns="http://www.w3.org/1999/xhtml"/></foreignObject>')],
+            [$wrap('<image href="https://example.test/pixel.png"/>')],
+            [$wrap('<use xmlns:x="http://www.w3.org/1999/xlink" x:href="file:///private"/>')],
+            [$wrap('<animate attributeName="href" values="javascript:alert(1)"/>')],
+            [$wrap('<style>@import "https://example.test/style.css";</style>')],
+            [$wrap('<style>.x { fill:url(https://example.test/x); }</style>')],
+            [$wrap('<style>.x { f\\69ll:red; }</style>')],
+            [$wrap('<path fill="url(#x)"/>')],
+            [$wrap('<path style="fill:red"/>')],
+            [$wrap('<path xmlns:e="urn:evil" e:onload="alert(1)"/>')],
+            [$wrap('<e:path xmlns:e="urn:evil"/>')],
+            ['<!DOCTYPE svg [<!ENTITY ext SYSTEM "file:///private">]>'.$wrap('<title>&ext;</title>')],
+            ['<?xml-stylesheet href="https://example.test/style.css"?>'.$wrap('')],
+            ['<svg xmlns="http://www.w3.org/2000/svg"><path>'],
+            ["\xFF\xFE".mb_convert_encoding($wrap('<script/>'),'UTF-16LE','UTF-8')],
+            [$wrap('<path fill="u&#114;l(https://example.test/x)"/>')],
+        ];
+    }
+
+    /** @dataProvider invalid_wdp */
+    public function test_office_wdp_rejects_malformed_containers(string $bytes): void {
+        $path=$this->presentation(['ppt/media/image.wdp'=>$bytes]);
+        $this->expectException(\InvalidArgumentException::class);
+        FileValidator::validate($path,'pptx');
+    }
+
+    public static function invalid_wdp(): array {
+        $valid="II\xBC\x01".pack('Vv',8,2).pack('vvVV',0xbcc0,4,1,38).pack('vvVV',0xbcc1,4,1,8).pack('V',0)."WMPHOTO\0";
+        return [
+            ['<script/>'],["II\xBC\x01".pack('V',0xffffffff)],
+            [substr($valid,0,20)],
+            [substr_replace($valid,pack('V',0xffffffff),18,4)],
+            [substr_replace($valid,pack('V',0xffffffff),30,4)],
+            [substr_replace($valid,'MZBAD!!!',38,8)],
+            [substr_replace($valid,pack('V',8),34,4)],
+        ];
+    }
+
+    public function test_svg_exception_does_not_enable_standalone_or_generic_zip_imports(): void {
+        $svg='<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>';
+        foreach (['svg'=>$this->file($svg),'zip'=>$this->zip(['ppt/media/image.svg'=>$svg])] as $extension=>$path) {
+            try { FileValidator::validate($path,$extension); self::fail('Standalone/generic archive SVG was accepted.'); }
+            catch (\InvalidArgumentException $expected) { $this->assertNotEmpty($expected->getMessage()); }
+        }
+    }
+
+    public function test_svg_exception_is_limited_to_office_media_paths(): void {
+        $path=$this->presentation(['ppt/other.svg'=>'<svg xmlns="http://www.w3.org/2000/svg"/>']);
+        $this->expectException(\InvalidArgumentException::class);
+        FileValidator::validate($path,'pptx');
+    }
+
+    public function test_office_svg_has_a_separate_xml_size_limit(): void {
+        $path=$this->presentation(['ppt/media/image.svg'=>'<svg xmlns="http://www.w3.org/2000/svg"><desc>'.str_repeat('A',2097152).'</desc></svg>']);
+        $zip=new \ZipArchive();$zip->open($path);$zip->setCompressionName('ppt/media/image.svg',\ZipArchive::CM_STORE);$zip->close();
+        $this->expectException(\InvalidArgumentException::class);
+        FileValidator::validate($path,'pptx');
+    }
 }

@@ -8,6 +8,12 @@ namespace FileWarden;
 
 /** Share permission and concurrency rules with the existing lifecycle. */
 final class LibraryActions {
+	/**
+	 * Nest metadata operations without committing an enclosing selection.
+	 *
+	 * @var int
+	 */
+	private static $transaction_depth = 0;
 	/** Validate a name without permitting extension changes.
 	 *
 	 * @param string      $name Requested name.
@@ -176,20 +182,67 @@ final class LibraryActions {
 	 */
 	public static function transaction( callable $action ) {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Explicit atomic metadata operation.
-		if ( false === $wpdb->query( 'START TRANSACTION' ) ) {
+		$depth     = self::$transaction_depth;
+		$savepoint = 'filewarden_' . $depth;
+		if ( $depth ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Prepared internal savepoint identifier; no request data.
+			$started = $wpdb->query( $wpdb->prepare( 'SAVEPOINT %i', $savepoint ) );
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Explicit transaction boundary.
+			$started = $wpdb->query( 'START TRANSACTION' );
+		}
+		if ( false === $started ) {
 			throw new \RuntimeException( 'Transaction unavailable.' );
 		}
+		++self::$transaction_depth;
 		try {
 			$action();
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Commit only after every selected operation succeeds.
-			if ( false === $wpdb->query( 'COMMIT' ) ) {
+			if ( $depth ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Release the prepared internal savepoint only.
+				$committed = $wpdb->query( $wpdb->prepare( 'RELEASE SAVEPOINT %i', $savepoint ) );
+			} else {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Commit only after the action and required audit succeed.
+				$committed = $wpdb->query( 'COMMIT' );
+			}
+			if ( false === $committed ) {
 				throw new \RuntimeException( 'Commit unavailable.' );
 			}
 		} catch ( \Throwable $error ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Failed selection has no partial completion.
-			$wpdb->query( 'ROLLBACK' );
+			if ( $depth ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Roll back the prepared internal savepoint only.
+				$wpdb->query( $wpdb->prepare( 'ROLLBACK TO SAVEPOINT %i', $savepoint ) );
+			} else {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Roll back the failed metadata operation.
+				$wpdb->query( 'ROLLBACK' );
+			}
 			throw $error;
+		} finally {
+			--self::$transaction_depth;
+		}
+	}
+
+	/** Atomically save plugin options and audit, then invalidate transaction caches.
+	 *
+	 * @param array    $names Fixed plugin option names touched by the action.
+	 * @param callable $action Validated writes and audit.
+	 * @throws \RuntimeException If the options table cannot support rollback.
+	 */
+	public static function options_transaction( array $names, callable $action ) {
+		global $wpdb;
+		Repository::require_transactions();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Exact current-site table metadata, never a wildcard or a request identifier.
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $wpdb->options ), ARRAY_A );
+		if ( $wpdb->last_error || 1 !== count( $rows ?? array() ) || $rows[0]['Name'] !== $wpdb->options || 'innodb' !== strtolower( (string) $rows[0]['Engine'] ) ) {
+			throw new \RuntimeException( 'Transactional WordPress options required.' );
+		}
+		try {
+			self::transaction( $action );
+		} finally {
+			foreach ( $names as $name ) {
+				wp_cache_delete( $name, 'options' );
+			}
+			wp_cache_delete( 'alloptions', 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
 		}
 	}
 }

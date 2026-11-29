@@ -117,7 +117,8 @@ final class FileValidator {
 				if ( str_ends_with( $name, '/' ) ) {
 					continue; }
 				$member_extension = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
-				if ( preg_match( '#(?:vba|macros?|activex|embeddings?|scripts?)(?:/|\.|$)|\.(?:bin|exe|dll|so|js|mjs|php\d*|phtml|html?|svg|vbs|ps1|bat|cmd|sh|py|jar|com|scr|lnk)$#i', $name ) ) {
+				$office_image     = in_array( $extension, array( 'docx', 'xlsx', 'pptx' ), true ) && 1 === preg_match( '#^(?:word|xl|ppt)/media/[^/]+\.(?:svg|wdp)$#', $name );
+				if ( preg_match( '#(?:vba|macros?|activex|embeddings?|scripts?)(?:/|\.|$)|\.(?:bin|exe|dll|so|js|mjs|php\d*|phtml|html?|vbs|ps1|bat|cmd|sh|py|jar|com|scr|lnk)$#i', $name ) || ( 'svg' === $member_extension && ! $office_image ) ) {
 					throw new \InvalidArgumentException( 'Active archive content is not allowed.' ); }
 				$stream = $archive->getStream( $name );
 				if ( false === $stream ) {
@@ -149,7 +150,9 @@ final class FileValidator {
 						throw new \InvalidArgumentException( 'Archive integrity check failed.' ); }
 					fflush( $temp );
 					if ( $office ) {
-						if ( ! in_array( $member_extension, array( 'xml', 'rels', 'jpg', 'jpeg', 'png', 'gif', 'wmf', 'emf', 'ttf', 'odttf', 'fnt', 'rdf', '' ), true ) ) {
+						if ( $office_image ) {
+							OfficeImages::validate( $temp_path, $member_extension );
+						} elseif ( ! in_array( $member_extension, array( 'xml', 'rels', 'jpg', 'jpeg', 'png', 'gif', 'wmf', 'emf', 'ttf', 'odttf', 'fnt', 'rdf', '' ), true ) ) {
 							throw new \InvalidArgumentException( 'Unsupported Office container member.' ); }
 						if ( in_array( $member_extension, array( 'xml', 'rels', 'rdf' ), true ) ) {
 							// phpcs:ignore WordPress.WP.AlternativeFunctions -- Scan XML as text; never resolve entities or execute macros.

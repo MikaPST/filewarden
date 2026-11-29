@@ -1,0 +1,22 @@
+name: Feature proposal / Proposer une évolution
+description: Discuss the user need and scope before implementation.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need / Besoin utilisateur
+      description: Explain the task and who needs to perform it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour / Comportement proposé
+      description: Describe the outcome and any alternatives you considered.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Permissions, privacy and migration / Contraintes
+      description: Note any access-control, data-retention, accessibility or compatibility requirements.

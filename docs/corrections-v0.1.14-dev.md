@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.14-dev — corrections et réception
 
 Les six retours de recette sont regroupés dans ce document. **Le propriétaire a autorisé le développement correctif, puis le push, puis le tag et la release le 14 novembre 2026. La préversion 0.1.14-dev est publiée avec son ZIP testé et son SHA-256 ; vérifications locales et CI réussies. Le déploiement utilisateur n’est pas autorisé.** Les acquis du candidat initial sont conservés, ainsi que son ZIP et ses preuves historiques. Le périmètre, l’ordre des travaux et les critères convenus ci-dessous restent la référence ; les résultats et limites du nouveau candidat sont consignés séparément en fin de document. Le blocage transactionnel observé sur le site reste ouvert pour le diagnostic du prochain lot.

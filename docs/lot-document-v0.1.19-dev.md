@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Compléments documentaires v19 — conception avec le propriétaire
 
 État du 28 novembre 2026 : GO consolidé reçu, implémentation et recette locale terminées. Le ZIP antérieur (SHA-256 69eece3320980f186987272984d0e6ebcfdeee32a9bd5389cbee7ecac3b19085) est préservé sous build/filewarden-0.1.19-dev-before-document-features.zip. Aucun accord de publication GitHub/tag/Alpha.

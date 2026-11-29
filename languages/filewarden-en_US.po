@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: \nLast-Translator: \nLanguage-Team: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPOT-Creation-Date: 2026-11-15T10:29:20+00:00\nPO-Revision-Date: 2026-11-15T10:29:20+00:00\nLanguage: en_US\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: FileWarden 1.0.0-rc.2\nReport-Msgid-Bugs-To: https://github.com/MikaPST/filewarden/issues\nPOT-Creation-Date: 2026-11-29 00:00+0000\nPO-Revision-Date: 2026-11-29 00:00+0000\nLast-Translator: Michaël PASTOR\nLanguage-Team: FileWarden contributors\nLanguage: en_US\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "FileWarden"
 msgstr "FileWarden"
@@ -7,8 +7,8 @@ msgstr "FileWarden"
 msgid "https://filewarden.org"
 msgstr "https://filewarden.org"
 
-msgid "Private document management for WordPress (Beta preview)."
-msgstr "Private document management for WordPress (Beta preview)."
+msgid "Private document management for WordPress (release candidate)."
+msgstr "Private document management for WordPress (release candidate)."
 
 msgid "Michaël PASTOR"
 msgstr "Michaël PASTOR"
@@ -315,8 +315,8 @@ msgstr "Secure file inspection is unavailable. Ask your host to check PHP ZIP, X
 msgid "Remove the subfolders first. The folder and its documents were preserved."
 msgstr "Remove the subfolders first. The folder and its documents were preserved."
 
-msgid "Folder deletion requires transactional database tables (InnoDB). Ask your host to check the three FileWarden tables. No folder was deleted."
-msgstr "Folder deletion requires transactional database tables (InnoDB). Ask your host to check the three FileWarden tables. No folder was deleted."
+msgid "This operation requires transactional database tables (InnoDB), including WordPress options when settings are changed. Run Diagnostics and review Storage and security after backing up the site."
+msgstr "This operation requires transactional database tables (InnoDB), including WordPress options when settings are changed. Run Diagnostics and review Storage and security after backing up the site."
 
 msgid "Folder recovery could not be completed. The transaction was rolled back; check the database and retry."
 msgstr "Folder recovery could not be completed. The transaction was rolled back; check the database and retry."
@@ -339,8 +339,8 @@ msgstr "The file could not be written or read back from protected storage. No do
 msgid "FileWarden could not confirm that the document was recorded in the selected folder. Check the list before retrying."
 msgstr "FileWarden could not confirm that the document was recorded in the selected folder. Check the list before retrying."
 
-msgid "The file was saved, but the audit entry could not be confirmed. Check the folder before retrying."
-msgstr "The file was saved, but the audit entry could not be confirmed. Check the folder before retrying."
+msgid "The import could not be confirmed because audit logging failed. Reload the folder before retrying."
+msgstr "The import could not be confirmed because audit logging failed. Reload the folder before retrying."
 
 msgid "Another operation is using this folder. Try again in a moment."
 msgstr "Another operation is using this folder. Try again in a moment."

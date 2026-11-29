@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Prochain lot UI/UX — décisions et propositions
 
 Décisions de référence du lot 0.1.14-dev, dont le développement puis les six corrections ont été autorisés le 14 novembre 2026. [Preuves du candidat initial](lot-v0.1.14-dev.md), [état de la réception corrective](corrections-v0.1.14-dev.md). Push du code explicitement autorisé le même jour après présentation du candidat ; tag et publication de release en attente d’un accord distinct.

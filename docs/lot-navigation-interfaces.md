@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Lot proposé — navigation et cohérence des interfaces
 
 Statut : périmètre complet, ajouts, modalités de suppression et conséquences pour les anciens fichiers explicitement validés par l’utilisateur. Développement autorisé le 9 novembre 2026 ; publication non autorisée. Les maquettes ne modifient pas le plugin.

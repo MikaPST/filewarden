@@ -21,7 +21,7 @@ $zip = new ZipArchive();
 if ( true !== $zip->open( $output . '/' . $archive, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
 	throw new RuntimeException( 'Cannot create ZIP.' );
 }
-$files = array( 'filewarden.php', 'uninstall.php', 'readme.txt', 'README.md', 'LICENSE', 'docs/setup.md', 'docs/deployment.md', 'languages/filewarden-fr_FR.mo', 'languages/filewarden-fr_FR.po', 'languages/filewarden-en_US.mo', 'languages/filewarden-en_US.po', 'assets/publication-frame.js', 'assets/publication.css', 'assets/media.js', 'assets/admin.js', 'assets/admin.css', 'assets/admin-controls.css', 'assets/workspace.js', 'assets/notices.js', 'assets/settings.js', 'assets/upload-queue.js', 'assets/publisher.js', 'assets/preview.js', 'assets/viewer.mjs', 'assets/viewer.css' );
+$files = array( 'filewarden.php', 'uninstall.php', 'readme.txt', 'README.md', 'README.en.md', 'LICENSE', 'docs/setup.md', 'docs/deployment.md', 'languages/filewarden-fr_FR.mo', 'languages/filewarden-fr_FR.po', 'languages/filewarden-en_US.mo', 'languages/filewarden-en_US.po', 'assets/publication-frame.js', 'assets/publication.css', 'assets/media.js', 'assets/admin.js', 'assets/admin.css', 'assets/admin-controls.css', 'assets/workspace.js', 'assets/notices.js', 'assets/settings.js', 'assets/upload-queue.js', 'assets/publisher.js', 'assets/preview.js', 'assets/viewer.mjs', 'assets/viewer.css' );
 foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/assets/pdfjs', FilesystemIterator::SKIP_DOTS ) ) as $file ) {
 	if ( $file->isFile() && ! $file->isLink() ) {
 		$files[] = str_replace( '\\', '/', substr( $file->getPathname(), strlen( $root ) + 1 ) );
@@ -39,6 +39,12 @@ $files[] = 'assets/diagnostic.js';
 $files[] = 'assets/wordpress-tables.js';
 $files[] = 'assets/audit-filters.js';
 $files[] = 'docs/backup.md';
+foreach ( array( 'frontend', 'library', 'publication' ) as $screen ) {
+    $files[] = 'docs/images/filewarden-' . $screen . '.png';
+}
+foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
+    $files[] = $guide;
+}
 $files[] = 'docs/releases/v' . $version . '.md';
 $files[] = 'assets/illustrations/folder-welcome.png';
 $files[] = 'assets/branding/filewarden-logo-512.png';

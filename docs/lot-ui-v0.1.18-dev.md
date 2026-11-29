@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Corrections de recette et sauvegarde sélective — 0.1.18-dev
 
 GO explicite du propriétaire pour le lot complet. Livraison locale par ZIP pour sa recette ; aucune publication GitHub autorisée. Les précédents candidats et preuves sont conservés.

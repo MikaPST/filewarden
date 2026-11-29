@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.17-dev — lot correctif validé
 
 Ce premier lot correctif est complété par les [dernières corrections validées le 22 novembre](corrections-finales-v0.1.17-dev.md). Son archive b5ff reste une preuve historique ; le dernier ZIP livré et son empreinte figurent dans le document final.

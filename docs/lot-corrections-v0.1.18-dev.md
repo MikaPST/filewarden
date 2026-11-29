@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # Compléments validés — 0.1.18-dev
 
 GO explicite reçu le 23 novembre 2026, après validation de la démonstration Diagnostic. Livraison locale en ZIP pour recette par le propriétaire ; aucune publication GitHub autorisée pour ce candidat. Les sept axes initiaux restent inclus.

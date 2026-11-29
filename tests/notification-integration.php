@@ -11,11 +11,11 @@ foreach ( array( 'upload_mb', 'trash_days', 'audit_days' ) as $field ) {
 foreach ( array(5,10,15,20,30) as $seconds ) {
     FileWarden\SettingsConsole::save( array('notification_seconds'=>(string)$seconds), $service->audit );
     fw_assert( $seconds === FileWarden\Notice::duration(), 'An allowed notification duration was not persisted.' );
-    foreach ($preserved as $field=>$value) fw_assert($value === get_option('filewarden_'.$field), 'Notification settings reset another category.');
+    foreach ($preserved as $field=>$value) fw_assert((string)$value === (string)get_option('filewarden_'.$field), 'Notification settings reset another category.');
 }
 foreach ( array('0','6','31','10.5','-1','5x',array('10')) as $invalid ) {
     fw_reject(fn()=>FileWarden\SettingsConsole::save(array('notification_seconds'=>$invalid,'upload_mb'=>'27'),$service->audit),InvalidArgumentException::class,'Forged duration accepted.');
-    fw_assert(30 === FileWarden\Notice::duration() && $preserved['upload_mb'] === get_option('filewarden_upload_mb'), 'Invalid duration caused a partial settings update.');
+    fw_assert(30 === FileWarden\Notice::duration() && (string)$preserved['upload_mb'] === (string)get_option('filewarden_upload_mb'), 'Invalid duration caused a partial settings update.');
 }
 FileWarden\SettingsConsole::save(array('audit_days'=>(string)$preserved['audit_days']),$service->audit);
 fw_assert(30 === FileWarden\Notice::duration(),'Saving another category reset notification duration.');

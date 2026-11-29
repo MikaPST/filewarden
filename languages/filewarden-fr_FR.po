@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: \nLast-Translator: \nLanguage-Team: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPOT-Creation-Date: 2026-11-15T10:29:20+00:00\nPO-Revision-Date: 2026-11-15T10:29:20+00:00\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: FileWarden 1.0.0-rc.2\nReport-Msgid-Bugs-To: https://github.com/MikaPST/filewarden/issues\nPOT-Creation-Date: 2026-11-29 00:00+0000\nPO-Revision-Date: 2026-11-29 00:00+0000\nLast-Translator: Michaël PASTOR\nLanguage-Team: FileWarden contributors\nLanguage: fr_FR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "FileWarden"
 msgstr "FileWarden"
@@ -7,8 +7,8 @@ msgstr "FileWarden"
 msgid "https://filewarden.org"
 msgstr "https://filewarden.org"
 
-msgid "Private document management for WordPress (Beta preview)."
-msgstr "Gestion documentaire privée pour WordPress (version Bêta)."
+msgid "Private document management for WordPress (release candidate)."
+msgstr "Gestion documentaire privée pour WordPress (version candidate)."
 
 msgid "Michaël PASTOR"
 msgstr "Michaël PASTOR"
@@ -315,8 +315,8 @@ msgstr "Le contrôle sécurisé des fichiers est indisponible. Demandez à votre
 msgid "Remove the subfolders first. The folder and its documents were preserved."
 msgstr "Supprimez d’abord les sous-dossiers. Le dossier et ses documents ont été conservés."
 
-msgid "Folder deletion requires transactional database tables (InnoDB). Ask your host to check the three FileWarden tables. No folder was deleted."
-msgstr "La suppression exige des tables de base de données transactionnelles (InnoDB). Demandez à votre hébergeur de vérifier les trois tables FileWarden. Aucun dossier n’a été supprimé."
+msgid "This operation requires transactional database tables (InnoDB), including WordPress options when settings are changed. Run Diagnostics and review Storage and security after backing up the site."
+msgstr "Cette opération nécessite des tables transactionnelles (InnoDB), y compris la table options de WordPress pour les réglages. Lancez le Diagnostic et consultez Stockage et sécurité après avoir sauvegardé le site."
 
 msgid "Folder recovery could not be completed. The transaction was rolled back; check the database and retry."
 msgstr "La récupération du dossier n’a pas pu aboutir. La transaction a été annulée ; vérifiez la base de données et réessayez."
@@ -339,8 +339,8 @@ msgstr "Le fichier n’a pas pu être écrit ou relu depuis le stockage protég�
 msgid "FileWarden could not confirm that the document was recorded in the selected folder. Check the list before retrying."
 msgstr "FileWarden n’a pas pu confirmer l’enregistrement dans le dossier sélectionné. Vérifiez la liste avant de réessayer."
 
-msgid "The file was saved, but the audit entry could not be confirmed. Check the folder before retrying."
-msgstr "Le fichier a été enregistré, mais la trace d’audit n’a pas pu être confirmée. Vérifiez le dossier avant de réessayer."
+msgid "The import could not be confirmed because audit logging failed. Reload the folder before retrying."
+msgstr "L’import n’a pas pu être confirmé car le journal a échoué. Actualisez le dossier avant de réessayer."
 
 msgid "Another operation is using this folder. Try again in a moment."
 msgstr "Une autre opération utilise ce dossier. Réessayez dans un instant."

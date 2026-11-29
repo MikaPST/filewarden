@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.16-dev — lot autorisé
 
 GO de développement reçu le 15 novembre 2026. Le propriétaire autorise également le push, le tag et la release avec ZIP **uniquement après réussite des tests**. Aucun déploiement sur son site n’est inclus. Ce document consolide les décisions de ce nouveau lot ; les dix évolutions originales restent un périmètre de non-régression distinct.

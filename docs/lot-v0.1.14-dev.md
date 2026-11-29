@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.14-dev — réception locale
 
 Développement autorisé le 14 novembre 2026 pour les trois améliorations du [lot UI/UX validé](prochain-lot-uiux.md). **Candidat initial à corriger après recette utilisateur ; publication et push GitHub non autorisés.** Schéma 6 conservé ; aucune migration de documents ni de droits. Base Git locale : `0ca87e3`, modifications du lot non poussées.

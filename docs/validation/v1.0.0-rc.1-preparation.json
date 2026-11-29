@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-29",
+  "version": "1.0.0-rc.1",
+  "status": "local preparation; not published or stable-approved",
+  "baseline": "v0.1.19-beta.1",
+  "schema": 9,
+  "backup_manifest": 3,
+  "private_github_reporting": {
+    "enabled": true,
+    "verified_on": "2026-11-29",
+    "report_submitted": false
+  },
+  "tests": {
+    "phpunit": {
+      "tests": 151,
+      "assertions": 496,
+      "passed": true
+    },
+    "javascript": {
+      "tests": 8,
+      "passed": true
+    },
+    "gettext_entries": 809,
+    "php_syntax_files": 123,
+    "phpcs": "passed",
+    "composer_validate": "passed",
+    "composer_audit": {
+      "advisories": 0,
+      "abandoned": 0
+    },
+    "current_documentation_links": {
+      "guides": 16,
+      "source_and_archive": "passed"
+    },
+    "fresh_install": {
+      "wordpress": "6.8",
+      "defaults": "passed"
+    },
+    "upgrade": {
+      "from": "0.1.19-beta.1",
+      "wordpress": "7.1.5",
+      "bytes_uuid_policies_keys_settings": "preserved"
+    },
+    "pptx_original": {
+      "wordpress": "7.1.5",
+      "php": "8.2.35",
+      "version": "1.0.0-rc.1",
+      "real_multipart_upload": true,
+      "download_exact_bytes": true,
+      "original_unchanged": true,
+      "bytes": 10392666
+    },
+    "http_regressions": "passed; last cache assertion rerun with correct target-version environment",
+    "initial_test_launcher_failure": {
+      "product_defect": false,
+      "cause": "FILEWARDEN_TARGET_VERSION absent; historical default 0.1.17-dev",
+      "resolution": "reran only final HTTP checks with 1.0.0-rc.1; passed without weakening assertions"
+    },
+    "plugin_check": {
+      "version": "2.2.0",
+      "mode": "CLI runtime",
+      "wordpress": "7.1.5",
+      "errors": 0,
+      "warnings": 0,
+      "ignored_checks": false
+    }
+  },
+  "archive": {
+    "path": "build/filewarden-1.0.0-rc.1.zip",
+    "sha256": "70b4b2f1f3f7903363a696d3e94bf27aabf3f2c98eddbb3d1e3239c5ee8e2dec",
+    "bytes": 4481593,
+    "files": 388,
+    "svg_files": 71,
+    "assets_content_unchanged_from_beta": 299,
+    "asset_line_ending_only_differences": [
+      "filewarden/assets/publication.css",
+      "filewarden/assets/media.js",
+      "filewarden/assets/viewer.mjs",
+      "filewarden/assets/pdfjs/README.md",
+      "filewarden/assets/icons/file-plus-2.svg",
+      "filewarden/assets/icons/folder-plus.svg",
+      "filewarden/assets/icons/folder.svg",
+      "filewarden/assets/icons/shield-check.svg",
+      "filewarden/assets/icons/trash-2.svg",
+      "filewarden/assets/icons/LICENSE-lucide.txt",
+      "filewarden/assets/library.js"
+    ],
+    "all_members_match_source": true,
+    "all_members_match_installed_fixtures": [
+      "v19rcpptx",
+      "v19rcfresh68"
+    ],
+    "changed_runtime_services": [
+      "filewarden/includes/FileValidator.php",
+      "filewarden/includes/OfficeImages.php"
+    ]
+  },
+  "environment": {
+    "php": "8.2.35",
+    "database": "MariaDB 10.11.11",
+    "loopback_only": true
+  },
+  "not_revalidated": [
+    "GitHub RC CI matrix",
+    "cross-site encrypted restore campaign on this RC",
+    "multi-browser visual/manual screen-reader campaign",
+    "remote PCP Performance GUI",
+    "hosting isolation and volume benchmarks",
+    "independent security review"
+  ],
+  "publication": {
+    "commit_push_tag_release": false,
+    "wordpress_org_submission": false
+  },
+  "privacy": {
+    "personal_document_committed": false,
+    "raw_request_or_nonce_committed": false
+  },
+  "services_cleanup": {
+    "fixture_files_preserved": true,
+    "remaining_owned_services": 0,
+    "database_graceful_shutdown": true,
+    "http_servers": [
+      {
+        "identity_verified": true,
+        "fixture": "v19rcpptx",
+        "port": 8157
+      },
+      {
+        "identity_verified": true,
+        "fixture": "v19rcfresh68",
+        "port": 8158
+      }
+    ]
+  },
+  "archive_verification_note": "Public Beta uses LF for some text files; local Windows files differ only in line endings where listed. Asset contents and artwork are unchanged; all current ZIP bytes match current sources and both installed fixtures."
+}

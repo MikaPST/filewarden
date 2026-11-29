@@ -1,3 +1,5 @@
+> Archive de développement — décisions et résultats propres au lot d’origine. Pour l’état courant, consulter la [documentation RC](README.md) et la [liste de validation](checklist-stable.md).
+
 # FileWarden 0.1.12-dev.1 — réception des dix évolutions originales
 
 Date : 14 novembre 2026. Branche : `fix/ten-approved-evolutions`. Candidat correctif non publié ; main et la release 0.1.12-dev restent inchangés.

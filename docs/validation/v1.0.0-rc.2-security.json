@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-29",
+  "candidate": "1.0.0-rc.2",
+  "authorization": "owner requested local offensive audit and confirmed-finding fixes, without external scan module",
+  "scope": {
+    "local_code_and_disposable_loopback_wordpress": true,
+    "production_or_preproduction_tested": false,
+    "external_scan_module_used": false,
+    "independent_assessment": false
+  },
+  "baseline": {
+    "version": "1.0.0-rc.1",
+    "sha256": "70b4b2f1f3f7903363a696d3e94bf27aabf3f2c98eddbb3d1e3239c5ee8e2dec",
+    "archive_preserved": true
+  },
+  "finding": {
+    "id": "SEC-RC2-01",
+    "severity": "moderate integrity and audit consistency; no CVSS score assigned",
+    "reproduced_before": {
+      "operation_failed": true,
+      "mutation_persisted": true
+    },
+    "unauthenticated_exploitation_demonstrated": false,
+    "status": "fixed with transactions, prepared savepoints, cache invalidation and conservative file cleanup"
+  },
+  "results": {
+    "phpunit": {
+      "tests": 153,
+      "assertions": 631,
+      "passed": true
+    },
+    "javascript_tests": 8,
+    "syntax_php_files": 126,
+    "phpcs": "passed",
+    "composer_validate": "passed",
+    "composer_audit": {
+      "advisories": 0,
+      "abandoned": 0
+    },
+    "translations": {
+      "source_entries": 809,
+      "fr_en_complete": true
+    },
+    "offensive_http": {
+      "base": "http://127.0.0.1:8161",
+      "assertions": 97,
+      "result": "passed"
+    },
+    "fault_injection_wordpress_715": {
+      "passed": [
+        "folder_created",
+        "document_move_completed",
+        "document_copy_completed",
+        "document_trashed",
+        "document_restored",
+        "document_uploaded",
+        "document_trashed:late-bulk",
+        "settings_changed",
+        "settings_changed",
+        "all_file_types_enabled",
+        "nested-savepoint",
+        "recovery-move-preserves-retained-rules",
+        "myisam-options-fail-closed"
+      ],
+      "count": 13,
+      "wordpress": "7.1.5",
+      "candidate": "1.0.0-rc.2"
+    },
+    "fault_injection_wordpress_68": {
+      "passed": [
+        "folder_created",
+        "document_move_completed",
+        "document_copy_completed",
+        "document_trashed",
+        "document_restored",
+        "document_uploaded",
+        "document_trashed:late-bulk",
+        "settings_changed",
+        "settings_changed",
+        "all_file_types_enabled",
+        "nested-savepoint",
+        "recovery-move-preserves-retained-rules",
+        "myisam-options-fail-closed"
+      ],
+      "count": 13,
+      "wordpress": "6.8",
+      "candidate": "1.0.0-rc.2"
+    },
+    "existing_php_integration": {
+      "wordpress_68": "passed",
+      "wordpress_715": "passed"
+    },
+    "existing_http_regressions": "passed on WordPress 7.1.5",
+    "real_rc1_to_rc2_zip_upgrade": "passed; bytes, UUIDs, policies, folders, keys and settings preserved",
+    "portable_encrypted_export_and_cross_site_restore": "passed from WordPress 7.1.5 to empty WordPress 6.8, descriptions and plaintext hashes verified",
+    "original_pptx": {
+      "wordpress": "7.1.5",
+      "php": "8.2.35",
+      "version": "1.0.0-rc.2",
+      "real_multipart_upload": true,
+      "download_exact_bytes": true,
+      "original_unchanged": true,
+      "bytes": 10392666
+    },
+    "plugin_check": {
+      "version": "2.2.0",
+      "mode": "CLI runtime",
+      "wordpress": "7.1.5",
+      "errors": 0,
+      "warnings": 0,
+      "ignored_checks": false
+    },
+    "current_docs": {
+      "guides": 17,
+      "source_and_zip_links": "passed"
+    }
+  },
+  "environment": {
+    "php": "8.2.35",
+    "database": "MariaDB 10.11.11",
+    "sites": [
+      "6.8",
+      "7.1.5"
+    ]
+  },
+  "artifact": {
+    "path": "build/filewarden-1.0.0-rc.2.zip",
+    "sha256": "2746df5da50093e460f11ca10e2b53382879f9d24718eb9df072db00437c9e90",
+    "bytes": 4486689,
+    "files": 389,
+    "svg_files": 71,
+    "asset_bytes_identical_to_rc1": 299,
+    "all_files_match_source": true,
+    "all_files_match_installed_fixtures": [
+      "v19securityrc2c",
+      "v19rcfresh68",
+      "v19securityrestore"
+    ],
+    "changed_services": [
+      "filewarden/includes/AdminController.php",
+      "filewarden/includes/AdminWorkspace.php",
+      "filewarden/includes/DocumentService.php",
+      "filewarden/includes/FrontendAppearance.php",
+      "filewarden/includes/LibraryActions.php",
+      "filewarden/includes/Lifecycle.php",
+      "filewarden/includes/PublicationLogin.php",
+      "filewarden/includes/SettingsConsole.php"
+    ]
+  },
+  "compatibility_change": "Settings writes require a verified InnoDB WordPress options table; no automatic conversion",
+  "limitations": [
+    "no independent pentest",
+    "no real hosting or CDN/TLS/alias scan",
+    "no GitHub RC CI matrix execution",
+    "no new multi-browser/manual screen-reader campaign",
+    "no distributed cache/Redis/Memcached testing",
+    "no volumetric DoS or audit-growth benchmark",
+    "remote PCP Performance GUI remains indeterminate"
+  ],
+  "publication": {
+    "git_push_tag_release": false,
+    "wordpress_org_submission": false
+  },
+  "development_checks": {
+    "pre_release_failures_corrected": [
+      "two callback capture omissions found by integration tests",
+      "old fixture reused a global-read user, replaced with fresh limited accounts",
+      "old same-request scalar type assumptions replaced by exact persisted string checks per WordPress contract",
+      "three PCP warnings on internal savepoint concatenation resolved with prepared identifier queries; no exclusions"
+    ]
+  },
+  "privacy": {
+    "synthetic_fixtures_only_in_repository": true,
+    "personal_document_or_raw_nonce_committed": false
+  },
+  "services_cleanup": {
+    "http_servers": [
+      {
+        "identity_verified": true,
+        "port": 8157,
+        "fixture": "v19rcpptx"
+      },
+      {
+        "identity_verified": true,
+        "port": 8159,
+        "fixture": "v19securityrc2"
+      },
+      {
+        "identity_verified": true,
+        "port": 8160,
+        "fixture": "v19securityrc2b"
+      },
+      {
+        "identity_verified": true,
+        "port": 8161,
+        "fixture": "v19securityrc2c"
+      },
+      {
+        "identity_verified": true,
+        "port": 8162,
+        "fixture": "v19securityrestore"
+      }
+    ],
+    "database_graceful_shutdown": true,
+    "remaining_owned_services": 0,
+    "fixture_files_preserved": true
+  }
+}
