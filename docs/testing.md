@@ -53,3 +53,9 @@ Les assertions de deux anciens tests de réglages comparent désormais les valeu
 Les tests de pannes utilisent `tests/security-atomic-integration.php`. Les essais HTTP utilisent `tests/security-http-setup.php`, puis `FILEWARDEN_SECURITY_FIXTURE` pointant vers la fixture synthétique et `tests/security-http.py`. Ils exigent une cible jetable en boucle locale. La CI inclut ces régressions sans publier ni certifier le candidat.
 
 Pas de nouvelle campagne visuelle multi-navigateurs ou de lecteur d’écran, de charge distribuée, de cache Redis/Memcached, ni de vérification de l’hébergement réel. Les validations correspondantes restent ouvertes avant stable.
+
+## Publication RC vérifiée le 29 novembre 2026
+
+La RC1 historique a passé [23 contrôles](https://github.com/MikaPST/filewarden/actions/runs/46275403891) après correction de son seul POT de développement. Le ZIP public conserve les 388 membres originaux et son tag historique. La RC2 a passé [23 contrôles source](https://github.com/MikaPST/filewarden/actions/runs/46276055661), puis [24 contrôles de publication](https://github.com/MikaPST/filewarden/actions/runs/46276149536) après relance d’un délai réseau Firefox, sur le même commit. Aucun contrôle exclu. Le rapport PCP strict est conservé en artefact GitHub ; aucun résultat n’a été filtré pour masquer un signalement.
+
+Les deux ZIP publics ont été téléchargés, leurs SHA-256 vérifiés et chaque fichier comparé à son blob Git tagué. Résultats structurés : [preuve RC1](https://github.com/MikaPST/filewarden/blob/main/docs/validation/v1.0.0-rc.1-published.json) et [preuve RC2](https://github.com/MikaPST/filewarden/blob/main/docs/validation/v1.0.0-rc.2-published.json). La [recette humaine et d’hébergement](checklist-stable.md) reste distincte des résultats automatisés.

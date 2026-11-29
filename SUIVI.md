@@ -1,6 +1,6 @@
 # FileWarden — état courant
 
-Mise à jour : 29 novembre 2026. **Publication GitHub de 1.0.0-rc.2 explicitement autorisée**, avec tag/release, rapport de validation public et présentation du dépôt/readme. Schéma 9, manifeste 3. Aucune soumission WordPress.org ou stable autorisée.
+Mise à jour : 29 novembre 2026. **RC1 et RC2 publiées sur GitHub en préversions ; RC2 recommandée**, avec tag/release, rapport de validation public et présentation du dépôt/readme. Schéma 9, manifeste 3. Aucune soumission WordPress.org ou stable autorisée.
 
 ## Autorisations et travail courant
 
@@ -12,7 +12,7 @@ Le canal privé de sécurité GitHub a été choisi, activé et vérifié le 29 
 
 ## Référence publique historique
 
-Dernière release publique : [0.1.19-beta.1](https://github.com/MikaPST/filewarden/releases/tag/v0.1.19-beta.1), tag sur `ecaade2e2a2190fc4cc2d4f53d3e412463912963`. ZIP public : `build/github-filewarden-0.1.19-beta.1.zip`, SHA-256 `29dacec4d6f910670c6cca41d38bd957800d2af939cda6688f6f3fb847ed2415`.
+Ancienne référence publique Bêta : [0.1.19-beta.1](https://github.com/MikaPST/filewarden/releases/tag/v0.1.19-beta.1), tag sur `ecaade2e2a2190fc4cc2d4f53d3e412463912963`. ZIP public : `build/github-filewarden-0.1.19-beta.1.zip`, SHA-256 `29dacec4d6f910670c6cca41d38bd957800d2af939cda6688f6f3fb847ed2415`.
 
 Preuves Bêta conservées : `docs/validation/v0.1.19-beta.1-published.json` et `docs/validation/v0.1.19-beta.1-local.json`. CI source 21/21, publication 22/22 après reprise d’un incident externe d’installation WP-CLI. Ces résultats restent historiques et ne valident pas la RC.
 
@@ -37,3 +37,16 @@ Résultats RC2 locaux : 153 tests PHP/631 assertions, 97 vérifications HTTP off
 ## GO de publication du 29 novembre 2026
 
 Le propriétaire autorise explicitement la RC2 GitHub, son tag et sa release, ainsi que le rapport remanié en compte rendu des tests effectués. Il demande aussi une présentation complète du dépôt et du README. Revue de confidentialité avant commit ; dossier site/ exclu. La CI de la révision à publier doit être vérifiée et le ZIP de la release promu depuis l’artifact installé/testé. Rapport local antérieur conservé ; nouvelles preuves de publication séparées.
+
+## Prochain lot demandé pendant la publication
+
+Send et une entrée « Soutenir FileWarden » en bas des Préférences sont demandés pour la prochaine version envisagée stable. Le propriétaire souhaite être accompagné pour choisir la plateforme de dons/sponsoring ; aucun fournisseur, compte ni lien de paiement n’est encore retenu. Voir la feuille de route. Ne pas ajouter ces fonctions à la RC2 publiée ; concevoir leurs parcours, confirmer le lot et valider une nouvelle candidate avant une décision stable.
+
+## Publication vérifiée le 29 novembre 2026
+
+- **RC1 historique** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.1 ; tag `4645564a80880f9886d058bd88e56c96e42beb34`. 23/23 contrôles sur la branche de préparation historique. Son POT de développement était encore étiqueté Bêta ; correction isolée sur `1afef7364f10ba1e891a41f826b35a3b88b64924`, sans modifier le tag ou les 388 fichiers distribués. ZIP SHA-256 `5adf4ec98c0df93d1105b68844cf226563e3dfc5ad8382998fe8cd74838a70cf`. Tous les membres sont identiques à l’archive RC1 locale historique ; l’empreinte globale diffère à cause des métadonnées ZIP de construction.
+- **RC2 recommandée** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.2 ; tag sur `e3cb77a219cd3fd7afa1f38378123b5fa3bd3b15`. Source : [23/23 contrôles](https://github.com/MikaPST/filewarden/actions/runs/46276055661). Publication : [24/24 contrôles](https://github.com/MikaPST/filewarden/actions/runs/46276149536), tentative 2. ZIP SHA-256 `3b52c4ecace11e010c55f4b8de99a512a7d80a7e4de7529c170614d6f31dad2d` ; 392 fichiers, 71 SVG. Empreinte publique vérifiée et chaque membre comparé à son blob Git tagué.
+- PCP a signalé le README anglais supplémentaire à la racine du premier paquet de publication RC2. Il reste dans le dépôt et est exclu du ZIP WordPress ; lien en ligne conservé. Correction d’emballage uniquement, PCP local et CI repassés. Le propriétaire a explicitement autorisé l’actualisation du tag RC2 préparatoire avant toute release ; l’ancien commit `47a8de55b76fc028212854e05d197317c0d2bc7a` reste dans l’historique. Aucun déplacement de tag après publication.
+- Un délai d’attente réseau Firefox a expiré pendant une exécution ; relance ciblée sur le même commit, sans exclusion ni affaiblissement des assertions. La preuve publique conserve le numéro de tentative.
+- README FR/EN et trois captures réelles de démonstration publiés ; rapport public présenté comme validation de développement avec limites explicites. Send et financement restent uniquement dans la feuille de route.
+- Les preuves locales antérieures restent intactes. Nouvelles preuves : `docs/validation/v1.0.0-rc.1-published.json`, `docs/validation/v1.0.0-rc.2-published.json`. Les services locaux possédés ont été arrêtés ; fixtures conservées, dossier `site/` intact et non versionné.

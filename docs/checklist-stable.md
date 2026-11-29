@@ -12,7 +12,7 @@
 - [x] Actualiser les guides principaux et préserver leur état précédent dans les archives documentaires.
 - [x] Activer et vérifier le signalement privé des vulnérabilités sur GitHub, selon le choix du propriétaire.
 - [x] Harmoniser les métadonnées, catalogues FR/EN, index et instructions de contribution de la préparation locale RC.
-- [x] Vérifier les liens locaux des 18 guides courants et leur présence dans le ZIP RC.
+- [x] Vérifier les liens locaux des 18 guides du dépôt et des 17 guides du ZIP RC ; le README anglais reste disponible en ligne.
 - [ ] Confirmer le périmètre gelé et traiter les anomalies bloquantes ouvertes. Les fonctions différées de la [feuille de route](roadmap.md) ne sont pas des validations manquantes du périmètre courant.
 
 ## Contrôles techniques sur la révision RC exacte
@@ -27,7 +27,7 @@
 - [ ] Mauvais mot de passe, paquet altéré, interruption/reprise, destination invalide et capacité insuffisante : refus propre, aucun état partiel activé.
 - [ ] Diagnostic : Sodium absent, tables non transactionnelles, stockage inaccessible ; conseils précis et migration volontaire uniquement.
 - [x] Plugin Check officiel 2.2.0 en CLI sur le paquet installé (WordPress 7.1.5) : zéro erreur et zéro avertissement, aucune exclusion.
-- [ ] CI complète sur la révision RC destinée à être distribuée. Les résultats historiques Bêta sont référencés dans le [guide de test](testing.md), sans être réétiquetés RC.
+- [x] CI RC2 : 23/23 contrôles source et 24/24 publication, ZIP public comparé au tag et SHA-256 vérifié ; voir [les preuves RC2](https://github.com/MikaPST/filewarden/blob/main/docs/validation/v1.0.0-rc.2-published.json). Les résultats historiques ne sont pas réétiquetés.
 
 ## Recette humaine et hébergement
 
@@ -44,7 +44,7 @@ Pour chaque campagne, conserver : version, révision, SHA-256 du ZIP, environnem
 ## Décision de distribution
 
 - [ ] Licences, dépendances embarquées, identité du mainteneur, contact de sécurité et documentation relus.
-- [ ] Accord explicite du propriétaire pour publier la RC GitHub ; tag, révision, ZIP testé et empreinte concordants.
+- [x] Accord explicite du propriétaire et publication des RC1/RC2 GitHub ; tags, sources, ZIP testés et empreintes vérifiés. Cela ne vaut pas accord pour la stable.
 - [ ] Après recette RC : aucun défaut bloquant ouvert, preuves examinées et accord explicite du propriétaire pour **1.0.0 stable**.
 - [ ] Soumission WordPress.org : démarche et accord distincts, exigences de l’annuaire vérifiées au moment de la soumission. Une publication GitHub ne vaut pas acceptation dans l’annuaire.
 
