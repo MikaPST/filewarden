@@ -14,7 +14,7 @@ GUIDES = ['README.md', 'README.en.md', 'SECURITY.md', 'CONTRIBUTING.md', 'docs/R
           'docs/languages.md', 'docs/specifications/requirements.md']
 
 
-def verify(read, exists):
+def verify(read, exists, source_only=False):
     entry = read('filewarden.php')
     version = re.search(r'^ \* Version: (\S+)', entry, re.M)[1]
     assert f"define( 'FILEWARDEN_VERSION', '{version}' );" in entry
@@ -22,7 +22,9 @@ def verify(read, exists):
     assert re.search(r'^Stable tag: (\S+)', readme, re.M)[1] == version
     for label in ('Requires at least', 'Requires PHP'):
         assert re.search(r'^ \* ' + label + r': (\S+)', entry, re.M)[1] == re.search(r'^' + label + r': (\S+)', readme, re.M)[1]
-    guides = GUIDES + [f'docs/releases/v{version}.md']
+    # The English repository README stays online: PCP accepts only its standard
+    # root Markdown filenames in an installable WordPress plugin.
+    guides = [p for p in GUIDES if source_only or p != 'README.en.md'] + [f'docs/releases/v{version}.md']
     for guide in guides:
         contents = read(guide)
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', contents):
@@ -47,5 +49,5 @@ if __name__ == '__main__':
             assert not any('/site/' in n or '/.tools/' in n or '/docs/history/' in n for n in names)
             version, count = verify(lambda p: package.read('filewarden/' + p).decode('utf-8-sig'), lambda p: 'filewarden/' + p in names)
     else:
-        version, count = verify(lambda p: (ROOT / p).read_text(encoding='utf-8-sig'), lambda p: (ROOT / p).is_file())
+        version, count = verify(lambda p: (ROOT / p).read_text(encoding='utf-8-sig'), lambda p: (ROOT / p).is_file(), source_only=True)
     print(f'{version}: metadata and local links verified in {count} current guides.')

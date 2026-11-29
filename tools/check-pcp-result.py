@@ -11,5 +11,7 @@ else:
     if not isinstance(findings, list):
         raise ValueError('Unexpected PCP strict JSON report')
 if findings:
+    for finding in findings:
+        print(f"{finding.get('type', 'FINDING')}: {finding.get('code', 'unknown')}: {finding.get('message', '')}", file=sys.stderr)
     raise SystemExit('Plugin Check findings: ' + str(len(findings)))
 print('Plugin Check: zero errors and zero warnings; no ignored codes or checks.')

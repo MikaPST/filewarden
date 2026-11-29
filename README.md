@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/WordPress-6.8%2B-21759b" alt="WordPress 6.8 minimum" />
 </p>
 
-<p align="center"><strong>Français</strong> · <a href="README.en.md">English</a><br />
+<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/v1.0.0-rc.2/README.en.md">English</a><br />
 <a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.2">Télécharger la RC2</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
 
 ## Le projet

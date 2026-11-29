@@ -104,6 +104,13 @@ jobs:
           wp plugin install plugin-check --version=2.2.0 --path=/tmp/fw-fresh
           wp --require=/tmp/fw-fresh/wp-content/plugins/plugin-check/cli.php plugin check filewarden --path=/tmp/fw-fresh --format=strict-json > build/plugin-check.json
           python3 tools/check-pcp-result.py build/plugin-check.json
+      - name: Preserve official Plugin Check report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugin-check-report
+          path: build/plugin-check.json
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
