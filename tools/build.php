@@ -13,7 +13,7 @@ if ( isset( $argv[1] ) && 'v' . $version !== $argv[1] ) {
 	throw new RuntimeException( 'Git tag must match the plugin version: v' . $version );
 }
 $archive = 'filewarden-' . $version . '.zip';
-$output = $root . '/build';
+$output = getenv( 'FILEWARDEN_BUILD_DIR' ) ?: $root . '/build';
 if ( ! is_dir( $output ) && ! mkdir( $output, 0755 ) ) {
 	throw new RuntimeException( 'Cannot create build directory.' );
 }
@@ -31,6 +31,8 @@ foreach ( glob( $root . '/assets/icons/*.svg' ) as $file ) {
 $files[] = 'assets/icons/' . basename( $file );
 }
 $files[] = 'assets/icons/LICENSE-lucide.txt';
+$files[] = 'assets/send.js';
+$files[] = 'assets/receive.js';
 $files[] = 'assets/appearance.js';
 $files[] = 'assets/library.js';
 $files[] = 'assets/action-dialog.js';
@@ -42,10 +44,13 @@ $files[] = 'docs/backup.md';
 foreach ( array( 'frontend', 'library', 'publication' ) as $screen ) {
     $files[] = 'docs/images/filewarden-' . $screen . '.png';
 }
-foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
+foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'GOVERNANCE.md', 'COPYRIGHT.md', 'TRADEMARKS.md', 'LICENSING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
     $files[] = $guide;
 }
 $files[] = 'docs/releases/v' . $version . '.md';
+if ( '1.0.0-rc.2' !== $version ) {
+	$files[] = 'docs/releases/v1.0.0-rc.2.md';
+}
 $files[] = 'assets/illustrations/folder-welcome.png';
 $files[] = 'assets/branding/filewarden-logo-512.png';
 foreach ( glob( $root . '/includes/*.php' ) as $file ) {
@@ -59,5 +64,4 @@ foreach ( $files as $file ) {
 if ( ! $zip->close() ) {
 	throw new RuntimeException( 'ZIP finalization failed.' );
 }
-echo "Created build/$archive\n";
-
+echo "Created $output/$archive\n";

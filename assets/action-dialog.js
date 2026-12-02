@@ -25,7 +25,7 @@
             const details = event.target.closest('.fw-description-editor'); if (details) details.open = false;
         }, 0);
     });
-    const actions = new Set(['details', 'trash', 'move', 'copy', 'restore', 'delete_folder', 'rights']);
+    const actions = new Set(['details', 'trash', 'move', 'copy', 'restore', 'delete_folder', 'rights', 'folder_rights']);
     const actionURL = href => {
         try { const url = new URL(href, location.href); return url.origin === location.origin && url.pathname === location.pathname && url.searchParams.get('page') === 'filewarden' && actions.has(url.searchParams.get('panel')) ? url : null; }
         catch (_) { return null; }

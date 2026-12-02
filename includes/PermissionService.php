@@ -46,7 +46,7 @@ final class PermissionService {
 		} catch ( \DomainException $error ) {
 			return false;
 		}
-		if ( $user->has_cap( 'filewarden_read_all_files' ) ) {
+		if ( $user->has_cap( 'filewarden_read_all_files' ) || ( $user instanceof \WP_User && Delegations::allows( 'read_all', $user ) ) ) {
 			return true;
 		}
 		foreach ( $policies as $policy ) {

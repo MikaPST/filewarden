@@ -14,15 +14,4 @@ La [liste de validation](checklist-stable.md) est la source de décision. Des te
 
 ## Hors du périmètre gelé
 
-### Prochain lot demandé par le propriétaire — 29 novembre 2026
-
-Le propriétaire demande de concevoir, intégrer et valider **Send** avant la prochaine version qu’il envisage stable, ainsi qu’une entrée **« Soutenir FileWarden »** tout en bas du menu Préférences. Ce lot est distinct de la publication RC2 ; aucune de ces deux fonctions n’est livrée dans la RC2.
-
-- **Send / liens de partage temporaires** : définir ensemble les parcours et limites, l’autorisation de création et de révocation, l’expiration, la protection du jeton, la confidentialité des réponses, l’audit et les tests positifs/négatifs. Une validation d’une nouvelle candidate sera nécessaire avant la stable si ce périmètre est ajouté.
-- **Dons et sponsoring** : bouton ouvrant une interface de soutien pour particuliers, petites structures et entreprises. Le choix du prestataire, de l’URL, des modalités ponctuelles/récurrentes et des éventuelles contreparties reste à décider avec le propriétaire. Aucune plateforme ni URL de paiement n’est activée pour l’instant.
-
-Piste de conception à discuter : une page de soutien sur le site du projet, qui pourra orienter vers une plateforme de dons et de sponsoring choisie. Ne pas publier un compte ou un lien de collecte avant leur validation.
-
-Send et liens temporaires, versions/historique individuel, widgets natifs Gutenberg/Elementor, téléversement délégué en frontend, catégories/étiquettes, vues explorateur supplémentaires, importeur Shared Files dédié, statistiques avancées, ZIP multiples et S3/MinIO restent dans des lots futurs à concevoir/valider. Le code court reste l’intégration fournie pour WordPress et Elementor.
-
-Un bug de droits, d’intégrité, de chiffrement, de reprise ou une incompatibilité empêchant les usages annoncés est traité avant la stable. Une évolution fonctionnelle est planifiée séparément et ne doit pas se glisser dans le nettoyage documentaire RC. [Périmètre](specifications/requirements.md).
+La RC3 intègre Send, Receive et les délégations. Les liens GitHub Sponsors et Ko-fi figurent dans le dépôt. Versions de fichiers, wiki Markdown et stockage S3/MinIO restent des évolutions envisagées.

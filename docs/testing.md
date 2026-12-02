@@ -1,5 +1,15 @@
 # Validation et preuves
 
+## À chaque version
+
+Depuis la racine du projet, exécuter `.\tools\test-release.ps1` sous Windows ou `python3 tools/test-release.py` sous Linux et macOS. Installer au préalable les dépendances de développement avec `composer install`. La suite utilise Python 3, Node.js et PHP 8.2 ou supérieur avec les extensions nécessaires au projet, dont Sodium et ZIP.
+
+Le lanceur exécute les tests JavaScript et PHPUnit, vérifie la syntaxe, les standards WordPress, les traductions et la documentation, puis construit une archive dans un répertoire propre à cette exécution. Il compare ses fichiers avec les sources et contrôle les liens des guides à l'intérieur du ZIP. Le rapport `build/test-runs/<exécution>/report.json` donne le résultat de chaque étape et l’empreinte du paquet contrôlé. Un échec rend un code de sortie non nul. Le ZIP de préproduction en cours de recette reste disponible à son emplacement habituel.
+
+Les contrôles WordPress avec base de données, navigateur et deux installations distinctes pour la restauration s’exécutent dans GitHub Actions. La tâche « Quality and security checks » peut aussi être lancée manuellement sur une branche. Avant publication, vérifier le succès de toutes ses tâches pour le commit candidat et effectuer la recette visuelle sur la préproduction.
+
+Pour chaque anomalie corrigée, ajouter un cas qui distingue le comportement attendu de la régression dans la suite concernée. Les tests de droits couvrent notamment l’héritage, les délégations individuelles et leur révocation. Les scénarios Send couvrent le mot de passe, les documents restreints et la limite de téléchargements.
+
 La liste [vers la stable](checklist-stable.md) porte la décision de sortie. Ce guide indique comment produire des preuves ; il ne transforme pas une procédure écrite en test réussi.
 
 ## Référence publiée

@@ -151,6 +151,9 @@ final class Publication {
 		}
 		if ( ! $visible ) {
 			echo '<div class="fw-empty-state"><span class="fw-empty-symbol" aria-hidden="true">' . self::control_icon( '' === $search ? 'folder-open' : 'search' ) . '</span><h2>' . esc_html( '' === $search ? __( 'No documents to display', 'filewarden' ) : __( 'No results', 'filewarden' ) ) . '</h2><p>' . esc_html( '' === $search ? __( 'No documents are available to you in this folder at the moment.', 'filewarden' ) : __( 'No accessible documents match your search in this folder.', 'filewarden' ) ) . '</p>';
+			if ( ! is_user_logged_in() ) {
+				self::login_link( $return_url );
+			}
 			if ( '' !== $search ) {
 				echo '<a class="fw-empty-reset" href="' . esc_url( add_query_arg( $context + array( 'folder_id' => $reference ), admin_url( 'admin-post.php' ) ) ) . '">' . self::control_icon( 'rotate-ccw' ) . esc_html__( 'Clear search', 'filewarden' ) . '</a>';
 			}
@@ -223,11 +226,19 @@ final class Publication {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone frame; appearance helpers validate CSS tokens and escape every public identity field.
 		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( $title ) . '</title><link rel="stylesheet" href="' . esc_url( FrontendAppearance::stylesheet_url( 'publication' ) ) . '">' . FrontendAppearance::style() . '</head><body class="fw-public-theme"><main class="fw-denied-wrap">' . FrontendAppearance::brand() . '<section class="fw-denied fw-denied-' . esc_attr( self::denied_style( $style ) ) . '"><div class="fw-denied-symbol" aria-hidden="true">&#128274;</div><div class="fw-denied-copy"><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $message ) . '</p>';
 		if ( ! $technical && ! $logged_in ) {
-			$login = PublicationLogin::current();
-			$popup = 'elementor' === $login['mode'] ? ' data-fw-popup="' . esc_attr( $login['popup_id'] ) . '"' : '';
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- control_icon() returns only static allowlisted markup; the URL and label are escaped independently.
-			echo '<a class="fw-login" target="_top"' . $popup . ' href="' . esc_url( PublicationLogin::destination( $return_url ) ) . '">' . self::control_icon( 'log-in' ) . esc_html__( 'Sign in', 'filewarden' ) . '</a>'; }
+			self::login_link( $return_url ); }
 		echo '</div></section></main></body></html>';
+	}
+
+	/** Render the configured sign-in action.
+	 *
+	 * @param string $return_url Validated return URL.
+	 */
+	private static function login_link( $return_url ) {
+		$login = PublicationLogin::current();
+		$popup = 'elementor' === $login['mode'] ? ' data-fw-popup="' . esc_attr( $login['popup_id'] ) . '"' : '';
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- control_icon() returns only static allowlisted markup; the URL and label are escaped independently.
+		echo '<a class="fw-login" target="_top"' . $popup . ' href="' . esc_url( PublicationLogin::destination( $return_url ) ) . '">' . self::control_icon( 'log-in' ) . esc_html__( 'Sign in', 'filewarden' ) . '</a>';
 	}
 
 	/** Return a decorative functional icon without touching file-type artwork.

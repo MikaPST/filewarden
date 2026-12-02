@@ -11,7 +11,7 @@
         }
         for (const panel of panels) panel.hidden = '#' + panel.id !== link.getAttribute('href');
         const save = nav.closest('.fw-settings-layout').querySelector('form .submit');
-        if (save) save.hidden = ['backup', 'diagnostic'].includes(link.dataset.settingsSection);
+        if (save) save.hidden = ['backup', 'diagnostic', 'roles'].includes(link.dataset.settingsSection);
         if (focus) document.querySelector(link.getAttribute('href')).querySelector('h2').focus();
     };
     const tablist = nav.querySelector('.fw-settings-links') || nav;
@@ -100,3 +100,26 @@
         }
     });
 })();
+
+document.querySelectorAll('[data-fw-grants]').forEach(form => {
+    const boxes = [...form.querySelectorAll('input[type=checkbox]')];
+    const summary = form.querySelector('.fw-effective-grants');
+    const library = boxes.find(box => box.value === 'library');
+    const inherited = new Set(boxes.filter(box => box.disabled));
+    function refresh() {
+        const items = [];
+        for (const box of boxes) {
+            const dependent = !['library','deposit','send'].includes(box.value);
+            box.disabled = inherited.has(box) || (dependent && !library.checked);
+            if (box.checked && (!dependent || library.checked)) {
+                const item = document.createElement('li');
+                item.textContent = box.parentElement.textContent.trim();
+                items.push(item);
+            }
+        }
+        summary.querySelector('ul').replaceChildren(...items);
+        summary.hidden = !items.length;
+    }
+    form.addEventListener('change', refresh);
+    refresh();
+});

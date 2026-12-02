@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: FileWarden 1.0.0-rc.2\nReport-Msgid-Bugs-To: https://github.com/MikaPST/filewarden/issues\nPOT-Creation-Date: 2026-11-29 00:00+0000\nPO-Revision-Date: 2026-11-29 00:00+0000\nLast-Translator: Michaël PASTOR\nLanguage-Team: FileWarden contributors\nLanguage: fr_FR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+msgstr "Project-Id-Version: FileWarden 1.0.0-rc.3\nReport-Msgid-Bugs-To: https://github.com/MikaPST/filewarden/issues\nPOT-Creation-Date: 2026-11-29 00:00+0000\nPO-Revision-Date: 2026-11-29 00:00+0000\nLast-Translator: Michaël PASTOR\nLanguage-Team: FileWarden contributors\nLanguage: fr_FR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "FileWarden"
 msgstr "FileWarden"
@@ -2433,3 +2433,350 @@ msgstr "Les trois tables WordPress sont vérifiées en InnoDB. Relancez le diagn
 
 msgid "Conversion could not complete. Keep maintenance active and your independent backup. Check SQL permissions, database disk space and table size with your host; review and resume if the data is unchanged. No automatic rollback was attempted."
 msgstr "La conversion n’a pas pu se terminer. Maintenez la maintenance et conservez votre sauvegarde indépendante. Vérifiez les droits SQL, l’espace disque de la base et la taille des tables avec votre hébergeur ; revérifiez et reprenez si les données sont inchangées. Aucune annulation automatique n’a été tentée."
+
+msgid "Create a temporary link"
+msgstr "Créer un lien temporaire"
+
+msgid "Share type"
+msgstr "Type de partage"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Allow external file access by link"
+msgstr "Autoriser l’accès externe au document par lien"
+
+msgid "Shared text"
+msgstr "Texte partagé"
+
+msgid "Expiration in days"
+msgstr "Expiration en jours"
+
+msgid "Maximum accesses"
+msgstr "Nombre maximal d’accès"
+
+msgid "Optional password"
+msgstr "Mot de passe facultatif"
+
+msgid "Create link"
+msgstr "Créer le lien"
+
+msgid "Shared links"
+msgstr "Liens de partage"
+
+msgid "Share link"
+msgstr "Lien de partage"
+
+msgid "Copy link"
+msgstr "Copier le lien"
+
+msgid "Revoke link"
+msgstr "Révoquer le lien"
+
+msgid "Share unavailable"
+msgstr "Partage indisponible"
+
+msgid "Temporary share"
+msgstr "Partage temporaire"
+
+msgid "Copy text"
+msgstr "Copier le texte"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Show text"
+msgstr "Afficher le texte"
+
+msgid "Expires"
+msgstr "Expire le"
+
+msgid "Deposit into Documents to classify"
+msgstr "Déposer dans « Documents à classer »"
+
+msgid "Open the library"
+msgstr "Ouvrir la bibliothèque"
+
+msgid "Add documents to accessible folders"
+msgstr "Ajouter des documents dans les dossiers accessibles"
+
+msgid "Rename and edit descriptions"
+msgstr "Renommer et modifier les descriptions"
+
+msgid "Move or classify documents"
+msgstr "Déplacer ou classer des documents"
+
+msgid "Move documents to trash"
+msgstr "Mettre des documents à la corbeille"
+
+msgid "Read all private folders"
+msgstr "Consulter tous les dossiers privés"
+
+msgid "Edit document and folder access rules"
+msgstr "Modifier les droits des documents et dossiers"
+
+msgid "Roles and access"
+msgstr "Rôles et accès"
+
+msgid "By role"
+msgstr "Par rôle"
+
+msgid "By user"
+msgstr "Par utilisateur"
+
+msgid "Find a WordPress user"
+msgstr "Rechercher un utilisateur WordPress"
+
+msgid "WordPress role"
+msgstr "Rôle WordPress"
+
+msgid "Select"
+msgstr "Sélectionner"
+
+msgid "Inherited from role"
+msgstr "Hérité du rôle"
+
+msgid "Send and administration are reserved for administrators. Library actions require access to the library."
+msgstr "Send et l’administration sont réservés aux administrateurs. Les actions de gestion nécessitent l’accès à la bibliothèque."
+
+msgid "Access after saving"
+msgstr "Accès après enregistrement"
+
+msgid "Save permissions"
+msgstr "Enregistrer les permissions"
+
+msgid "Remove delegation"
+msgstr "Retirer la délégation"
+
+msgid "Add document"
+msgstr "Ajouter le document"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Edit folder access rules"
+msgstr "Modifier les droits du dossier"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "New Send"
+msgstr "Nouveau Send"
+
+msgid "Share name"
+msgstr "Nom du partage"
+
+msgid "Recipient page"
+msgstr "Page destinataire"
+
+msgid "Check the link or ask the sender for a new one."
+msgstr "Vérifiez le lien ou demandez un nouveau lien à la personne qui vous l’a envoyé."
+
+msgid "This link has expired. Ask the sender for a new link."
+msgstr "Ce lien a expiré. Demandez un nouveau lien à la personne qui vous l’a envoyé."
+
+msgid "This link has reached its access limit. Ask the sender for a new link."
+msgstr "Le nombre maximal d’accès a été atteint. Demandez un nouveau lien à la personne qui vous l’a envoyé."
+
+msgid "Sign in with an authorized account to open this share."
+msgstr "Connectez-vous avec un compte autorisé pour ouvrir ce partage."
+
+msgid "Incorrect password. Open the link again to retry."
+msgstr "Mot de passe incorrect. Ouvrez à nouveau le lien pour réessayer."
+
+msgid "Share a document or text with a temporary link. Choose when it expires, limit its uses and optionally protect it with a password."
+msgstr "Partagez un document ou un texte avec un lien temporaire. Choisissez sa durée, limitez le nombre d’accès et ajoutez un mot de passe si nécessaire."
+
+msgid "Edit Send"
+msgstr "Modifier le Send"
+
+msgid "Change the existing password"
+msgstr "Changer le mot de passe actuel"
+
+msgid "Protect with a password"
+msgstr "Protéger par mot de passe"
+
+msgid "Weak password"
+msgstr "Mot de passe faible"
+
+msgid "Moderate password"
+msgstr "Mot de passe moyen"
+
+msgid "Strong password"
+msgstr "Mot de passe fort"
+
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+msgid "Send expiration"
+msgstr "Expiration du Send"
+
+msgid "1 hour"
+msgstr "1 heure"
+
+msgid "1 day"
+msgstr "1 jour"
+
+msgid "2 days"
+msgstr "2 jours"
+
+msgid "3 days"
+msgstr "3 jours"
+
+msgid "7 days"
+msgstr "7 jours"
+
+msgid "14 days"
+msgstr "14 jours"
+
+msgid "30 days"
+msgstr "30 jours"
+
+msgid "Create and manage own Sends"
+msgstr "Créer et gérer ses Send"
+
+msgid "Members can manage their own Sends. Only administrators can grant external file access."
+msgstr "Les utilisateurs habilités peuvent gérer leurs propres Send. Seuls les administrateurs peuvent autoriser l’accès externe à un fichier."
+
+msgid "Anyone with the link can open this file without a WordPress account. The password, expiration and access limit still apply."
+msgstr "Toute personne disposant du lien peut ouvrir ce fichier sans compte WordPress. Le mot de passe éventuel, la date d’expiration et le nombre maximal d’accès s’appliquent."
+
+msgid "Choose a document"
+msgstr "Choisir un document"
+
+msgid "New deposit"
+msgstr "Nouveau dépôt"
+
+msgid "Reopen deposit"
+msgstr "Rouvrir le dépôt"
+
+msgid "Edit deposit"
+msgstr "Modifier le dépôt"
+
+msgid "Deposit name"
+msgstr "Nom du dépôt"
+
+msgid "Instructions for depositors"
+msgstr "Consignes pour le déposant"
+
+msgid "Expiration"
+msgstr "Expiration"
+
+msgid "Keep current expiry"
+msgstr "Conserver l’échéance actuelle"
+
+msgid "Total capacity (MB)"
+msgstr "Capacité totale (Mo)"
+
+msgid "Files per submission"
+msgstr "Fichiers par envoi"
+
+msgid "Leave blank to keep the current password."
+msgstr "Laissez vide pour conserver le mot de passe actuel."
+
+msgid "Create a temporary link to receive files. Depositors can send documents privately."
+msgstr "Créez un lien temporaire pour recevoir des fichiers. Les déposants peuvent transmettre leurs documents en privé."
+
+msgid "Deposit links"
+msgstr "Liens de dépôt"
+
+msgid "Files received"
+msgstr "Fichiers reçus"
+
+msgid "Closed"
+msgstr "Fermé"
+
+msgid "Expired"
+msgstr "Expiré"
+
+msgid "Deposit link"
+msgstr "Lien de dépôt"
+
+msgid "Close deposit"
+msgstr "Fermer le dépôt"
+
+msgid "No files received yet."
+msgstr "Aucun fichier reçu pour le moment."
+
+msgid "This deposit is unavailable."
+msgstr "Ce dépôt est fermé ou indisponible."
+
+msgid "Your files have been received."
+msgstr "Vos fichiers ont bien été reçus."
+
+msgid "Choose files or drop them here"
+msgstr "Choisissez vos fichiers ou glissez-les ici"
+
+msgid "Available space"
+msgstr "Espace disponible"
+
+msgid "Submit files"
+msgstr "Déposer les fichiers"
+
+msgid "This link expires on"
+msgstr "Ce lien expirera le"
+
+msgid "Private share preview"
+msgstr "Aperçu privé du partage"
+
+msgid "Preview share"
+msgstr "Visualiser le partage"
+
+msgid "Deposit settings could not be applied."
+msgstr "Impossible d’appliquer les réglages du dépôt."
+
+msgid "Deposit refused. Check the password, file formats, number of files and available space."
+msgstr "Dépôt refusé. Vérifiez le mot de passe, les formats, le nombre de fichiers et l’espace disponible."
+
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s jour"
+msgstr[1] "%s jours"
+
+msgid "Example: Hall renovation quotes"
+msgstr "Exemple : Devis pour le hall"
+
+msgid "List the documents you need (optional)."
+msgstr "Indiquez les documents attendus (facultatif)."
+
+msgid "Maximum available capacity (MB)"
+msgstr "Capacité maximale disponible (Mo)"
+
+msgid "Accepted file formats"
+msgstr "Formats de fichiers acceptés"
+
+msgid "Also accept OpenDocument and CSV files"
+msgstr "Accepter aussi les fichiers OpenDocument et CSV"
+
+msgid "Create deposit"
+msgstr "Créer le dépôt"
+
+msgid "Open for deposits"
+msgstr "Ouvert"
+
+msgid "Preview deposit"
+msgstr "Visualiser le dépôt"
+
+msgid "Private deposit preview"
+msgstr "Aperçu privé du dépôt"
+
+msgid "Make another deposit"
+msgstr "Effectuer un autre dépôt"
+
+msgid "Your selection"
+msgstr "Votre sélection"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Total selected"
+msgstr "Taille totale"
+
+msgid "Files"
+msgstr "Fichiers"
+
+msgid "File limit reached."
+msgstr "Nombre maximal de fichiers dépassé."
+
+msgid "Unsupported format or insufficient space."
+msgstr "Format non accepté ou espace insuffisant."

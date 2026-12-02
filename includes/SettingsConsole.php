@@ -26,6 +26,11 @@ final class SettingsConsole {
 				'description' => __( 'Personalize how FileWarden behaves.', 'filewarden' ),
 				'icon'        => 'sliders-horizontal',
 			),
+			'roles'     => array(
+				'label'       => __( 'Roles and access', 'filewarden' ),
+				'description' => '',
+				'icon'        => 'users',
+			),
 			'storage'   => array(
 				'label'       => __( 'Storage and security', 'filewarden' ),
 				'description' => __( 'Keep your documents separate from the plugin code.', 'filewarden' ),
@@ -52,6 +57,9 @@ final class SettingsConsole {
 				'icon'        => 'scroll-text',
 			),
 		);
+		if ( ! Delegations::admin() ) {
+			unset( $sections['roles'] );
+		}
 		$filtered = apply_filters( 'filewarden_settings_sections', $sections );
 		foreach ( is_array( $filtered ) ? $filtered : array() as $id => $section ) {
 			if ( ! is_string( $id ) || '' === $id || sanitize_key( $id ) !== $id || ! is_array( $section )
@@ -208,7 +216,7 @@ final class SettingsConsole {
 		echo '</div></nav><section class="fw-content">';
 		$ui->form_start( 'settings' );
 		foreach ( $sections as $id => $section ) {
-			if ( in_array( $id, array( 'backup', 'diagnostic' ), true ) ) {
+			if ( in_array( $id, array( 'backup', 'diagnostic', 'roles' ), true ) ) {
 				continue; }
 			echo '<section id="fw-settings-' . esc_attr( $id ) . '" class="fw-settings-panel"><h2 tabindex="-1">' . esc_html( $section['label'] ) . '</h2><p class="fw-settings-description">' . esc_html( $section['description'] ) . '</p>';
 			if ( 'general' === $id ) {
@@ -251,6 +259,7 @@ final class SettingsConsole {
 		$ui->form_start( 'database_repair' );
 		echo '</form>';
 		self::import_confirmation();
+		Delegations::settings();
 		BackupConsole::render();
 		DiagnosticConsole::render();
 		echo '</section></div></div>';

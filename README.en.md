@@ -4,13 +4,13 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.2">Download RC2</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Validation report</a></p>
+<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.3">Download RC3</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Validation report</a></p>
 
 ## About the project
 
 FileWarden is a **free, open-source, GPL-2.0-or-later** WordPress plugin for organising private document libraries and publishing folders according to visitor permissions. It uses local private storage and a bundled viewer, without sending documents to a third-party preview service.
 
-**Current candidate: 1.0.0-rc.2.** This prerelease is intended for preproduction acceptance. It is not a stable release or an independent security certification. Follow the [stable-readiness checklist](docs/checklist-stable.md).
+**Current candidate: 1.0.0-rc.3.** This prerelease is intended for preproduction acceptance. It is not a stable release or an independent security certification. Follow the [stable-readiness checklist](docs/checklist-stable.md).
 
 ## Screenshots
 
@@ -94,8 +94,14 @@ The [validation report](docs/security-review-rc2.md) records scope, environments
 
 ## Roadmap and contributions
 
-The RC freezes delivered functionality for validation. File versions/history, temporary **Send** links, dedicated native blocks/widgets, delegated public uploads, tags/categories, bulk ZIP downloads, S3/MinIO and multisite are future work without committed dates. See the [roadmap](docs/roadmap.md) and [scope](docs/specifications/requirements.md).
+The RC freezes delivered functionality for validation. File versions/history, dedicated native blocks/widgets, delegated public uploads, tags/categories, bulk ZIP downloads, S3/MinIO and multisite are future work without committed dates. See the [roadmap](docs/roadmap.md) and [scope](docs/specifications/requirements.md).
 
 Use [GitHub Issues](https://github.com/MikaPST/filewarden/issues) for ordinary bugs and proposals, and read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a patch. Suspected vulnerabilities must use [private GitHub reporting](https://github.com/MikaPST/filewarden/security/advisories/new); never attach real private documents, credentials or exploit details to a public issue.
 
 Created and maintained by **[Michaël PASTOR](https://michael-pastor.fr)**. Project website: **[filewarden.org](https://filewarden.org)**. [GPL-2.0-or-later](LICENSE); third-party notices are retained with their resources.
+
+## Governance and support
+
+Michaël PASTOR maintains FileWarden. All features, including security features, remain free to self-host. Donations are optional. The project is exploring professional services. RC3 introduces temporary Send links, Receive deposits and delegated access.
+
+[Governance](GOVERNANCE.md) · [Licensing and credits](LICENSING.md) · [Project identity](TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)

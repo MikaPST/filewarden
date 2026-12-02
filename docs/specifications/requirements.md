@@ -1,6 +1,8 @@
 # Périmètre de la première stable
 
-Référence courante pour la préparation **1.0.0-rc.2**, gelée sur les fonctionnalités de la Bêta publiée. L’ancienne vision générale est archivée ; une fonctionnalité envisagée n’est pas présentée comme livrée. Le passage en stable exige encore la [liste de validation](../checklist-stable.md).
+Le lot complémentaire validé pour la RC3 couvre Send, les délégations individuelles et par rôle, la modale des droits des dossiers et la connexion dans les vues vides. [Notes de la RC3](../releases/v1.0.0-rc.3.md).
+
+Référence historique pour la préparation **1.0.0-rc.2**, gelée sur les fonctionnalités de la Bêta publiée. L’ancienne vision générale est archivée ; une fonctionnalité envisagée n’est pas présentée comme livrée. Le passage en stable exige encore la [liste de validation](../checklist-stable.md).
 
 ## Inclus
 

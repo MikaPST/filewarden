@@ -30,8 +30,10 @@ final class DocumentDescription {
 	 * @throws \InvalidArgumentException If the logical identifier is invalid.
 	 */
 	public static function save( DocumentService $service, $uuid, $value ) {
-		$service->require_capability( 'filewarden_edit_files' );
-		$service->require_capability( 'filewarden_manage_permissions' );
+		if ( ! Delegations::allows( 'edit' ) ) {
+			$service->require_capability( 'filewarden_edit_files' );
+			$service->require_capability( 'filewarden_manage_permissions' );
+		}
 		if ( ! is_string( $uuid ) || ! wp_is_uuid( $uuid, 4 ) ) {
 			throw new \InvalidArgumentException( 'Invalid document.' );
 		}

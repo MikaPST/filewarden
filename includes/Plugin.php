@@ -67,6 +67,11 @@ final class Plugin {
 		$content = new ContentController( $service );
 		$admin   = new AdminController( $service );
 		Publication::register( $service );
+		add_action( 'admin_post_filewarden_grants', static fn() => Delegations::save( $service ) );
+		add_action( 'deleted_user', static fn( $id ) => delete_option( 'filewarden_grants_user_' . (int) $id ) );
+		DelegatedLibrary::register( $service );
+		Send::register( $service );
+		Receive::register( $service );
 		add_filter( 'media_row_actions', array( $admin, 'media_action' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $admin, 'media_assets' ) );
 		add_action( 'rest_api_init', array( $rest, 'register' ) );

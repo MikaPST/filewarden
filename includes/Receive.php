@@ -1,0 +1,359 @@
+<?php
+/** Temporary, write-only document deposits.
+ *
+ * @package FileWarden
+ */
+
+namespace FileWarden;
+
+/** Manage temporary, capacity-limited private inboxes. */
+final class Receive {
+	const PREFIX   = 'filewarden_receive_';
+	const STANDARD = array( 'pdf', 'docx', 'xlsx', 'pptx', 'jpg', 'jpeg', 'png', 'zip' );
+	const EXTRA    = array( 'odt', 'ods', 'odp', 'csv' );
+	const HOURS    = array( 1, 24, 48, 72, 168, 336, 720 );
+
+	/** Register management and anonymous deposit routes.
+	 *
+	 * @param DocumentService $service FileWarden services.
+	 */
+	public static function register( $service ) {
+		add_action( 'admin_post_filewarden_receive_manage', static fn() => self::manage( $service ) );
+		foreach ( array( 'admin_post_', 'admin_post_nopriv_' ) as $prefix ) {
+			add_action( $prefix . 'filewarden_receive', static fn() => self::visit( $service ) );
+		}
+	}
+
+	/** Determine whether the inbox accepts submissions.
+	 *
+	 * @param array|null $box Deposit metadata.
+	 */
+	public static function active( $box ) {
+		return is_array( $box ) && empty( $box['closed'] ) && $box['until'] > time();
+	}
+
+	/** Return the allowed outer file extensions.
+	 *
+	 * @param array|null $box Deposit metadata.
+	 */
+	public static function formats( $box ) {
+		return empty( $box['extra'] ) ? self::STANDARD : array_merge( self::STANDARD, self::EXTRA );
+	}
+
+	/** Derive the site-bound secret for this deposit.
+	 *
+	 * @param string $id Deposit identifier.
+	 */
+	private static function token( $id ) {
+		return hash_hmac( 'sha256', 'filewarden/receive/' . $id, wp_salt( 'auth' ) );
+	}
+
+	/** Build the depositor URL.
+	 *
+	 * @param string $id Deposit identifier.
+	 */
+	public static function link( $id ) {
+		return add_query_arg(
+			array(
+				'action' => 'filewarden_receive',
+				'box'    => $id,
+				'k'      => self::token( $id ),
+			),
+			admin_url( 'admin-post.php' )
+		);
+	}
+
+	/** List inboxes for the authorized management screen.
+	 */
+	public static function boxes() {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Read current site inboxes.
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT option_name, option_value FROM %i WHERE option_name LIKE %s ORDER BY option_id DESC', $wpdb->options, $wpdb->esc_like( self::PREFIX ) . '%' ), ARRAY_A );
+		$result = array();
+		foreach ( $rows as $row ) {
+			$result[ substr( $row['option_name'], strlen( self::PREFIX ) ) ] = json_decode( $row['option_value'], true );
+		}
+		return $result;
+	}
+
+	/** Read current inbox settings under the writer lock.
+	 *
+	 * @param string $id Deposit identifier.
+	 */
+	private static function read( $id ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Bypass stale option caches for quota and revocation.
+		return json_decode( (string) $wpdb->get_var( $wpdb->prepare( 'SELECT option_value FROM %i WHERE option_name = %s', $wpdb->options, self::PREFIX . $id ) ), true );
+	}
+
+	/** Commit the inbox metadata and audit event together.
+	 *
+	 * @param string          $id Deposit identifier.
+	 * @param array|null      $box Deposit metadata.
+	 * @param DocumentService $service FileWarden services.
+	 * @param string          $event Audit event.
+	 * @throws \RuntimeException On a failed storage or database operation.
+	 */
+	private static function save( $id, $box, $service, $event ) {
+		$name = self::PREFIX . $id;
+		LibraryActions::options_transaction(
+			array( $name ),
+			static function () use ( $name, $box, $service, $event ) {
+				$json = wp_json_encode( $box, JSON_THROW_ON_ERROR );
+				if ( ! update_option( $name, $json, false ) && get_option( $name ) !== $json ) {
+					throw new \RuntimeException();
+				}
+				$service->audit->record( $event );
+			}
+		);
+	}
+
+	/** Apply an authenticated management operation.
+	 *
+	 * @param DocumentService $service FileWarden services.
+	 * @throws \DomainException On invalid input or permissions.
+	 */
+	public static function manage( $service ) {
+		if ( ! Delegations::admin() || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
+			wp_die( '', '', 403 );
+		}
+		$id = sanitize_text_field( wp_unslash( $_POST['box'] ?? '' ) );
+		check_admin_referer( 'fw-receive-' . $id );
+		$new = '' === $id;
+		$id  = $new ? wp_generate_uuid4() : $id;
+		if ( ! wp_is_uuid( $id, 4 ) ) {
+			wp_die( '', '', 400 );
+		}
+		try {
+			$lock = $service->repository->lock( 'receive:' . $id );
+			try {
+				$box = $new ? array(
+					'files'    => array(),
+					'used'     => 0,
+					'closed'   => false,
+					'password' => '',
+				) : self::read( $id );
+				if ( ! $box ) {
+					throw new \DomainException();
+				}
+				$op = sanitize_key( wp_unslash( $_POST['op'] ?? '' ) );
+				if ( ! $new && 'download' === $op ) {
+					$file = $box['files'][ sanitize_key( wp_unslash( $_POST['file'] ?? '' ) ) ] ?? null;
+					if ( ! $file ) {
+						throw new \DomainException();
+					}
+					$stream = $service->storage->open( $file['key'], $file['size'] );
+					nocache_headers();
+					header( 'X-Content-Type-Options: nosniff' );
+					header( 'Content-Type: application/octet-stream' );
+					header( "Content-Disposition: attachment; filename*=UTF-8''" . rawurlencode( $file['name'] ) );
+					fpassthru( $stream );
+					// phpcs:ignore WordPress.WP.AlternativeFunctions -- Release the private storage handle.
+					fclose( $stream );
+					return;
+				}
+				if ( ! $new && 'close' === $op ) {
+					$box['closed'] = true;
+				} elseif ( in_array( $op, array( 'save', 'reopen' ), true ) ) {
+					$title = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );
+					$cap   = filter_var( wp_unslash( $_POST['cap'] ?? '' ), FILTER_VALIDATE_INT );
+					$batch = filter_var( wp_unslash( $_POST['batch'] ?? '' ), FILTER_VALIDATE_INT );
+					$hours = filter_var( wp_unslash( $_POST['hours'] ?? '' ), FILTER_VALIDATE_INT );
+					if ( false === $hours || '' === $title || $cap < 1 || $cap > 1024 || $cap * MB_IN_BYTES - $box['used'] > self::available( $service ) || $cap * MB_IN_BYTES < $box['used'] || $batch < 1 || $batch > 20 ) {
+						throw new \DomainException();
+					}
+					if ( in_array( $hours, self::HOURS, true ) ) {
+						$box['until'] = time() + HOUR_IN_SECONDS * $hours;
+					} elseif ( $new || 'reopen' === $op || 0 !== $hours ) {
+						throw new \DomainException();
+					}
+					$box['title']   = mb_substr( $title, 0, 100 );
+					$box['message'] = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['instructions'] ?? '' ) ), 0, 500 );
+					$box['cap']     = $cap;
+					$box['batch']   = $batch;
+					$box['extra']   = isset( $_POST['extra'] );
+					if ( 'reopen' === $op ) {
+						$box['closed'] = false;
+					}
+					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate the exact password bytes before hashing.
+					$key = wp_unslash( $_POST['password'] ?? '' );
+					if ( ! isset( $_POST['protected'] ) ) {
+						$box['password'] = '';
+					} elseif ( is_string( $key ) && strlen( $key ) > 0 && strlen( $key ) <= 256 ) {
+						$box['password'] = wp_hash_password( hash( 'sha256', $key ) );
+					} elseif ( '' === $box['password'] || '' !== $key ) {
+						throw new \DomainException();
+					}
+				} else {
+					throw new \DomainException();
+				}
+				self::save( $id, $box, $service, 'receive_' . $op );
+			} finally {
+				$service->repository->unlock( $lock );
+			}
+		} catch ( \Throwable $error ) {
+			wp_die( esc_html__( 'Deposit settings could not be applied.', 'filewarden' ), '', 400 );
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=filewarden-receive' ) );
+		exit;
+	}
+
+	/** Measure private storage after a 16 MiB reserve and encryption headroom.
+	 *
+	 * @param DocumentService $service Storage owner.
+	 */
+	public static function available( $service ) {
+		try {
+			$free = FileIO::attempt( fn() => disk_free_space( $service->storage->root() ) );
+			if ( ! is_numeric( $free ) ) {
+				return 0;
+			}
+			$quota = apply_filters( 'filewarden_receive_free_bytes', $free );
+			return is_numeric( $quota ) ? max( 0, (int) floor( ( min( $free, $quota ) - 16 * MB_IN_BYTES ) / 1.05 ) ) : 0;
+		} catch ( \Throwable $error ) {
+			return 0;
+		}
+	}
+
+	/** Render the deposit page or accept a submission.
+	 *
+	 * @param DocumentService $service FileWarden services.
+	 * @throws \DomainException On invalid input or permissions.
+	 */
+	public static function visit( $service ) {
+		nocache_headers();
+		header( 'Cache-Control: private, no-store' );
+		header( 'Referrer-Policy: no-referrer' );
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self' 'nonce-" . FrontendAppearance::nonce() . "'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" );
+		$id      = sanitize_text_field( wp_unslash( $_GET['box'] ?? '' ) );
+		$key     = sanitize_text_field( wp_unslash( $_GET['k'] ?? '' ) );
+		$box     = null;
+		$message = '';
+		try {
+			if ( ! wp_is_uuid( $id, 4 ) || ! hash_equals( self::token( $id ), $key ) ) {
+				throw new \DomainException();
+			}
+			$lock = $service->repository->lock( 'receive:' . $id );
+			try {
+				$box = self::read( $id );
+				if ( ! self::active( $box ) ) {
+					throw new \DomainException();
+				}
+				if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
+					if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) ), 'fw-deposit-' . $id ) ) {
+						throw new \DomainException();
+					}
+					if ( $box['password'] ) {
+						// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate the exact password bytes before hashing.
+						$pass     = wp_unslash( $_POST['password'] ?? '' );
+						$throttle = 'fw_recv_' . $id;
+						$count    = (int) get_transient( $throttle );
+						if ( $count >= 10 || ! is_string( $pass ) || strlen( $pass ) > 256 || ! wp_check_password( hash( 'sha256', $pass ), $box['password'] ) ) {
+							if ( $count < 10 ) {
+								set_transient( $throttle, $count + 1, 300 );
+							}
+							throw new \DomainException();
+						}
+					}
+					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate provenance, structure and content inside deposit().
+					$names   = self::deposit( $service, $id, $box, $_FILES['documents'] ?? array() );
+					$receipt = bin2hex( random_bytes( 20 ) );
+					set_transient(
+						'fw_receipt_' . $receipt,
+						array(
+							'id'    => $id,
+							'names' => $names,
+						),
+						300
+					);
+					setcookie(
+						'fw_receipt_' . $id,
+						$receipt,
+						array(
+							'expires'  => time() + 300,
+							'path'     => wp_parse_url( admin_url( 'admin-post.php' ), PHP_URL_PATH ),
+							'secure'   => is_ssl(),
+							'httponly' => true,
+							'samesite' => 'Strict',
+						)
+					);
+					wp_safe_redirect( add_query_arg( 'received', '1', self::link( $id ) ), 303 );
+					return;
+				}
+			} finally {
+				$service->repository->unlock( $lock );
+			}
+		} catch ( \Throwable $error ) {
+			status_header( self::active( $box ) ? 400 : 404 );
+			$message = __( 'Deposit refused. Check the password, file formats, number of files and available space.', 'filewarden' );
+		}
+		$names = array();
+		if ( self::active( $box ) && isset( $_GET['received'] ) ) {
+			$receipt = sanitize_key( wp_unslash( $_COOKIE[ 'fw_receipt_' . $id ] ?? '' ) );
+			if ( preg_match( '/^[a-f0-9]{40}$/D', $receipt ) ) {
+				$record = get_transient( 'fw_receipt_' . $receipt );
+				if ( is_array( $record ) && $id === $record['id'] ) {
+					$names = $record['names'];
+					delete_transient( 'fw_receipt_' . $receipt );
+				}
+			}
+		}
+		ReceiveConsole::public_page( $id, $box, $message, $names, self::active( $box ) ? self::available( $service ) : 0 );
+		exit;
+	}
+
+	/** Validate the entire submission before storing its files.
+	 *
+	 * @param DocumentService $service FileWarden services.
+	 * @param string          $id Deposit identifier.
+	 * @param array|null      $box Deposit metadata.
+	 * @param array           $uploads PHP upload descriptors.
+	 * @throws \DomainException On invalid input or permissions.
+	 * @throws \Throwable When storage or metadata persistence fails.
+	 */
+	private static function deposit( $service, $id, $box, $uploads ) {
+		$names = $uploads['name'] ?? null;
+		if ( ! is_array( $names ) || ! $names || count( $names ) > $box['batch'] || count( $box['files'] ) + count( $names ) > 10000 ) {
+			throw new \DomainException();
+		}
+		$limit   = min( wp_max_upload_size(), max( 1, (int) get_option( 'filewarden_upload_mb', 50 ) ) * MB_IN_BYTES );
+		$pending = array();
+		$ceiling = min( $box['cap'] * MB_IN_BYTES, $box['used'] + self::available( $service ) );
+		foreach ( $names as $i => $name ) {
+			$temp = $uploads['tmp_name'][ $i ] ?? '';
+			if ( UPLOAD_ERR_OK !== ( $uploads['error'][ $i ] ?? null ) || ! is_uploaded_file( $temp ) ) {
+				throw new \DomainException();
+			}
+			$size         = filesize( $temp );
+			$name         = sanitize_file_name( $name );
+			$ext          = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+			$box['used'] += $size;
+			if ( $size < 1 || $size > $limit || $box['used'] > $ceiling || ! in_array( $ext, self::formats( $box ), true ) ) {
+				throw new \DomainException();
+			}
+			FileValidator::validate( $temp, $ext );
+			$pending[] = compact( 'name', 'size', 'temp' );
+		}
+		$stored = array();
+		try {
+			foreach ( $pending as $file ) {
+				$key                                 = $service->storage->put( $file['temp'], $file['size'] );
+				$stored[]                            = $key;
+				$box['files'][ wp_generate_uuid4() ] = array(
+					'name' => $file['name'],
+					'size' => $file['size'],
+					'key'  => $key,
+				);
+			}
+			self::save( $id, $box, $service, 'receive_deposit' );
+			return array_column( $pending, 'name' );
+		} catch ( \Throwable $error ) {
+			foreach ( $stored as $key ) {
+				$service->storage->remove( $key );
+			}
+			throw $error;
+		}
+	}
+}

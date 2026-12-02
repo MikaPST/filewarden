@@ -3,7 +3,7 @@ Contributors: mikapst
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.1
-Stable tag: 1.0.0-rc.2
+Stable tag: 1.0.0-rc.3
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Private document management, inherited access rules and encrypted library migrat
 
 == Description ==
 
-FileWarden provides a private document library and shortcode folder publication for single-site WordPress. This 1.0.0-rc.2 Release Candidate is a prerelease for preproduction acceptance, not a stable release or a WordPress.org submission. The Stable tag field identifies this package for validation; directory submission is a separate step.
+FileWarden provides a private document library and shortcode folder publication for single-site WordPress. This 1.0.0-rc.3 Release Candidate is a prerelease for preproduction acceptance, not a stable release or a WordPress.org submission. The Stable tag field identifies this package for validation; directory submission is a separate step.
 
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
 * Document details, optional private descriptions (400 characters), exact-content duplicate review and independent copies.
@@ -22,7 +22,7 @@ FileWarden provides a private document library and shortcode folder publication 
 * Encrypted backup and migration with selective contents. No WordPress accounts, account passwords or source encryption keys are exported.
 * French and English interfaces, protected PDF/image previews and local PDF.js.
 
-The RC also corrects Office imports containing validated static SVG and WDP media. Standalone SVG imports, active scripts, macros and external Office relationships remain refused by default. File version history, temporary sharing links, native editor widgets, delegated frontend uploads, multisite and external object storage are future scope.
+The RC also corrects Office imports containing validated static SVG and WDP media. Standalone SVG imports, active scripts, macros and external Office relationships remain refused by default. RC3 adds temporary Send links and role/account library delegation. File version history, native editor widgets, delegated frontend uploads, multisite and external object storage are future scope.
 
 == Installation ==
 
@@ -52,6 +52,9 @@ No. Follow docs/checklist-stable.md. Automated checks do not replace hosting, se
 Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewarden/security/advisories/new . Do not post sensitive documents or exploitation details in a public issue. See SECURITY.md.
 
 == Changelog ==
+
+= 1.0.0-rc.3 =
+* Temporary document and text shares, individual and role-based delegation, folder permissions dialog and sign-in for anonymous empty-folder views.
 
 = 1.0.0-rc.2 =
 * Release Candidate: current documentation, stable checklist and metadata.

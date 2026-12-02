@@ -97,7 +97,9 @@ final class DocumentService {
 	 * @throws \InvalidArgumentException If the policy is invalid.
 	 */
 	public function change_policy( $kind, $identifier, array $policy ) {
-		$this->require_capability( 'filewarden_manage_permissions' );
+		if ( ! Delegations::allows( 'policy' ) ) {
+			$this->require_capability( 'filewarden_manage_permissions' );
+		}
 		if ( ! in_array( $kind, array( 'folder', 'document' ), true ) ) {
 			throw new \InvalidArgumentException( 'Invalid policy target.' );
 		}
@@ -307,13 +309,18 @@ final class DocumentService {
 	 * @throws \Throwable If storage fails.
 	 */
 	private function store( array $file, $folder, $policy, array $options = array() ) {
-		$this->require_capability( 'filewarden_upload_files' );
-		// This milestone requires explicit policy management; delegated upload defaults follow later.
-		$this->require_capability( 'filewarden_manage_permissions' );
 		if ( $folder < 0 ) {
-			throw new \InvalidArgumentException( 'Choose a destination folder.' ); }
-		if ( 0 === $folder ) {
-			$this->require_capability( 'filewarden_manage_settings' ); }
+			throw new \InvalidArgumentException( 'Invalid folder.' );
+		}
+		if ( Delegations::allows( 0 === $folder ? 'deposit' : 'upload' ) ) {
+			$policy = array( 'type' => 'inherit' );
+		} else {
+			$this->require_capability( 'filewarden_upload_files' );
+			$this->require_capability( 'filewarden_manage_permissions' );
+			if ( 0 === $folder ) {
+				$this->require_capability( 'filewarden_manage_settings' );
+			}
+		}
 		$this->require_folder( $folder );
 		$policy = Policy::validate( $policy ?? array( 'type' => 'inherit' ), array_keys( wp_roles()->roles ), true );
 		$this->storage->root();

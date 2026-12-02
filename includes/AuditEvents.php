@@ -10,6 +10,15 @@ namespace FileWarden;
 final class AuditEvents {
 	/** Known events mapped to action and outcome. */
 	const CATALOG = array(
+		'receive_save'                     => array( 'receive', 'success' ),
+		'receive_reopen'                   => array( 'receive', 'success' ),
+		'receive_close'                    => array( 'receive', 'success' ),
+		'receive_deposit'                  => array( 'receive', 'success' ),
+		'send_created'                     => array( 'send', 'success' ),
+		'send_updated'                     => array( 'send', 'success' ),
+		'send_revoked'                     => array( 'send', 'success' ),
+		'send_accessed'                    => array( 'send', 'success' ),
+		'delegation_changed'               => array( 'permissions', 'success' ),
 		'document_description_changed'     => array( 'description', 'success' ),
 		'upload_requested'                 => array( 'upload', 'requested' ),
 		'document_uploaded'                => array( 'upload', 'success' ),
@@ -77,6 +86,8 @@ final class AuditEvents {
 			'trash'         => __( 'Move to trash', 'filewarden' ),
 			'purge'         => __( 'Permanent document deletion', 'filewarden' ),
 			'rename'        => __( 'Document or folder rename', 'filewarden' ),
+			'send'          => 'Send',
+			'receive'       => 'Receive',
 			'folder_create' => __( 'Folder creation', 'filewarden' ),
 			'folder_delete' => __( 'Folder deletion', 'filewarden' ),
 			'permissions'   => __( 'Permission change', 'filewarden' ),

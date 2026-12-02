@@ -55,7 +55,9 @@ final class Lifecycle {
 	 * @throws \InvalidArgumentException For a recovery-collection destination.
 	 */
 	public function plan( $uuid, $destination ) {
-		$this->service->require_capability( 'filewarden_manage_permissions' );
+		if ( ! Delegations::allows( 'move' ) ) {
+			$this->service->require_capability( 'filewarden_manage_permissions' );
+		}
 		$row = $this->record( $uuid );
 		if ( $destination < 0 ) {
 			throw new \InvalidArgumentException( 'Choose a destination folder.' ); }
@@ -65,7 +67,7 @@ final class Lifecycle {
 		$this->service->require_folder( $destination );
 		$prospective              = $row;
 		$prospective['folder_id'] = $destination;
-		if ( 0 === $destination ) {
+		if ( 0 === $destination || ! current_user_can( 'filewarden_manage_permissions' ) ) {
 			$prospective['retained_rules'] = AccessSummary::chain( $row, $this->service->repository );
 		}
 		$context = array( $row['uuid'], $row['folder_id'], $row['name'], $destination, AccessSummary::chain( $row, $this->service->repository ), AccessSummary::chain( $prospective, $this->service->repository ) );
@@ -89,12 +91,17 @@ final class Lifecycle {
 	 * Copy integrity and transaction failures propagate from their validators.
 	 */
 	public function transfer( $operation, $uuid, $destination, $name, $proof ) {
+		if ( 'copy' === $operation ) {
+			$this->service->require_capability( 'filewarden_manage_permissions' );
+		}
 		if ( 'copy' === $operation && 0 === $destination ) {
 			throw new \InvalidArgumentException( 'Choose a destination folder.' ); }
 		if ( ! in_array( $operation, array( 'move', 'copy' ), true ) ) {
 			throw new \InvalidArgumentException( 'Invalid operation.' );
 		}
-		$this->service->require_capability( 'move' === $operation ? 'filewarden_edit_files' : 'filewarden_upload_files' );
+		if ( 'move' !== $operation || ! Delegations::allows( 'move' ) ) {
+			$this->service->require_capability( 'move' === $operation ? 'filewarden_edit_files' : 'filewarden_upload_files' );
+		}
 		$repo        = $this->service->repository;
 		$rules_lock  = $repo->lock( 'access-rules' );
 		$lock        = null;
@@ -124,7 +131,7 @@ final class Lifecycle {
 							'folder_id' => $destination,
 							'name'      => $name,
 						);
-						if ( 0 === $destination ) {
+						if ( 0 === $destination || ! current_user_can( 'filewarden_manage_permissions' ) ) {
 							$fields['retained_rules'] = wp_json_encode( $plan['record']['retained_rules'] );
 						}
 						$repo->update_document(
@@ -196,7 +203,9 @@ final class Lifecycle {
 	 * @throws \InvalidArgumentException When a new restoration destination is required.
 	 */
 	public function trash( $uuid, $restore = false, $destination = null ) {
-		$this->service->require_capability( 'filewarden_delete_files' );
+		if ( $restore || ! Delegations::allows( 'trash' ) ) {
+			$this->service->require_capability( 'filewarden_delete_files' );
+		}
 		$repo        = $this->service->repository;
 		$rules_lock  = $repo->lock( 'access-rules' );
 		$lock        = null;

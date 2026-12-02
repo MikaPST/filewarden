@@ -39,3 +39,11 @@ Les capacités nécessaires sont contrôlées par chaque service, avec la lectur
 Les confirmations de sélection sont liées à leur périmètre et revérifiées avant activation. Une modification de droits peut invalider une revue. Les recherches, compteurs, noms de doublons et exports ne doivent pas révéler des ressources non consultables. Les événements importés ne deviennent pas l’identité d’un utilisateur du site de destination ayant le même numéro.
 
 La délégation de téléversement sur l’interface publique et une interface d’attribution des rôles WordPress ne sont pas livrées dans ce périmètre. [Sécurité](security.md) · [Sauvegarde](backup.md).
+
+## Délégations RC3
+
+Dans Réglages → Rôles et accès, les administrateurs attribuent des autorisations supplémentaires à un rôle ou à un compte. Le dépôt dans Documents à classer fonctionne seul. Les autres actions nécessitent l’ouverture de la bibliothèque. Un déplacement délégué sans gestion des permissions conserve les restrictions de départ. Le retrait d’une délégation personnelle laisse les autorisations du rôle applicables. Les capacités WordPress préexistantes restent prises en compte.
+
+Send est réservé par défaut aux administrateurs. Dans « Rôles et accès », un administrateur peut autoriser un rôle ou un compte à créer et gérer ses propres Send. Les droits du créateur et du destinataire sont vérifiés à chaque ouverture. Retirer la dernière délégation Send d’un compte suspend ses liens pendant toute la durée du retrait. Seul un administrateur peut autoriser l’accès externe à un document. Dans ce cas, le destinataire peut le télécharger sans compte WordPress. L’échéance, le plafond d’accès et le mot de passe éventuel s’appliquent toujours.
+
+Dans la RC3 corrigée, créer un Send de document en tant qu’administrateur accorde l’accès externe. Les Send existants gardent leur règle. Receive est administré exclusivement par les administrateurs WordPress habilités aux réglages FileWarden. Le lien du déposant autorise uniquement un dépôt dans la boîte correspondante.

@@ -45,8 +45,10 @@ final class LibraryActions {
 	 */
 	public static function rename( DocumentService $service, $kind, $id, $name ) {
 		global $wpdb;
-		$service->require_capability( 'filewarden_edit_files' );
-		$service->require_capability( 'filewarden_manage_permissions' );
+		if ( 'document' !== $kind || ! Delegations::allows( 'edit' ) ) {
+			$service->require_capability( 'filewarden_edit_files' );
+			$service->require_capability( 'filewarden_manage_permissions' );
+		}
 		if ( ! in_array( $kind, array( 'document', 'folder' ), true ) ) {
 			throw new \InvalidArgumentException( 'Invalid item.' );
 		}

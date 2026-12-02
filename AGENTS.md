@@ -3,7 +3,7 @@
 ## Mission and status
 FileWarden is a **free, open-source WordPress document-management plugin** licensed **GPL-2.0-or-later**. Prioritize secure private document storage, strict inherited access control, reliable auditability, accessibility, and maintainability.
 
-**Current status: 1.0.0-rc.2 published as a GitHub prerelease on 29 November 2026, with an installable tested ZIP and public validation report. Historical RC1 is also published; RC2 is recommended for new acceptance tests. See docs/validation/v1.0.0-rc.2-published.json and SUIVI.md for exact revisions, checksums, CI results and remaining acceptance gates. Single-site WordPress only. Do not describe this candidate as production-ready or independently security-certified. The owner requested Send and a support/donation entry for a separately designed and validated next candidate; no payment platform has been chosen.**
+**Current candidate: 1.0.0-rc.3, for preproduction. See the candidate release notes, SUIVI.md and the stable acceptance checklist.**
 
 ## Source of truth and workflow
 Read `SUIVI.md` first for the current batch, remaining work, evidence and owner approvals. Check Git state before relying on that snapshot. The owner requires a consolidated request summary and explicit agreement before coding each new batch, plus separate explicit approval before publishing its release/tag. Keep this short status file current; do not reconstruct completed work from the entire chat history when the recorded evidence suffices.

@@ -19,3 +19,7 @@ Record the version, exact archive and actual environment. Distinguish inherited 
 Use literal gettext strings and the filewarden domain; follow [catalog maintenance](docs/languages.md). Preserve placeholders, plurals and French/English coverage. Official branding and supplied file icons must not be recreated, recolored or substituted without approval. Unknown extensions use the existing FILE fallback; artwork availability does not expand the strict upload allowlist.
 
 Use public GitHub issues for ordinary bugs and proposed improvements, with synthetic examples. Suspected vulnerabilities must use [the private reporting policy](SECURITY.md).
+
+## Review and provenance
+
+Identify third-party code or artwork and include its redistribution notice in the patch. Submit only material you are entitled to contribute under the relevant terms. The maintainer reviews contributions and approves releases as described in [project governance](GOVERNANCE.md).

@@ -44,6 +44,17 @@ final class AdminController {
 		add_menu_page( 'FileWarden', 'FileWarden', 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ), 'none' );
 		add_action( 'admin_head', array( AdminBrand::class, 'menu_style' ) );
 		add_submenu_page( 'filewarden', __( 'Library', 'filewarden' ), __( 'Library', 'filewarden' ), 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ) );
+		if ( Delegations::admin() ) {
+			add_submenu_page( 'filewarden', 'Send', 'Send', 'filewarden_manage_settings', 'filewarden-send', fn() => Send::page( $this->service ) );
+			add_submenu_page( 'filewarden', 'Receive', 'Receive', 'filewarden_manage_settings', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ) );
+		} elseif ( Delegations::allows( 'send' ) ) {
+			if ( current_user_can( 'filewarden_manage_settings' ) || Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) ) {
+				$parent = current_user_can( 'filewarden_manage_settings' ) ? 'filewarden' : 'filewarden-library';
+				add_submenu_page( $parent, 'Send', 'Send', 'read', 'filewarden-send', fn() => Send::page( $this->service ) );
+			} else {
+				add_menu_page( 'FileWarden Send', 'FileWarden Send', 'read', 'filewarden-send', fn() => Send::page( $this->service ), 'dashicons-share' );
+			}
+		}
 		add_submenu_page( 'filewarden', __( 'Publication', 'filewarden' ), __( 'Publication', 'filewarden' ), 'filewarden_manage_settings', 'filewarden-publication', array( $this, 'publish_page' ) );
 		add_submenu_page( 'filewarden', __( 'Settings', 'filewarden' ), __( 'Settings', 'filewarden' ), 'filewarden_manage_settings', 'filewarden-settings', array( $this, 'settings_page' ) );
 		add_submenu_page( 'filewarden', __( 'Audit log', 'filewarden' ), __( 'Audit log', 'filewarden' ), 'filewarden_view_audit', 'filewarden-audit', array( $this, 'audit_page' ) );
@@ -85,6 +96,9 @@ final class AdminController {
 				'critical' => __( 'Persistent notifications waiting', 'filewarden' ),
 			)
 		);
+		if ( str_ends_with( $hook, '_page_filewarden-send' ) || str_ends_with( $hook, '_page_filewarden-receive' ) ) {
+			wp_enqueue_script( 'filewarden-send', plugins_url( 'assets/send.js', FILEWARDEN_PATH . 'filewarden.php' ), array(), self::asset_version( 'assets/send.js' ), true );
+		}
 		if ( 'toplevel_page_filewarden' === $hook ) {
 			LibraryConsole::assets();
 		}

@@ -63,3 +63,30 @@ body.fw-public-theme{background:var(--fw-public-background,#f4f7fb);color:var(--
 .fw-public-theme .fw-subfolders>a:hover{border-color:var(--fw-public-link,#3b556d)}
 .fw-public-theme .fw-login[aria-disabled=true]{opacity:.6;cursor:default}
 @media(pointer:coarse){.fw-public-theme :is(button,.actions a,.fw-login){min-height:44px}}
+
+.fw-public-theme .fw-empty-state .fw-login{margin:12px 6px 0}.fw-public-theme .fw-send-recipient{max-width:760px;margin:auto}.fw-send-recipient textarea{width:100%;min-height:8rem;box-sizing:border-box}.fw-send-recipient .fw-login{margin:12px auto}
+.fw-public-theme .fw-send-recipient {
+	box-sizing:border-box; min-height:100vh; min-height:100svh;
+	display:flex; flex-direction:column; justify-content:flex-start; padding-top:clamp(24px,6vh,64px);
+}
+.fw-send-recipient .fw-send-file-icon {object-fit:contain; margin:4px auto; display:block}
+.fw-send-recipient .fw-denied {overflow-wrap:anywhere}
+.fw-send-recipient #fw-send-text {
+	display:block; background:#fff; color:#1c2942; color-scheme:light;
+	border:1px solid #aebccd; border-radius:8px; padding:12px 14px;
+	font:inherit; line-height:1.55; resize:vertical;
+}
+.fw-send-recipient #fw-copy-text {display:block; margin:16px auto 0}
+
+.fw-receive-zone {display:grid;gap:12px;padding:24px;border:1px dashed currentColor;border-radius:8px;margin:16px 0}.fw-receive-zone input {max-width:100%}
+
+.fw-send-recipient .fw-tagline {margin:1rem auto 0;text-align:center;font-size:.8rem;line-height:1.5;color:var(--fw-public-text, currentColor);opacity:.85}
+.fw-feature-mark {display:inline-block;width:2rem;height:2rem;background:currentColor;mask:var(--fw-mark) center / contain no-repeat}
+.fw-mark-send {--fw-mark:url(icons/send.svg)}
+.fw-mark-receive {--fw-mark:url(icons/archive-box.svg)}
+.fw-selection {margin:1rem 0;text-align:start}
+.fw-selection ul {padding:0;list-style:none}
+.fw-selection li {display:flex;align-items:center;gap:.65rem;padding:.65rem 0;border-bottom:1px solid currentColor}
+.fw-selection li span {flex:1;overflow-wrap:anywhere}
+.fw-selection li img {width:32px;height:36px}
+.fw-selection li button {background:transparent;color:inherit;border:1px solid currentColor;border-radius:.4rem;padding:.4rem;cursor:pointer}

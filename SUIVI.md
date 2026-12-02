@@ -1,6 +1,6 @@
 # FileWarden — état courant
 
-Mise à jour : 29 novembre 2026. **RC1 et RC2 publiées sur GitHub en préversions ; RC2 recommandée**, avec tag/release, rapport de validation public et présentation du dépôt/readme. Schéma 9, manifeste 3. Aucune soumission WordPress.org ou stable autorisée.
+2 décembre 2026. RC3 destinée à la préproduction. Publication de la préversion et du tag autorisée par le mainteneur. Voir [les changements RC3](docs/releases/v1.0.0-rc.3.md).
 
 ## Autorisations et travail courant
 
@@ -50,3 +50,11 @@ Send et une entrée « Soutenir FileWarden » en bas des Préférences sont dema
 - Un délai d’attente réseau Firefox a expiré pendant une exécution ; relance ciblée sur le même commit, sans exclusion ni affaiblissement des assertions. La preuve publique conserve le numéro de tentative.
 - README FR/EN et trois captures réelles de démonstration publiés ; rapport public présenté comme validation de développement avec limites explicites. Send et financement restent uniquement dans la feuille de route.
 - Les preuves locales antérieures restent intactes. Nouvelles preuves : `docs/validation/v1.0.0-rc.1-published.json`, `docs/validation/v1.0.0-rc.2-published.json`. Les services locaux possédés ont été arrêtés ; fixtures conservées, dossier `site/` intact et non versionné.
+
+## RC3 locale — 30 novembre 2026
+
+Lot validé et développé : Send côté administrateur et destinataire, délégations par rôle et compte WordPress, modale de droits des dossiers, connexion depuis une publication vide. Installation et essais locaux sur WordPress 7.1.5. Recette de préproduction par le propriétaire à venir. La dernière publication GitHub est la RC2.
+
+## Receive et ajustements Send
+
+Receive permet aux administrateurs de créer, modifier, fermer et rouvrir des dépôts temporaires. Le lien accepte par défaut trois fichiers par envoi et 50 Mo cumulés. Les fichiers reçus sont privés, indépendants de la bibliothèque et de sa sauvegarde portable. La fermeture conserve les fichiers. ZIP et documents Office passent le contrôle strict même lorsque le mode tous formats est activé pour la bibliothèque. Send propose un aperçu privé en administration et une échéance explicite. Les nouveaux liens documentaires des administrateurs autorisent l’accès externe. Les délégations Send conservent les restrictions de lecture.
