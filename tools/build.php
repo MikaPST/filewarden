@@ -44,7 +44,7 @@ $files[] = 'docs/backup.md';
 foreach ( array( 'frontend', 'library', 'publication' ) as $screen ) {
     $files[] = 'docs/images/filewarden-' . $screen . '.png';
 }
-foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'GOVERNANCE.md', 'COPYRIGHT.md', 'TRADEMARKS.md', 'LICENSING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
+foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/GOVERNANCE.md', 'docs/COPYRIGHT.md', 'docs/TRADEMARKS.md', 'docs/LICENSING.md', 'docs/README.md', 'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md', 'docs/security.md', 'docs/roadmap.md', 'docs/testing.md', 'docs/languages.md', 'docs/specifications/requirements.md' ) as $guide ) {
     $files[] = $guide;
 }
 $files[] = 'docs/releases/v' . $version . '.md';

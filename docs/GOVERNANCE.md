@@ -4,7 +4,7 @@ Michaël PASTOR founded FileWarden and maintains the WordPress plugin. The maint
 
 ## Taking part
 
-Open a GitHub issue with the use case, affected version and expected behaviour. Proposed changes to permissions should explain who gains access and under which conditions. For suspected vulnerabilities use the private channel in [SECURITY.md](SECURITY.md). Contributors can propose a patch and describe their tests using [CONTRIBUTING.md](CONTRIBUTING.md).
+Open a GitHub issue with the use case, affected version and expected behaviour. Proposed changes to permissions should explain who gains access and under which conditions. For suspected vulnerabilities use the private channel in [SECURITY.md](../SECURITY.md). Contributors can propose a patch and describe their tests using [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Development uses AI-assisted tools. The maintainer remains responsible for review, testing and publication. Release notes and test evidence identify what was exercised for each candidate.
 

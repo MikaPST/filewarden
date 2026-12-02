@@ -104,4 +104,4 @@ Created and maintained by **[Michaël PASTOR](https://michael-pastor.fr)**. Proj
 
 Michaël PASTOR maintains FileWarden. All features, including security features, remain free to self-host. Donations are optional. The project is exploring professional services. RC3 introduces temporary Send links, Receive deposits and delegated access.
 
-[Governance](GOVERNANCE.md) · [Licensing and credits](LICENSING.md) · [Project identity](TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)
+[Governance](docs/GOVERNANCE.md) · [Licensing and credits](docs/LICENSING.md) · [Project identity](docs/TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)

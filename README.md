@@ -146,4 +146,4 @@ Créé et maintenu par **[Michaël PASTOR](https://michael-pastor.fr)**. Site du
 
 Michaël PASTOR maintient FileWarden. Toutes les fonctionnalités, y compris celles de sécurité, restent gratuites en auto-hébergement. Les dons sont facultatifs. Des services professionnels sont envisagés.
 
-[Gouvernance](GOVERNANCE.md) · [Licences et crédits](LICENSING.md) · [Identité du projet](TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)
+[Gouvernance](docs/GOVERNANCE.md) · [Licences et crédits](docs/LICENSING.md) · [Identité du projet](docs/TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)

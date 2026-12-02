@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ['README.md', 'README.en.md', 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md',
+GUIDES = ['docs/GOVERNANCE.md', 'docs/LICENSING.md', 'docs/TRADEMARKS.md', 'docs/COPYRIGHT.md', 'README.md', 'README.en.md', 'SECURITY.md', 'CONTRIBUTING.md', 'docs/README.md',
           'docs/setup.md', 'docs/deployment.md', 'docs/backup.md',
           'docs/checklist-stable.md', 'docs/security-review-rc2.md', 'docs/architecture.md', 'docs/permissions.md',
           'docs/security.md', 'docs/roadmap.md', 'docs/testing.md',

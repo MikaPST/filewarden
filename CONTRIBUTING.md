@@ -22,4 +22,4 @@ Use public GitHub issues for ordinary bugs and proposed improvements, with synth
 
 ## Review and provenance
 
-Identify third-party code or artwork and include its redistribution notice in the patch. Submit only material you are entitled to contribute under the relevant terms. The maintainer reviews contributions and approves releases as described in [project governance](GOVERNANCE.md).
+Identify third-party code or artwork and include its redistribution notice in the patch. Submit only material you are entitled to contribute under the relevant terms. The maintainer reviews contributions and approves releases as described in [project governance](docs/GOVERNANCE.md).
