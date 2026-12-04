@@ -5,6 +5,24 @@ FileWarden is a **free, open-source WordPress document-management plugin** licen
 
 **Current candidate: 1.0.0-rc.3, for preproduction. See the candidate release notes, SUIVI.md and the stable acceptance checklist.**
 
+## Intellectual Property and Licensing
+
+FileWarden must be independently implemented.
+
+Existing software products may be used as functional
+references, but their proprietary or incompatibly
+licensed source code must not be copied, translated,
+adapted, or reproduced.
+
+All third-party code and dependencies must be reviewed
+for license compatibility before integration.
+
+FileWarden must maintain its own architecture,
+implementation, visual identity, and documentation.
+
+AI-assisted development must follow the same
+intellectual property and licensing requirements.
+
 ## Source of truth and workflow
 Read `SUIVI.md` first for the current batch, remaining work, evidence and owner approvals. Check Git state before relying on that snapshot. The owner requires a consolidated request summary and explicit agreement before coding each new batch, plus separate explicit approval before publishing its release/tag. Keep this short status file current; do not reconstruct completed work from the entire chat history when the recorded evidence suffices.
 
