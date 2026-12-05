@@ -384,7 +384,7 @@
 .wp-core-ui .filewarden-admin .button.fw-modal-close{border:0;border-radius:8px;background:transparent;color:var(--fw-brand-navy);font-size:22px;font-weight:400;line-height:1;text-decoration:none;box-shadow:none}
 .wp-core-ui .filewarden-admin .button.fw-modal-close:hover,.wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible{border:0;background:var(--fw-control-hover);color:var(--fw-brand-navy);box-shadow:none}
 .wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible{outline:1px solid var(--fw-brand-slate);outline-offset:2px}
-.wp-core-ui .filewarden-admin.fw-library-dialog :is(input,button):focus{outline:1px solid var(--fw-brand-slate);outline-offset:2px;box-shadow:none}
+.filewarden-admin.fw-library-dialog :is(input,button):focus-visible{outline:1px solid var(--fw-brand-slate);outline-offset:2px;box-shadow:none}
 .fw-workspace .fw-appearance-presets{grid-template-columns:repeat(auto-fit,minmax(120px,150px))}
 .fw-workspace .fw-backup [data-backup-custom-options]>fieldset{border:0;padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--fw-line)}
 .fw-workspace .fw-backup [data-backup-custom-options]>fieldset>legend{font-weight:600;padding:0 8px 0 0}
