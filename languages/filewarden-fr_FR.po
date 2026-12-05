@@ -3345,3 +3345,6 @@ msgstr "Fichier refusé. Son format ou son contenu est interdit. Choisissez un a
 
 msgid "Inbox"
 msgstr "Boîte de réception"
+
+msgid "Folder restrictions"
+msgstr "Restrictions du dossier"

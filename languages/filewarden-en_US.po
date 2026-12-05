@@ -3345,3 +3345,6 @@ msgstr "File refused. Its format or contents are not allowed. Choose another fil
 
 msgid "Inbox"
 msgstr "Inbox"
+
+msgid "Folder restrictions"
+msgstr "Folder restrictions"

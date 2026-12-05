@@ -4366,3 +4366,6 @@ msgstr ""
 
 msgid "Inbox"
 msgstr ""
+
+msgid "Folder restrictions"
+msgstr ""
