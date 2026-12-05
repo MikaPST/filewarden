@@ -1,60 +1,93 @@
-# FileWarden — état courant
+# FileWarden â€” Ã©tat courant
 
-2 décembre 2026. RC3 destinée à la préproduction. Publication de la préversion et du tag autorisée par le mainteneur. Voir [les changements RC3](docs/releases/v1.0.0-rc.3.md).
+2 dÃ©cembre 2026. RC3 destinÃ©e Ã  la prÃ©production. Publication de la prÃ©version et du tag autorisÃ©e par le mainteneur. Voir [les changements RC3](docs/releases/v1.0.0-rc.3.md).
+
+## Publication de la RC4
+
+Le propriétaire a validé le lot 6 et autorisé la publication GitHub de la préversion et du tag v1.0.0-rc.4 le 5 décembre 2026.
+
+Lot 6 de préproduction : bouton de confirmation du sélecteur Send espacé de 12 px et affiché en bleu navy après sélection.
+
+Lot 5 de préproduction : en-têtes Send et Receive, premier affichage Send, navigation dans les dossiers et aperçu de notification pleine largeur.
+
+Lot 4 de préproduction : formulaires Receive élargis avec actions visibles, espacements des réglages de sécurité et refus expliqué sous le fichier dans Send.
+
+Correctif e-mail du lot 3 : centrage vertical du nom à côté du logo dans les notifications et leur aperçu.
+
+Lot 3 de préproduction : Send personnel, permission de partage depuis la bibliothèque, destinataire propre à chaque dépôt Receive, réglages de sécurité et actions des dépôts.
+
+Lot préproduction : quota cumulé de fichiers par dépôt, sélecteur Send, corbeille, présentation des e-mails, pictogrammes et réglages de sécurité. Pour les anciens dépôts, le compteur démarre avec les fichiers encore présents lors de la reprise.
+
+Lot du 5 décembre 2026 pour la préproduction. Réglages regroupés, actions compactes au premier affichage, pages destinataire Send et Receive, nouvelle saisie après erreur et reprise après blocage temporaire.
+
+Protection temporaire par IP sur Send, Receive et les lectures documentaires. Réglage réservé aux administrateurs, désactivé lors de la mise à jour. Harmonisation des actions, échéances et compteurs Send/Receive.
+
+Lot du 4 dÃ©cembre : actions directes Send et Receive, modale des fichiers reÃ§us, jauge de mot de passe, aperÃ§u des confirmations et prÃ©fÃ©rences dâ€™accessibilitÃ©.
+
+Passe de prÃ©production du 2 dÃ©cembre : prÃ©sentation des e-mails, personnalisation, canaux, focus et actions Send/Receive.
+
+DeuxiÃ¨me passe autorisÃ©e : dÃ©lÃ©gation Receive, canaux e-mail et webhook, personnalisation des notifications, ajustements du menu et du reÃ§u public. Livrable local de prÃ©production.
+
+
+Lot Receive, Send et harmonisation des modales autorisÃ© pour dÃ©veloppement et recette locale. Voir [les changements RC4](docs/releases/v1.0.0-rc.4.md).
 
 ## Autorisations et travail courant
 
-Le propriétaire a demandé une liste de validation avant stable, la préparation RC et la remise au propre du projet/readme/documents. Les guides précédents sont conservés dans [l’archive documentaire](docs/history/README.md). Les fonctions différées ne sont pas annoncées disponibles.
+Le propriÃ©taire a demandÃ© une liste de validation avant stable, la prÃ©paration RC et la remise au propre du projet/readme/documents. Les guides prÃ©cÃ©dents sont conservÃ©s dans [lâ€™archive documentaire](docs/history/README.md). Les fonctions diffÃ©rÃ©es ne sont pas annoncÃ©es disponibles.
 
-Le propriétaire a ensuite signalé un import PPTX refusé et fourni le fichier original. Refus reproduit : SVG intégrés bloqués et WDP absents de la liste interne. Il a explicitement validé leur prise en charge contrôlée. Le correctif limite cette exception aux médias OOXML ; contrôles statiques SVG, structure/bornes WDP, macros/scripts/liens externes et budgets conservés. Aucun document personnel ni requête brute/nonce à versionner. Les tests utilisent des données synthétiques.
+Le propriÃ©taire a ensuite signalÃ© un import PPTX refusÃ© et fourni le fichier original. Refus reproduit : SVG intÃ©grÃ©s bloquÃ©s et WDP absents de la liste interne. Il a explicitement validÃ© leur prise en charge contrÃ´lÃ©e. Le correctif limite cette exception aux mÃ©dias OOXML ; contrÃ´les statiques SVG, structure/bornes WDP, macros/scripts/liens externes et budgets conservÃ©s. Aucun document personnel ni requÃªte brute/nonce Ã  versionner. Les tests utilisent des donnÃ©es synthÃ©tiques.
 
-Le canal privé de sécurité GitHub a été choisi, activé et vérifié le 29 novembre : https://github.com/MikaPST/filewarden/security/advisories/new . Aucun signalement envoyé.
+Le canal privÃ© de sÃ©curitÃ© GitHub a Ã©tÃ© choisi, activÃ© et vÃ©rifiÃ© le 29 novembre : https://github.com/MikaPST/filewarden/security/advisories/new . Aucun signalement envoyÃ©.
 
-## Référence publique historique
+## RÃ©fÃ©rence publique historique
 
-Ancienne référence publique Bêta : [0.1.19-beta.1](https://github.com/MikaPST/filewarden/releases/tag/v0.1.19-beta.1), tag sur `ecaade2e2a2190fc4cc2d4f53d3e412463912963`. ZIP public : `build/github-filewarden-0.1.19-beta.1.zip`, SHA-256 `29dacec4d6f910670c6cca41d38bd957800d2af939cda6688f6f3fb847ed2415`.
+Ancienne rÃ©fÃ©rence publique BÃªta : [0.1.19-beta.1](https://github.com/MikaPST/filewarden/releases/tag/v0.1.19-beta.1), tag sur `ecaade2e2a2190fc4cc2d4f53d3e412463912963`. ZIP public : `build/github-filewarden-0.1.19-beta.1.zip`, SHA-256 `29dacec4d6f910670c6cca41d38bd957800d2af939cda6688f6f3fb847ed2415`.
 
-Preuves Bêta conservées : `docs/validation/v0.1.19-beta.1-published.json` et `docs/validation/v0.1.19-beta.1-local.json`. CI source 21/21, publication 22/22 après reprise d’un incident externe d’installation WP-CLI. Ces résultats restent historiques et ne valident pas la RC.
+Preuves BÃªta conservÃ©es : `docs/validation/v0.1.19-beta.1-published.json` et `docs/validation/v0.1.19-beta.1-local.json`. CI source 21/21, publication 22/22 aprÃ¨s reprise dâ€™un incident externe dâ€™installation WP-CLI. Ces rÃ©sultats restent historiques et ne valident pas la RC.
 
-## Vérifications et portes ouvertes
+## VÃ©rifications et portes ouvertes
 
-Résultats RC et SHA du paquet : `docs/validation/v1.0.0-rc.2-security.json` une fois les contrôles achevés. État de décision : [liste de validation stable](docs/checklist-stable.md). Revue indépendante, recette du propriétaire, hébergement, volumes, lecteur d’écran et CI RC restent distincts des contrôles locaux.
+RÃ©sultats RC et SHA du paquet : `docs/validation/v1.0.0-rc.2-security.json` une fois les contrÃ´les achevÃ©s. Ã‰tat de dÃ©cision : [liste de validation stable](docs/checklist-stable.md). Revue indÃ©pendante, recette du propriÃ©taire, hÃ©bergement, volumes, lecteur dâ€™Ã©cran et CI RC restent distincts des contrÃ´les locaux.
 
-Le contrôle Performance PCP distant de la Bêta reste indéterminé (HTTP 400, corps 0 pour `enqueued_scripts_size`). Aucun nonce conservé. Les résultats CLI ne valident pas le coordinateur AJAX distant.
+Le contrÃ´le Performance PCP distant de la BÃªta reste indÃ©terminÃ© (HTTP 400, corps 0 pour `enqueued_scripts_size`). Aucun nonce conservÃ©. Les rÃ©sultats CLI ne valident pas le coordinateur AJAX distant.
 
-Laisser le dossier non suivi `site/` entièrement intact : travail distinct du propriétaire. Ne pas l’inclure dans les catalogues ou paquets.
+Laisser le dossier non suivi `site/` entiÃ¨rement intact : travail distinct du propriÃ©taire. Ne pas lâ€™inclure dans les catalogues ou paquets.
 
-## Règles durables
+## RÃ¨gles durables
 
-Intersection des droits fichier/ancêtres ; lecture globale distincte des mutations. Aucun effacement utilisateur sur désactivation/désinstallation. Sauvegarde indépendante avant migration ; aucun test destructif sur le site réel. Publication/tag de chaque version soumis à un accord explicite distinct. Voir [AGENTS.md](AGENTS.md), [index actuel](docs/README.md) et [état précédent conservé](docs/history/pre-rc-2026-11-29/SUIVI.md).
+Intersection des droits fichier/ancÃªtres ; lecture globale distincte des mutations. Aucun effacement utilisateur sur dÃ©sactivation/dÃ©sinstallation. Sauvegarde indÃ©pendante avant migration ; aucun test destructif sur le site rÃ©el. Publication/tag de chaque version soumis Ã  un accord explicite distinct. Voir [AGENTS.md](AGENTS.md), [index actuel](docs/README.md) et [Ã©tat prÃ©cÃ©dent conservÃ©](docs/history/pre-rc-2026-11-29/SUIVI.md).
 
-## Audit offensif local approuvé
+## Audit offensif local approuvÃ©
 
-Le propriétaire a demandé des essais offensifs et la correction des failles confirmées, sans module de scan externe. Périmètre : code et installations WordPress jetables en boucle locale uniquement ; aucun hébergement utilisateur ni service tiers testé. Une famille de défauts d’atomicité a été reproduite sur la RC1 : une panne de journal pouvait laisser une mutation appliquée malgré une réponse d’échec. Correctif transactionnel des opérations individuelles et réglages, savepoints pour les sélections, invalidation des caches d’options et nettoyage prudent des octets en cas de commit incertain. Le changement des réglages nécessite désormais la table options en InnoDB ; aucune conversion automatique. Résultats et limites : [audit local](docs/security-review-rc2.md). La RC1 et son ZIP antérieurs sont conservés ; le correctif sera livré dans un nouveau ZIP RC2 ; sa publication a depuis été autorisée par le propriétaire.
+Le propriÃ©taire a demandÃ© des essais offensifs et la correction des failles confirmÃ©es, sans module de scan externe. PÃ©rimÃ¨tre : code et installations WordPress jetables en boucle locale uniquement ; aucun hÃ©bergement utilisateur ni service tiers testÃ©. Une famille de dÃ©fauts dâ€™atomicitÃ© a Ã©tÃ© reproduite sur la RC1 : une panne de journal pouvait laisser une mutation appliquÃ©e malgrÃ© une rÃ©ponse dâ€™Ã©chec. Correctif transactionnel des opÃ©rations individuelles et rÃ©glages, savepoints pour les sÃ©lections, invalidation des caches dâ€™options et nettoyage prudent des octets en cas de commit incertain. Le changement des rÃ©glages nÃ©cessite dÃ©sormais la table options en InnoDB ; aucune conversion automatique. RÃ©sultats et limites : [audit local](docs/security-review-rc2.md). La RC1 et son ZIP antÃ©rieurs sont conservÃ©s ; le correctif sera livrÃ© dans un nouveau ZIP RC2 ; sa publication a depuis Ã©tÃ© autorisÃ©e par le propriÃ©taire.
 
-Résultats RC2 locaux : 153 tests PHP/631 assertions, 97 vérifications HTTP offensives, 13 scénarios de panne/intégrité sur WP 6.8 et 7.1.5, intégrations existantes et restauration chiffrée croisée réussies. Plugin Check final, empreinte du ZIP et nettoyage des services consignés dans le rapport structuré RC2. Ne pas reclasser cette revue locale comme indépendante. Aucun module externe utilisé.
+RÃ©sultats RC2 locaux : 153 tests PHP/631 assertions, 97 vÃ©rifications HTTP offensives, 13 scÃ©narios de panne/intÃ©gritÃ© sur WP 6.8 et 7.1.5, intÃ©grations existantes et restauration chiffrÃ©e croisÃ©e rÃ©ussies. Plugin Check final, empreinte du ZIP et nettoyage des services consignÃ©s dans le rapport structurÃ© RC2. Ne pas reclasser cette revue locale comme indÃ©pendante. Aucun module externe utilisÃ©.
 
 ## GO de publication du 29 novembre 2026
 
-Le propriétaire autorise explicitement la RC2 GitHub, son tag et sa release, ainsi que le rapport remanié en compte rendu des tests effectués. Il demande aussi une présentation complète du dépôt et du README. Revue de confidentialité avant commit ; dossier site/ exclu. La CI de la révision à publier doit être vérifiée et le ZIP de la release promu depuis l’artifact installé/testé. Rapport local antérieur conservé ; nouvelles preuves de publication séparées.
+Le propriÃ©taire autorise explicitement la RC2 GitHub, son tag et sa release, ainsi que le rapport remaniÃ© en compte rendu des tests effectuÃ©s. Il demande aussi une prÃ©sentation complÃ¨te du dÃ©pÃ´t et du README. Revue de confidentialitÃ© avant commit ; dossier site/ exclu. La CI de la rÃ©vision Ã  publier doit Ãªtre vÃ©rifiÃ©e et le ZIP de la release promu depuis lâ€™artifact installÃ©/testÃ©. Rapport local antÃ©rieur conservÃ© ; nouvelles preuves de publication sÃ©parÃ©es.
 
-## Prochain lot demandé pendant la publication
+## Prochain lot demandÃ© pendant la publication
 
-Send et une entrée « Soutenir FileWarden » en bas des Préférences sont demandés pour la prochaine version envisagée stable. Le propriétaire souhaite être accompagné pour choisir la plateforme de dons/sponsoring ; aucun fournisseur, compte ni lien de paiement n’est encore retenu. Voir la feuille de route. Ne pas ajouter ces fonctions à la RC2 publiée ; concevoir leurs parcours, confirmer le lot et valider une nouvelle candidate avant une décision stable.
+Send et une entrÃ©e Â« Soutenir FileWarden Â» en bas des PrÃ©fÃ©rences sont demandÃ©s pour la prochaine version envisagÃ©e stable. Le propriÃ©taire souhaite Ãªtre accompagnÃ© pour choisir la plateforme de dons/sponsoring ; aucun fournisseur, compte ni lien de paiement nâ€™est encore retenu. Voir la feuille de route. Ne pas ajouter ces fonctions Ã  la RC2 publiÃ©e ; concevoir leurs parcours, confirmer le lot et valider une nouvelle candidate avant une dÃ©cision stable.
 
-## Publication vérifiée le 29 novembre 2026
+## Publication vÃ©rifiÃ©e le 29 novembre 2026
 
-- **RC1 historique** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.1 ; tag `4645564a80880f9886d058bd88e56c96e42beb34`. 23/23 contrôles sur la branche de préparation historique. Son POT de développement était encore étiqueté Bêta ; correction isolée sur `1afef7364f10ba1e891a41f826b35a3b88b64924`, sans modifier le tag ou les 388 fichiers distribués. ZIP SHA-256 `5adf4ec98c0df93d1105b68844cf226563e3dfc5ad8382998fe8cd74838a70cf`. Tous les membres sont identiques à l’archive RC1 locale historique ; l’empreinte globale diffère à cause des métadonnées ZIP de construction.
-- **RC2 recommandée** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.2 ; tag sur `e3cb77a219cd3fd7afa1f38378123b5fa3bd3b15`. Source : [23/23 contrôles](https://github.com/MikaPST/filewarden/actions/runs/46276055661). Publication : [24/24 contrôles](https://github.com/MikaPST/filewarden/actions/runs/46276149536), tentative 2. ZIP SHA-256 `3b52c4ecace11e010c55f4b8de99a512a7d80a7e4de7529c170614d6f31dad2d` ; 392 fichiers, 71 SVG. Empreinte publique vérifiée et chaque membre comparé à son blob Git tagué.
-- PCP a signalé le README anglais supplémentaire à la racine du premier paquet de publication RC2. Il reste dans le dépôt et est exclu du ZIP WordPress ; lien en ligne conservé. Correction d’emballage uniquement, PCP local et CI repassés. Le propriétaire a explicitement autorisé l’actualisation du tag RC2 préparatoire avant toute release ; l’ancien commit `47a8de55b76fc028212854e05d197317c0d2bc7a` reste dans l’historique. Aucun déplacement de tag après publication.
-- Un délai d’attente réseau Firefox a expiré pendant une exécution ; relance ciblée sur le même commit, sans exclusion ni affaiblissement des assertions. La preuve publique conserve le numéro de tentative.
-- README FR/EN et trois captures réelles de démonstration publiés ; rapport public présenté comme validation de développement avec limites explicites. Send et financement restent uniquement dans la feuille de route.
-- Les preuves locales antérieures restent intactes. Nouvelles preuves : `docs/validation/v1.0.0-rc.1-published.json`, `docs/validation/v1.0.0-rc.2-published.json`. Les services locaux possédés ont été arrêtés ; fixtures conservées, dossier `site/` intact et non versionné.
+- **RC1 historique** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.1 ; tag `4645564a80880f9886d058bd88e56c96e42beb34`. 23/23 contrÃ´les sur la branche de prÃ©paration historique. Son POT de dÃ©veloppement Ã©tait encore Ã©tiquetÃ© BÃªta ; correction isolÃ©e sur `1afef7364f10ba1e891a41f826b35a3b88b64924`, sans modifier le tag ou les 388 fichiers distribuÃ©s. ZIP SHA-256 `5adf4ec98c0df93d1105b68844cf226563e3dfc5ad8382998fe8cd74838a70cf`. Tous les membres sont identiques Ã  lâ€™archive RC1 locale historique ; lâ€™empreinte globale diffÃ¨re Ã  cause des mÃ©tadonnÃ©es ZIP de construction.
+- **RC2 recommandÃ©e** : https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.2 ; tag sur `e3cb77a219cd3fd7afa1f38378123b5fa3bd3b15`. Source : [23/23 contrÃ´les](https://github.com/MikaPST/filewarden/actions/runs/46276055661). Publication : [24/24 contrÃ´les](https://github.com/MikaPST/filewarden/actions/runs/46276149536), tentative 2. ZIP SHA-256 `3b52c4ecace11e010c55f4b8de99a512a7d80a7e4de7529c170614d6f31dad2d` ; 392 fichiers, 71 SVG. Empreinte publique vÃ©rifiÃ©e et chaque membre comparÃ© Ã  son blob Git taguÃ©.
+- PCP a signalÃ© le README anglais supplÃ©mentaire Ã  la racine du premier paquet de publication RC2. Il reste dans le dÃ©pÃ´t et est exclu du ZIP WordPress ; lien en ligne conservÃ©. Correction dâ€™emballage uniquement, PCP local et CI repassÃ©s. Le propriÃ©taire a explicitement autorisÃ© lâ€™actualisation du tag RC2 prÃ©paratoire avant toute release ; lâ€™ancien commit `47a8de55b76fc028212854e05d197317c0d2bc7a` reste dans lâ€™historique. Aucun dÃ©placement de tag aprÃ¨s publication.
+- Un dÃ©lai dâ€™attente rÃ©seau Firefox a expirÃ© pendant une exÃ©cution ; relance ciblÃ©e sur le mÃªme commit, sans exclusion ni affaiblissement des assertions. La preuve publique conserve le numÃ©ro de tentative.
+- README FR/EN et trois captures rÃ©elles de dÃ©monstration publiÃ©s ; rapport public prÃ©sentÃ© comme validation de dÃ©veloppement avec limites explicites. Send et financement restent uniquement dans la feuille de route.
+- Les preuves locales antÃ©rieures restent intactes. Nouvelles preuves : `docs/validation/v1.0.0-rc.1-published.json`, `docs/validation/v1.0.0-rc.2-published.json`. Les services locaux possÃ©dÃ©s ont Ã©tÃ© arrÃªtÃ©s ; fixtures conservÃ©es, dossier `site/` intact et non versionnÃ©.
 
-## RC3 locale — 30 novembre 2026
+## RC3 locale â€” 30 novembre 2026
 
-Lot validé et développé : Send côté administrateur et destinataire, délégations par rôle et compte WordPress, modale de droits des dossiers, connexion depuis une publication vide. Installation et essais locaux sur WordPress 7.1.5. Recette de préproduction par le propriétaire à venir. La dernière publication GitHub est la RC2.
+Lot validÃ© et dÃ©veloppÃ© : Send cÃ´tÃ© administrateur et destinataire, dÃ©lÃ©gations par rÃ´le et compte WordPress, modale de droits des dossiers, connexion depuis une publication vide. Installation et essais locaux sur WordPress 7.1.5. Recette de prÃ©production par le propriÃ©taire Ã  venir. La derniÃ¨re publication GitHub est la RC2.
 
 ## Receive et ajustements Send
 
-Receive permet aux administrateurs de créer, modifier, fermer et rouvrir des dépôts temporaires. Le lien accepte par défaut trois fichiers par envoi et 50 Mo cumulés. Les fichiers reçus sont privés, indépendants de la bibliothèque et de sa sauvegarde portable. La fermeture conserve les fichiers. ZIP et documents Office passent le contrôle strict même lorsque le mode tous formats est activé pour la bibliothèque. Send propose un aperçu privé en administration et une échéance explicite. Les nouveaux liens documentaires des administrateurs autorisent l’accès externe. Les délégations Send conservent les restrictions de lecture.
+Receive permet aux administrateurs de crÃ©er, modifier, fermer et rouvrir des dÃ©pÃ´ts temporaires. Le lien accepte par dÃ©faut trois fichiers par envoi et 50 Mo cumulÃ©s. Les fichiers reÃ§us sont privÃ©s, indÃ©pendants de la bibliothÃ¨que et de sa sauvegarde portable. La fermeture conserve les fichiers. ZIP et documents Office passent le contrÃ´le strict mÃªme lorsque le mode tous formats est activÃ© pour la bibliothÃ¨que. Send propose un aperÃ§u privÃ© en administration et une Ã©chÃ©ance explicite. Les nouveaux liens documentaires des administrateurs autorisent lâ€™accÃ¨s externe. Les dÃ©lÃ©gations Send conservent les restrictions de lecture.
+
+## RC4 — correctifs Send, Receive et préférences, 4 décembre 2026
+
+Lot local de préproduction. Le transfert Receive utilise l’adresse du formulaire et présente les restrictions du dossier et le choix de règle aux gestionnaires habilités. Les tableaux distinguent échéance, quota et statut. Les parcours de test vérifient le transfert depuis la modale, la suppression avec reprise, les confirmations, le presse-papiers et les réglages de notification et d’accessibilité.

@@ -14,4 +14,16 @@ La [liste de validation](checklist-stable.md) est la source de décision. Des te
 
 ## Hors du périmètre gelé
 
+### Cible RC6 — Assistant de première configuration du stockage
+
+Évolution validée pour planification. Lors de la première installation, l’assistant proposera « Par défaut — Géré par FileWarden » (présélectionné) et « Dossier privé personnalisé ». Pour ce dernier, il vérifiera que le dossier se trouve hors des racines Web et que PHP peut y lire et écrire. Les deux emplacements utiliseront par défaut le chiffrement FileWarden au repos.
+
+Seul un administrateur WordPress pourra demander explicitement un stockage en clair, pour l’un ou l’autre emplacement. Le parcours prévu comprend trois étapes :
+
+1. Dans les options avancées, cocher « Stocker les documents sans chiffrement FileWarden », décoché par défaut. Expliquer immédiatement qu’une personne obtenant une copie des fichiers en clair pourra les lire sans la clé, même si les droits WordPress limitent leur consultation dans l’interface.
+2. Afficher le dossier choisi et demander une seconde confirmation. Proposer « Conserver le chiffrement » par défaut et une action distincte « Confirmer le stockage sans chiffrement ».
+3. Afficher « Chiffrement FileWarden désactivé » dans le récapitulatif et conserver cet avertissement dans « Stockage et sécurité ».
+
+Si le chiffrement est demandé et que Sodium ou la clé est indisponible, le plugin devra refuser l’écriture. L’assistant concerne les installations neuves. Pour une bibliothèque existante, tout changement nécessitant de transformer les fichiers relèvera d’une migration explicite, avec vérification de chaque document avant le retrait de sa copie d’origine.
+
 La RC3 intègre Send, Receive et les délégations. Les liens GitHub Sponsors et Ko-fi figurent dans le dépôt. Versions de fichiers, wiki Markdown et stockage S3/MinIO restent des évolutions envisagées.

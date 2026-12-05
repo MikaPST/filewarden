@@ -2780,3 +2780,568 @@ msgstr "File limit reached."
 
 msgid "Unsupported format or insufficient space."
 msgstr "Unsupported format or insufficient space."
+
+msgid "You can allow up to 1 GB per deposit."
+msgstr "You can allow up to 1 GB per deposit."
+
+msgid "You can allow up to %d MB based on available storage."
+msgstr "You can allow up to %d MB based on available storage."
+
+msgid "Changes saved."
+msgstr "Changes saved."
+
+msgid "Delete deposit"
+msgstr "Delete deposit"
+
+msgid "This deposit and all its files (%d) will be permanently deleted. Transfer files to the library first to keep them."
+msgstr "This deposit and all its files (%d) will be permanently deleted. Transfer files to the library first to keep them."
+
+msgid "This deposit is empty. Deletion is permanent."
+msgstr "This deposit is empty. Deletion is permanent."
+
+msgid "Transfer"
+msgstr "Transfer"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "The file will leave this deposit after transfer."
+msgstr "The file will leave this deposit after transfer."
+
+msgid "Link copied to clipboard."
+msgstr "Link copied to clipboard."
+
+msgid "Copy the link manually."
+msgstr "Copy the link manually."
+
+msgid "Changes could not be saved. Check the values and try again."
+msgstr "Changes could not be saved. Check the values and try again."
+
+msgid "Refresh the page and submit your files again."
+msgstr "Refresh the page and submit your files again."
+
+msgid "Check the deposit password or try again later."
+msgstr "Check the deposit password or try again later."
+
+msgid "Check the number of selected files and try again."
+msgstr "Check the number of selected files and try again."
+
+msgid "The files exceed the available space or the permitted file size."
+msgstr "The files exceed the available space or the permitted file size."
+
+msgid "Check that each file uses an accepted format."
+msgstr "Check that each file uses an accepted format."
+
+msgid "Deposit saved."
+msgstr "Deposit saved."
+
+msgid "File transferred to the library."
+msgstr "File transferred to the library."
+
+msgid "File deleted."
+msgstr "File deleted."
+
+msgid "Deposit deleted."
+msgstr "Deposit deleted."
+
+msgid "Create and manage own Receive deposits"
+msgstr "Create and manage own Receive deposits"
+
+msgid "Email me when files arrive in this deposit"
+msgstr "Email me when files arrive in this deposit"
+
+msgid "Deposit capacity reached"
+msgstr "Deposit capacity reached"
+
+msgid "Share access limit reached"
+msgstr "Share access limit reached"
+
+msgid "Files in this submission: %d"
+msgstr "Files in this submission: %d"
+
+msgid "View received files"
+msgstr "View received files"
+
+msgid "Sample deposit"
+msgstr "Sample deposit"
+
+msgid "Channels and events"
+msgstr "Channels and events"
+
+msgid "Customize emails"
+msgstr "Customize emails"
+
+msgid "Test accepted by the delivery service."
+msgstr "Test accepted by the delivery service."
+
+msgid "Check the settings and save the channel before testing."
+msgstr "Check the settings and save the channel before testing."
+
+msgid "Notification channels"
+msgstr "Notification channels"
+
+msgid "WordPress email"
+msgstr "WordPress email"
+
+msgid "Send me a test email"
+msgstr "Send me a test email"
+
+msgid "Webhook signing key"
+msgstr "Webhook signing key"
+
+msgid "Test webhook"
+msgstr "Test webhook"
+
+msgid "Events"
+msgstr "Events"
+
+msgid "Use a separate email appearance"
+msgstr "Use a separate email appearance"
+
+msgid "Emails follow the public appearance by default."
+msgstr "Emails follow the public appearance by default."
+
+msgid "Palette"
+msgstr "Palette"
+
+msgid "Choose logo"
+msgstr "Choose logo"
+
+msgid "Use FileWarden logo"
+msgstr "Use FileWarden logo"
+
+msgid "Send me this example"
+msgstr "Send me this example"
+
+msgid "Event"
+msgstr "Event"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Public name"
+msgstr "Public name"
+
+msgid "New files received"
+msgstr "New files received"
+
+msgid "%1$d file was received in the deposit %2$s."
+msgstr "%1$d file was received in the deposit %2$s."
+
+msgid "%1$d files were received in the deposit %2$s."
+msgstr "%1$d files were received in the deposit %2$s."
+
+msgid "Uses the email service configured in WordPress."
+msgstr "Uses the email service configured in WordPress."
+
+msgid "Send selected events to an external service."
+msgstr "Send selected events to an external service."
+
+msgid "Destination URL (HTTPS)"
+msgstr "Destination URL (HTTPS)"
+
+msgid "Enter the HTTPS address supplied by the receiving service and save before testing."
+msgstr "Enter the HTTPS address supplied by the receiving service and save before testing."
+
+msgid "Accessibility"
+msgstr "Accessibility"
+
+msgid "Strengthen the active element outline"
+msgstr "Strengthen the active element outline"
+
+msgid "Alerts and confirmations"
+msgstr "Alerts and confirmations"
+
+msgid "Display duration"
+msgstr "Display duration"
+
+msgid "Example confirmation"
+msgstr "Example confirmation"
+
+msgid "This message disappears after {seconds} seconds."
+msgstr "This message disappears after {seconds} seconds."
+
+msgid "Test display"
+msgstr "Test display"
+
+msgid "Choose how long temporary messages appear in the top right of FileWarden."
+msgstr "Choose how long temporary messages appear in the top right of FileWarden."
+
+msgid "Make the active field, button or link easier to locate."
+msgstr "Make the active field, button or link easier to locate."
+
+msgid "Reduce motion"
+msgstr "Reduce motion"
+
+msgid "Show alerts and confirmations without animation. Device preferences are always respected."
+msgstr "Show alerts and confirmations without animation. Device preferences are always respected."
+
+msgid "Underline links"
+msgstr "Underline links"
+
+msgid "Underline links in text and lists so they are easier to identify."
+msgstr "Underline links in text and lists so they are easier to identify."
+
+msgid "Enlarge click targets"
+msgstr "Enlarge click targets"
+
+msgid "Give small action buttons more room and a minimum target size of 44 by 44 pixels."
+msgstr "Give small action buttons more room and a minimum target size of 44 by 44 pixels."
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Enabled"
+msgstr "Enabled"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s file"
+msgstr[1] "%s files"
+
+msgid "d/m/Y H:i T"
+msgstr "d/m/Y H:i T"
+
+msgid "Expires on"
+msgstr "Expires on"
+
+msgid "Expired on"
+msgstr "Expired on"
+
+msgid "Uses"
+msgstr "Uses"
+
+msgid "Remaining: %d"
+msgstr "Remaining: %d"
+
+msgid "Quota reached"
+msgstr "Quota reached"
+
+msgid "Administrators only"
+msgstr "Administrators only"
+
+msgid "Deposit closed. Received files remain available."
+msgstr "Deposit closed. Received files remain available."
+
+msgid "Share created."
+msgstr "Share created."
+
+msgid "Share revoked."
+msgstr "Share revoked."
+
+msgid "Close this deposit? New submissions will stop. Received files remain available."
+msgstr "Close this deposit? New submissions will stop. Received files remain available."
+
+msgid "Revoke this share? The recipient link will stop working."
+msgstr "Revoke this share? The recipient link will stop working."
+
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
+
+msgid "Send created"
+msgstr "Send created"
+
+msgid "Send updated"
+msgstr "Send updated"
+
+msgid "Send revoked"
+msgstr "Send revoked"
+
+msgid "Send accessed"
+msgstr "Send accessed"
+
+msgid "Deposit saved"
+msgstr "Deposit saved"
+
+msgid "Deposit created"
+msgstr "Deposit created"
+
+msgid "Deposit updated"
+msgstr "Deposit updated"
+
+msgid "Deposit limits or protection changed"
+msgstr "Deposit limits or protection changed"
+
+msgid "Deposit closed"
+msgstr "Deposit closed"
+
+msgid "Deposit reopened"
+msgstr "Deposit reopened"
+
+msgid "Received file download started"
+msgstr "Received file download started"
+
+msgid "Received file deleted"
+msgstr "Received file deleted"
+
+msgid "Received file transferred"
+msgstr "Received file transferred"
+
+msgid "Deposit deletion started"
+msgstr "Deposit deletion started"
+
+msgid "Deposit deleted"
+msgstr "Deposit deleted"
+
+msgid "Access delegation changed"
+msgstr "Access delegation changed"
+
+msgid "Webhook settings changed"
+msgstr "Webhook settings changed"
+
+msgid "Notification settings changed"
+msgstr "Notification settings changed"
+
+msgid "Accessibility setting changed"
+msgstr "Accessibility setting changed"
+
+msgid "E-mail accepted"
+msgstr "E-mail accepted"
+
+msgid "E-mail failed"
+msgstr "E-mail failed"
+
+msgid "E-mail test accepted"
+msgstr "E-mail test accepted"
+
+msgid "E-mail test failed"
+msgstr "E-mail test failed"
+
+msgid "Webhook accepted"
+msgstr "Webhook accepted"
+
+msgid "Webhook failed"
+msgstr "Webhook failed"
+
+msgid "Webhook test accepted"
+msgstr "Webhook test accepted"
+
+msgid "Webhook test failed"
+msgstr "Webhook test failed"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Select all"
+msgstr "Select all"
+
+msgid "%d access remaining"
+msgstr "%d access remaining"
+
+msgid "%d accesses remaining"
+msgstr "%d accesses remaining"
+
+msgid "Test recipient"
+msgstr "Test recipient"
+
+msgid "d/m/Y H:i"
+msgstr "d/m/Y H:i"
+
+msgid "Enable Webhook to enter the destination address."
+msgstr "Enable Webhook to enter the destination address."
+
+msgid "Temporary block triggered"
+msgstr "Temporary block triggered"
+
+msgid "Temporary block lifted"
+msgstr "Temporary block lifted"
+
+msgid "Blocking rule changed"
+msgstr "Blocking rule changed"
+
+msgid "No accesses remaining"
+msgstr "No accesses remaining"
+
+msgid "Repeated attempt protection"
+msgstr "Repeated attempt protection"
+
+msgid "Enable temporary IP blocking"
+msgstr "Enable temporary IP blocking"
+
+msgid "Failure threshold"
+msgstr "Failure threshold"
+
+msgid "Observation period (minutes)"
+msgstr "Observation period (minutes)"
+
+msgid "Block duration (minutes)"
+msgstr "Block duration (minutes)"
+
+msgid "After {limit} failed attempts in {window} min, access is suspended for {duration} min."
+msgstr "After {limit} failed attempts in {window} min, access is suspended for {duration} min."
+
+msgid "Protects access to documents, Send links and Receive deposits."
+msgstr "Protects access to documents, Send links and Receive deposits."
+
+msgid "Active blocks"
+msgstr "Active blocks"
+
+msgid "IP address or reference"
+msgstr "IP address or reference"
+
+msgid "Reason"
+msgstr "Reason"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Incorrect password"
+msgstr "Incorrect password"
+
+msgid "Invalid sharing key"
+msgstr "Invalid sharing key"
+
+msgid "Unblock"
+msgstr "Unblock"
+
+msgid "No active blocks."
+msgstr "No active blocks."
+
+msgid "The change could not be saved."
+msgstr "The change could not be saved."
+
+msgid "Access temporarily suspended"
+msgstr "Access temporarily suspended"
+
+msgid "Several unsuccessful attempts were detected from your connection."
+msgstr "Several unsuccessful attempts were detected from your connection."
+
+msgid "You can try again at"
+msgstr "You can try again at"
+
+msgid "IP collection is off. Each block is identified by its reference."
+msgstr "IP collection is off. Each block is identified by its reference."
+
+msgid "File types and sizes"
+msgstr "File types and sizes"
+
+msgid "Maximum file size (MB)"
+msgstr "Maximum file size (MB)"
+
+msgid "A lower server limit takes precedence."
+msgstr "A lower server limit takes precedence."
+
+msgid "This share is password protected"
+msgstr "This share is password protected"
+
+msgid "This deposit is password protected"
+msgstr "This deposit is password protected"
+
+msgid "Enter the password supplied by the person who sent you this link."
+msgstr "Enter the password supplied by the person who sent you this link."
+
+msgid "Show password"
+msgstr "Show password"
+
+msgid "Hide password"
+msgstr "Hide password"
+
+msgid "Open share"
+msgstr "Open share"
+
+msgid "Open deposit"
+msgstr "Open deposit"
+
+msgid "Incorrect password. Please try again."
+msgstr "Incorrect password. Please try again."
+
+msgid "Link expired"
+msgstr "Link expired"
+
+msgid "Download document"
+msgstr "Download document"
+
+msgid "You can try again"
+msgstr "You can try again"
+
+msgid "The waiting period has ended. Reopen the link to continue."
+msgstr "The waiting period has ended. Reopen the link to continue."
+
+msgid "Try again"
+msgstr "Try again"
+
+msgid "Protected share"
+msgstr "Protected share"
+
+msgid "Protected deposit"
+msgstr "Protected deposit"
+
+msgid "Maximum files per deposit"
+msgstr "Maximum files per deposit"
+
+msgid "Files received: %1$d / %2$d."
+msgstr "Files received: %1$d / %2$d."
+
+msgid "This deposit has reached its file limit."
+msgstr "This deposit has reached its file limit."
+
+msgid "Use this document"
+msgstr "Use this document"
+
+msgid "New file received"
+msgstr "New file received"
+
+msgid "Manage deposit"
+msgstr "Manage deposit"
+
+msgid "Manage share"
+msgstr "Manage share"
+
+msgid "Files received in this submission"
+msgstr "Files received in this submission"
+
+msgid "Automatic notification"
+msgstr "Automatic notification"
+
+msgid "Deposit"
+msgstr "Deposit"
+
+msgid "You can submit %s more file."
+msgid_plural "You can submit %s more files."
+msgstr[0] "You can submit %s more file."
+msgstr[1] "You can submit %s more files."
+
+msgid "Observation period"
+msgstr "Observation period"
+
+msgid "Block duration"
+msgstr "Block duration"
+
+msgid "min"
+msgstr "min"
+
+msgid "IP address"
+msgstr "IP address"
+
+msgid "Share accessible library documents via Send"
+msgstr "Share accessible library documents via Send"
+
+msgid "Personal files and text can be shared via Send. Library sharing also requires read access to the document."
+msgstr "Personal files and text can be shared via Send. Library sharing also requires read access to the document."
+
+msgid "File from my computer"
+msgstr "File from my computer"
+
+msgid "Library document"
+msgstr "Library document"
+
+msgid "Drop a file here or browse your computer"
+msgstr "Drop a file here or browse your computer"
+
+msgid "Creator email"
+msgstr "Creator email"
+
+msgid "Use another address for this deposit"
+msgstr "Use another address for this deposit"
+
+msgid "Notification email address"
+msgstr "Notification email address"
+
+msgid "By default, executables, macros, active content and unsafe archives are refused. This option allows additional formats. Access, storage and size restrictions still apply."
+msgstr "By default, executables, macros, active content and unsafe archives are refused. This option allows additional formats. Access, storage and size restrictions still apply."
+
+msgid "File refused. Its format or contents are not allowed. Choose another file."
+msgstr "File refused. Its format or contents are not allowed. Choose another file."
+
+msgid "Inbox"
+msgstr "Inbox"

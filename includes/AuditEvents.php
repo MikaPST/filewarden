@@ -10,6 +10,28 @@ namespace FileWarden;
 final class AuditEvents {
 	/** Known events mapped to action and outcome. */
 	const CATALOG = array(
+		'receive_created'                  => array( 'receive', 'success' ),
+		'receive_updated'                  => array( 'receive', 'success' ),
+		'receive_limits_changed'           => array( 'receive', 'success' ),
+		'receive_download'                 => array( 'receive', 'started' ),
+		'origin_blocked'                   => array( 'access', 'denied' ),
+		'origin_released'                  => array( 'settings', 'success' ),
+		'attempt_rule_changed'             => array( 'settings', 'success' ),
+		'webhook_configuration_changed'    => array( 'notifications', 'success' ),
+		'notifications_updated'            => array( 'notifications', 'success' ),
+		'accessibility_changed'            => array( 'settings', 'success' ),
+		'email_accepted'                   => array( 'notifications', 'success' ),
+		'email_failed'                     => array( 'notifications', 'failure' ),
+		'email_test_accepted'              => array( 'notifications', 'success' ),
+		'email_test_failed'                => array( 'notifications', 'failure' ),
+		'webhook_accepted'                 => array( 'notifications', 'success' ),
+		'webhook_failed'                   => array( 'notifications', 'failure' ),
+		'webhook_test_accepted'            => array( 'notifications', 'success' ),
+		'webhook_test_failed'              => array( 'notifications', 'failure' ),
+		'receive_transfer'                 => array( 'receive', 'success' ),
+		'receive_remove_file'              => array( 'receive', 'success' ),
+		'receive_delete_started'           => array( 'receive', 'started' ),
+		'receive_delete'                   => array( 'receive', 'success' ),
 		'receive_save'                     => array( 'receive', 'success' ),
 		'receive_reopen'                   => array( 'receive', 'success' ),
 		'receive_close'                    => array( 'receive', 'success' ),
@@ -98,6 +120,7 @@ final class AuditEvents {
 			'database'      => __( 'Database maintenance', 'filewarden' ),
 			'audit'         => __( 'Audit maintenance and export', 'filewarden' ),
 			'backup'        => __( 'Backup and restoration', 'filewarden' ),
+			'notifications' => __( 'Notifications', 'filewarden' ),
 			'other'         => __( 'Other event', 'filewarden' ),
 		);
 	}

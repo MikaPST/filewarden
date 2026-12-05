@@ -44,7 +44,7 @@ final class AuditService {
 		$actor_login = $actor ? (string) $actor->user_login : '';
 		$system      = ( function_exists( 'wp_doing_cron' ) && wp_doing_cron() ) || ( defined( 'WP_CLI' ) && WP_CLI );
 		$type        = str_starts_with( $event, 'document_' ) || in_array( $event, array( 'download_started', 'download_head', 'preview_requested' ), true ) ? 'document' : ( str_starts_with( $event, 'folder_' ) || 'upload_requested' === $event || str_starts_with( $event, 'upload_failed_' ) ? 'folder' : '' );
-		$name        = '';
+		$name        = isset( $snapshot['context'] ) && ! $type ? mb_substr( sanitize_text_field( $snapshot['context'] ), 0, 255 ) : '';
 		$rules       = null;
 		if ( $object_id && $type ) {
 			$repo     = new Repository();

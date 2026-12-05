@@ -44,6 +44,11 @@ La délégation de téléversement sur l’interface publique et une interface d
 
 Dans Réglages → Rôles et accès, les administrateurs attribuent des autorisations supplémentaires à un rôle ou à un compte. Le dépôt dans Documents à classer fonctionne seul. Les autres actions nécessitent l’ouverture de la bibliothèque. Un déplacement délégué sans gestion des permissions conserve les restrictions de départ. Le retrait d’une délégation personnelle laisse les autorisations du rôle applicables. Les capacités WordPress préexistantes restent prises en compte.
 
-Send est réservé par défaut aux administrateurs. Dans « Rôles et accès », un administrateur peut autoriser un rôle ou un compte à créer et gérer ses propres Send. Les droits du créateur et du destinataire sont vérifiés à chaque ouverture. Retirer la dernière délégation Send d’un compte suspend ses liens pendant toute la durée du retrait. Seul un administrateur peut autoriser l’accès externe à un document. Dans ce cas, le destinataire peut le télécharger sans compte WordPress. L’échéance, le plafond d’accès et le mot de passe éventuel s’appliquent toujours.
+Send permet aux membres WordPress de partager leurs fichiers personnels et du texte. Les rôles déjà configurés gardent leurs choix. Une dérogation individuelle permet de désactiver le Send hérité. Le retrait d’une dérogation rétablit les droits du rôle.
 
-Dans la RC3 corrigée, créer un Send de document en tant qu’administrateur accorde l’accès externe. Les Send existants gardent leur règle. Receive est administré exclusivement par les administrateurs WordPress habilités aux réglages FileWarden. Le lien du déposant autorise uniquement un dépôt dans la boîte correspondante.
+Le droit supplémentaire de partager un document de la bibliothèque est désactivé par défaut pour les membres délégués. Il exige le droit Send et la lecture effective du document. Les nouveaux liens permettent le téléchargement externe, sous réserve du mot de passe, de l’échéance et du plafond d’accès. FileWarden revérifie les droits du créateur à l’ouverture. Les anciens liens internes conservent leur règle de lecture côté destinataire.
+
+## Receive
+Le droit Receive peut être délégué seul. Le gestionnaire accède aux dépôts dont il est propriétaire. Un administrateur gère tous les dépôts, y compris les anciens sans propriétaire. Le retrait du droit désactive les liens de dépôt de ce compte. Le transfert requiert le droit d’ajouter des fichiers dans la destination, avec contrôle des droits du dossier.
+
+Receive reste réservé par défaut aux administrateurs et conserve les délégations existantes. Les notifications utilisent l’adresse du créateur, sauf remplacement explicite au niveau du dépôt.

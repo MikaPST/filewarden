@@ -191,7 +191,7 @@ final class StorageService {
 	public function remove( $key ) {
 		$path = $this->path( $key );
 		// phpcs:ignore WordPress.WP.AlternativeFunctions -- Private local streams require exclusive creation and byte-exact I/O without filesystem filters.
-		if ( FileIO::attempt( fn() => is_file( $path ) ) && ! FileIO::attempt( fn() => unlink( $path ) ) ) {
+		if ( FileIO::attempt( fn() => file_exists( $path ) ) && ( ! is_file( $path ) || ! FileIO::attempt( fn() => unlink( $path ) ) ) ) {
 			throw new \RuntimeException( 'Storage cleanup failed.' );
 		}
 	}

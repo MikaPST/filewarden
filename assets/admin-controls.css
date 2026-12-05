@@ -397,7 +397,7 @@
 .fw-action-dialog .fw-inspector .fw-cancel{display:block;width:fit-content;max-width:100%;margin:18px auto 4px;padding:2px 4px;text-align:center}
 @media(max-width:782px){.fw-workspace .fw-settings-nav .fw-settings-kicker{font-size:16px}.fw-workspace .filewarden-documents{min-width:0;table-layout:fixed}.fw-workspace .filewarden-documents th,.fw-workspace .filewarden-documents td{padding:12px 5px;overflow-wrap:anywhere}.fw-workspace .filewarden-documents th:nth-child(2),.fw-workspace .filewarden-documents td:nth-child(2){width:55px}.fw-workspace .filewarden-documents th:nth-child(3),.fw-workspace .filewarden-documents td:nth-child(3){width:75px}.fw-workspace .filewarden-documents th:nth-child(4),.fw-workspace .filewarden-documents td:nth-child(4){display:none}.fw-workspace .filewarden-documents th:nth-child(5),.fw-workspace .filewarden-documents td:nth-child(5){display:none}.fw-workspace .filewarden-documents th:last-child,.fw-workspace .filewarden-documents td:last-child{width:42px}.fw-workspace .filewarden-documents .fw-row-actions>.button{display:none}.fw-workspace .filewarden-documents .fw-document-name{flex-wrap:wrap;gap:6px}.fw-workspace .filewarden-documents .fw-document-name img{width:24px;height:29px}.fw-workspace .filewarden-documents .fw-document-name a{flex-basis:100%}.fw-workspace .fw-document-header{gap:7px}}
 @media(max-width:600px){.fw-workspace .fw-search-main{flex-direction:row;flex-wrap:wrap}.fw-workspace .fw-search-combined{flex-basis:100%}.fw-workspace .fw-search-main>.button{flex:1}.fw-workspace .fw-search-combined .fw-search-field{max-width:48%;padding:0 3px}.fw-workspace .fw-search-combined .fw-search-field select{font-size:11px}.fw-workspace .fw-selection{flex-direction:row;align-items:center}.fw-workspace .fw-selection-count{width:100%}.fw-workspace .fw-selection>button{width:auto;flex:1}.fw-workspace .fw-selection .fw-selection-clear{flex-basis:100%}.fw-workspace .fw-trash-table thead{position:static;width:auto;height:auto;clip-path:none;display:block;overflow:visible}.fw-workspace .fw-trash-table thead tr{margin:0;padding:10px;border:0}.fw-workspace .fw-trash-table thead th:not(:first-child){display:none}}
-@media(max-width:782px){.fw-workspace .fw-mobile-access{display:block;flex-basis:100%;margin-top:5px;font-size:11px;font-weight:400}.fw-workspace .fw-mobile-access summary{cursor:pointer;color:var(--fw-brand-slate)}.fw-workspace .fw-mobile-access p{font-size:11px;margin:6px 0}.fw-workspace .fw-mobile-file-actions{display:block}.fw-workspace .fw-mobile-file-actions .fw-rename{display:flex}.fw-workspace .filewarden-documents th:first-child{width:auto!important}.fw-workspace .fw-document-header{flex-wrap:wrap}.fw-workspace .filewarden-documents th:last-child{font-size:0}.fw-workspace .filewarden-documents th:last-child:after{content:'⋯';font-size:16px}}
+@media(max-width:782px){.fw-workspace .fw-mobile-access{display:block;flex-basis:100%;margin-top:5px;font-size:11px;font-weight:400}.fw-workspace .fw-mobile-access summary{cursor:pointer;color:var(--fw-brand-slate)}.fw-workspace .fw-mobile-access p{font-size:11px;margin:6px 0}.fw-workspace .fw-mobile-file-actions{display:block}.fw-workspace .fw-mobile-file-actions .fw-rename{display:flex}.fw-workspace .filewarden-documents th:first-child{width:auto!important}.fw-workspace .fw-document-header{flex-wrap:wrap}.fw-workspace .filewarden-documents th:last-child{font-size:0}.fw-workspace .filewarden-documents th:last-child:after{content:'â‹¯';font-size:16px}}
 @media(pointer:coarse){.wp-core-ui .fw-workspace .button.fw-rename-folder,.wp-core-ui .fw-library-dialog .button.fw-dialog-close,.wp-core-ui .fw-action-dialog .fw-inspector .fw-close{width:44px;height:44px;min-height:44px;max-height:44px}.fw-workspace .fw-header-selection{min-height:44px;min-width:30px}}
 /* Private document sheet: natural height, one scrolling container, shared brand tokens. */
 .fw-action-dialog.fw-document-dialog{width:min(720px,calc(100vw - 32px));max-width:720px}
@@ -466,7 +466,7 @@
 .fw-send-console .fw-send-copy {margin:0}
 .fw-send-actions .fw-send-revoke {color:#963129}
 .fw-send-console dialog {width:min(32rem,calc(100% - 32px)); box-sizing:border-box; color:#1c2942; padding:24px; box-shadow:0 12px 48px #13223833}
-#fw-send-heading {display:flex; align-items:center; gap:10px; margin:0 0 16px}
+#fw-send-heading {display:flex; align-items:center; gap:10px; margin:0}
 #fw-send-create form p {margin:0 0 14px}
 #fw-send-create label {display:block; font-weight:600}
 #fw-send-create :is(input:not([type=checkbox],[type=hidden]),select,textarea) {display:block; width:100%; max-width:none; box-sizing:border-box; margin-top:5px; border-radius:7px; border:1px solid #c5d2df; padding:8px 10px}
@@ -493,6 +493,7 @@
 .fw-send-picker [data-results] {display:grid; gap:4px; max-height:16rem; overflow-y:auto}
 .fw-send-picker [data-results] .button {justify-content:flex-start; text-align:start; white-space:normal; overflow-wrap:anywhere}
 .fw-send-picker [data-path] {margin:8px 0}
+.fw-send-picker [data-results] {margin-bottom:12px}
 .fw-send-shortcut .fw-icon-send {display:inline-block;vertical-align:middle;width:18px;height:18px;background:currentColor;mask:var(--fw-action-icon) center/contain no-repeat}
 @media(min-width:783px) {
 	.fw-workspace .filewarden-documents:has(.fw-send-shortcut) thead th:last-child {width:242px}
@@ -500,13 +501,278 @@
 
 #fw-send-create :is(select[name=hours],input[name=limit]){height:44px;min-height:44px}.fw-receive dialog label{display:block;margin:12px 0}.fw-receive dialog label[hidden]{display:none}.fw-receive dialog :is(input:not([type=checkbox],[type=hidden]),select,textarea){display:block;width:100%;margin-top:5px;box-sizing:border-box}.fw-receive dialog{max-height:85vh;overflow:auto}
 
-.fw-send-private-preview{display:block;width:100%;height:min(26rem,55vh);border:0;margin:12px 0}.fw-icon-receive{--fw-action-icon:url("icons/archive-box.svg")}
+.fw-send-private-preview{display:block;width:100%;height:min(26rem,55vh);border:0;margin:12px 0}.fw-icon-receive{--fw-action-icon:url("icons/inbox.svg")}
 
 .fw-deposit-limits {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
 .fw-receive dialog input:not([type=checkbox]),.fw-receive dialog select,.fw-receive dialog textarea {border-radius:8px;padding:.55rem .75rem;border:1px solid #becadd}
 .fw-receive dialog :is(input,textarea,select):focus {outline:2px solid #376b74;outline-offset:0;box-shadow:none}
-.fw-receive .fw-state {display:inline-block;padding:3px 9px;border-radius:20px;font-weight:600}
-.fw-receive .fw-state.live {color:#11643e;background:#e4f6ea}
-.fw-receive .fw-state.closed {color:#b42318;background:#fff0ee}
+.fw-send-console .fw-state {display:inline-block;padding:3px 9px;border-radius:20px;font-weight:600}
+.fw-send-console .fw-state.live {color:#11643e;background:#e4f6ea}
+.fw-send-console .fw-state.closed {color:#b42318;background:#fff0ee}
 .fw-receive td:first-child .button-link {font-weight:600;font-size:1rem}
 .fw-send-table th button {font:inherit;color:inherit;border:0;background:transparent;cursor:pointer}
+
+.fw-heading h1 {display:flex;align-items:center;gap:10px}
+.fw-heading-icon {width:24px;height:24px;flex:none}
+.fw-send-console .fw-send-table th,.fw-send-console .fw-send-table th button {font:inherit;text-transform:uppercase;color:var(--fw-brand-navy);text-align:start}
+.fw-send-console .fw-send-table th .fw-sort-heading {display:inline-flex;gap:6px;align-items:center;padding:0}
+.fw-send-console .fw-send-table th[aria-sort] button {font-weight:700}
+.fw-send-console .fw-send-table td:first-child :is(strong,.button-link) {font-size:inherit;font-weight:500}
+.fw-workspace.fw-receive dialog :is(select[name=hours],input[name=title]) {height:40px;min-height:40px;box-sizing:border-box}
+.fw-send-console [data-choose].button {background:var(--fw-control-hover,#e2f2ef);color:var(--fw-brand-navy)}
+.fw-corner-close.button {position:sticky;top:0;float:right;z-index:2;width:34px;height:34px;min-height:34px;padding:0;display:grid;place-items:center}
+.fw-received-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 0;border-top:1px solid var(--fw-border,#dce4ee)}
+.fw-received-row .fw-send-identity {flex:1}
+.fw-received-actions {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fw-received-actions form {margin:0}
+.fw-file-confirm {width:100%;padding:12px;background:var(--fw-soft,#f5f8fb);box-sizing:border-box;border-radius:8px}
+.fw-file-confirm select {width:100%;display:block}
+.fw-received-actions [data-file-action=remove_file] {color:var(--fw-danger,#b42318)}
+
+.fw-icon-trash-2{--fw-action-icon:url('icons/trash-2.svg')}
+
+.fw-heading h1 .fw-heading-icon {display:inline-block;width:1em;height:1em;flex:none;background:currentColor;mask:var(--fw-heading-mask) center/contain no-repeat}
+#fw-login-popup-help {display:block;margin-block-start:.45rem}
+
+.fw-mail-layout {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.fw-mail-layout fieldset label {display:block;margin-block:8px}
+.fw-mail-preview {width:100%;height:320px;border:0}
+#fw-settings-notifications [hidden] {display:none}
+
+.fw-channel-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;align-items:stretch}
+.fw-channel {padding:18px;border:1px solid var(--fw-line);border-radius:12px}
+.fw-channel>label {display:flex;align-items:center;gap:8px;font-weight:600}
+.fw-channel>label input {margin-inline-start:auto}
+.fw-channel [data-fw-hook-fields] {display:grid;gap:8px;border-top:1px solid var(--fw-line);padding-top:12px}
+.fw-channel input[type=url],.fw-mail-layout input[name=brand] {width:100%;display:block;box-sizing:border-box}
+.fw-channel code {overflow-wrap:anywhere}
+.fw-workspace .fw-secondary.button,.fw-workspace .fw-compact-action.button {background:var(--fw-control-soft);color:var(--fw-brand-navy);border:1px solid var(--fw-line);gap:7px;align-items:center;display:inline-flex}
+.fw-workspace .fw-secondary.button:hover,.fw-workspace .fw-compact-action.button:hover {background:var(--fw-control-hover)}
+.fw-example-action {display:flex;justify-content:center;margin-top:12px}
+.fw-mail-layout fieldset:disabled {opacity:.55}
+.fw-workspace .fw-event-table {table-layout:auto;width:100%}
+.fw-workspace .fw-event-table thead th {white-space:nowrap}
+.fw-workspace .fw-event-table :is(th,td):nth-child(n+2) {width:18%;text-align:center}
+.fw-workspace .fw-compact-action.button {width:38px;min-height:38px;padding:0;justify-content:center;border-color:transparent;position:relative;overflow:visible}
+.fw-compact-action:is(:hover,:focus-visible) .fw-action-tooltip {display:block}
+body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,select):focus {box-shadow:none!important;outline:none!important;border-color:var(--fw-action-permissions)}
+@media(forced-colors:active){body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :focus-visible{outline:2px solid Highlight!important}}
+
+.fw-icon-chain {--fw-action-icon:url('icons/chain.svg')}
+.fw-icon-info {--fw-action-icon:url('icons/info.svg')}
+.fw-workspace .fw-send-table thead th:last-child {width:1%;text-align:right}
+.fw-workspace .fw-send-actions {justify-content:flex-end;flex-wrap:nowrap;gap:6px}
+.wp-core-ui .fw-workspace .fw-send-actions .button.fw-compact-action {position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border:1px solid transparent;border-radius:8px;background:var(--fw-control-soft);color:var(--fw-brand-navy)}
+.wp-core-ui .fw-workspace .fw-send-actions .button.fw-compact-action:hover {background:var(--fw-control-hover)}
+.wp-core-ui .fw-workspace .fw-send-actions .fw-compact-action.fw-button-danger {color:var(--fw-action-danger)}
+.fw-workspace .fw-compact-action .fw-action-icon {margin:0}
+.fw-workspace .fw-compact-action:is(:hover,:focus-visible) .fw-action-tooltip {display:block}
+.fw-receive .fw-send-table th:first-child {width:24%}
+.fw-workspace .fw-deposit-name.button-link {display:inline-flex;align-items:center;gap:9px;color:var(--fw-brand-navy);text-decoration:none;text-align:start}
+.fw-deposit-name>span:last-child {overflow-wrap:anywhere}
+.fw-deposit-name:hover>span:last-child {text-decoration:underline}
+.fw-deposit-icon,.fw-received h2>.fw-action-icon {border-radius:8px;background-color:var(--fw-control-soft)}
+.fw-deposit-icon {display:grid;place-items:center;flex:none;width:32px;height:32px;color:var(--fw-action-permissions)}
+.fw-workspace.fw-receive dialog select[name=hours] {padding-block:0;line-height:normal}
+.fw-receive dialog.fw-received {width:min(660px,calc(100vw - 32px));box-sizing:border-box}
+.fw-received .fw-deposit-summary {color:var(--fw-action-permissions);margin-top:0}
+.fw-received h2>.fw-action-icon {background-color:currentColor}
+.fw-received h2 {display:flex;align-items:center;gap:10px}
+.fw-received h2 .fw-deposit-icon {width:36px;height:36px}
+.fw-received .fw-received-row .fw-send-identity {min-width:12em;text-align:start}
+.fw-received .fw-received-row .fw-send-identity>div {min-width:0}
+.wp-core-ui .fw-received .fw-received-actions .button {background:var(--fw-control-soft);border-color:transparent}
+.wp-core-ui .fw-received .button[data-file-action=transfer] {background:var(--fw-control-soft)}
+.wp-core-ui .fw-received .button[data-file-action=remove_file] {background:var(--fw-action-danger);color:white}
+.fw-password-meter:not([hidden]) {display:block;width:100%;height:12px;margin:6px 0 2px}
+.fw-password-meter+output {display:block;font-weight:600}
+.fw-password-meter {appearance:none;border:0;border-radius:8px;background:var(--fw-control-soft);overflow:hidden}
+.fw-password-meter::-webkit-meter-bar {background:var(--fw-control-soft);border:none;border-radius:8px}
+.fw-password-meter::-webkit-meter-optimum-value {background:#226344}
+.fw-password-meter::-webkit-meter-suboptimum-value {background:#925400}
+.fw-password-meter::-webkit-meter-even-less-good-value {background:var(--fw-action-danger)}
+.fw-password-meter::-moz-meter-bar {background:var(--fw-strength-color)}
+.fw-password-meter[value="1"] {--fw-strength-color:var(--fw-action-danger)}
+.fw-password-meter[value="2"] {--fw-strength-color:#925400}
+.fw-password-meter[value="3"] {--fw-strength-color:#226344}
+@media(pointer:coarse){.wp-core-ui .fw-workspace .fw-send-actions .button.fw-compact-action{width:44px;height:44px}}
+.fw-access-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fw-workspace .fw-access-grid .fw-access-card {display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-content:start;align-items:center;gap:10px;padding:18px;margin:0;border:1px solid var(--fw-line);border-radius:12px;cursor:pointer;background:var(--fw-brand-white)}
+.fw-access-card:has(:checked) {outline:1px solid var(--fw-brand-turquoise)}
+.fw-access-card small,.fw-access-card .fw-access-example-link,.fw-access-card .fw-access-example-actions {grid-column:2/-1}
+.fw-access-card small {font-size:13px;font-weight:400}
+.fw-access-card .fw-switch-on,.fw-access-card .fw-switch-off {grid-column:2;font-size:12px}
+.fw-access-card .fw-switch-on,.fw-access-card:has(:checked) .fw-switch-off {display:none}
+.fw-access-card:has(:checked) .fw-switch-on {display:inline}
+.fw-access-card:has(:checked) .fw-access-example-link {text-decoration:underline}
+.fw-access-example-actions {display:flex;gap:5px}
+.fw-access-example-actions b {display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--fw-control-soft);color:var(--fw-brand-navy)}
+.fw-access-card:has(:checked) .fw-access-example-actions {gap:10px}
+.fw-access-card:has(:checked) .fw-access-example-actions b {width:44px;height:44px}
+.fw-workspace .fw-access-card input[role=switch] {appearance:none;width:36px;height:21px;border-radius:16px;margin:0;background:var(--fw-control-soft);position:relative}
+.fw-workspace .fw-access-card input[role=switch]::before {content:"";position:absolute;inset:3px auto auto 3px;width:13px;height:13px;background:currentColor;border-radius:50%;margin:0}
+.fw-workspace .fw-access-card input[role=switch]:checked::before {left:18px;color:var(--fw-brand-white)}
+.fw-workspace .fw-access-card input[role=switch]:checked {background:var(--fw-action-permissions)}
+@media(max-width:700px){.fw-access-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fw-notice-track{display:none}}
+
+.fw-channel-off {color:var(--fw-muted);background:var(--fw-control-soft)}
+.fw-mail-layout [data-fw-mail-colors] label {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:6px 0}
+.fw-mail-layout [data-fw-mail-colors] input[type=color] {margin:0;width:54px}
+.fw-access-card :is(.fw-switch-on,.fw-switch-off) {justify-self:start;padding:2px 9px;border-radius:99px;background:var(--fw-control-soft)}
+.fw-access-card .fw-switch-on {background:#e5f5ea;color:#14623a}
+.fw-workspace .fw-copy-glyph {mask:none;background:transparent;font-size:18px;line-height:1}
+.fw-send-identity small img {vertical-align:middle}
+.wp-core-ui .fw-send-console select[name=hours] {padding-block:0;line-height:normal}
+.wp-core-ui .fw-received .fw-inbox-cancel {display:flex;margin:14px auto 0}
+.fw-send-console dialog:is([id^=delete-],.fw-confirm-action) h2 {display:flex;align-items:center;gap:10px}
+.fw-send-console dialog:is([id^=delete-],.fw-confirm-action) h2 i {color:var(--fw-action-danger)}
+.fw-send-console dialog:is([id^=delete-],.fw-confirm-action) form {display:flex;justify-content:flex-end;gap:8px}
+@media(min-width:783px){
+    .fw-workspace .fw-send-table {table-layout:fixed;width:100%;min-width:0}
+    .fw-workspace .fw-send-table thead th:last-child {width:220px}
+    .fw-send-table td {overflow-wrap:anywhere}
+    .fw-send-table .fw-send-identity {min-width:0}
+    .fw-send-table .fw-send-actions {position:static}
+}
+
+.fw-workspace .fw-deposit-icon,.fw-access-example-actions b {display:inline-grid;place-items:center;flex:none}
+.fw-workspace .fw-deposit-icon i,.fw-access-example-actions b i {margin:0!important;position:static;line-height:1}
+.fw-access-card:has(:checked) .fw-access-example-actions b i {font-size:22px;width:22px;height:22px}
+.fw-workspace .fw-send-table td:first-child .fw-send-identity strong,.fw-workspace .fw-send-table td:first-child .fw-deposit-name {font-size:15px;font-weight:600}
+.fw-workspace .fw-send-identity small {font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.fw-send-expiry {white-space:nowrap}
+@media(min-width:1000px){
+.fw-send-console:not(.fw-receive) .fw-send-table th:nth-child(1){width:29%}
+.fw-send-console:not(.fw-receive) .fw-send-table th:nth-child(2){width:12%}
+.fw-send-console:not(.fw-receive) .fw-send-table th:nth-child(3){width:19%}
+}
+.fw-channel [data-fw-hook-fields],.fw-test-recipient {padding:12px;border:1px solid var(--fw-border,#d9e3ed);border-radius:8px;box-sizing:border-box}
+.fw-channel .fw-test-recipient {background:var(--fw-control-soft);margin-bottom:14px;overflow-wrap:anywhere}
+.fw-test-recipient strong,.fw-test-recipient span {display:block}
+.fw-channel:has([name=email]) {display:flex;flex-direction:column}
+.wp-core-ui .fw-channel button.fw-secondary {align-self:center;margin:auto auto 0;background:var(--fw-control-soft);color:var(--fw-brand-navy);border-color:var(--fw-border,#d9e3ed)}
+.fw-channel button.fw-secondary .dashicons {color:inherit}
+
+.fw-log-event strong {display:inline-flex;align-items:center;gap:6px}
+.fw-log-event strong .fw-log-icon {width:16px;height:16px;background:var(--fw-log-tone);mask:var(--fw-log-icon) center/contain no-repeat}
+.fw-log-simple .fw-outcome-success {color:#80d5a3;border-color:currentColor}
+.fw-log-simple :is(.fw-outcome-failure,.fw-outcome-denied) {color:#ffaaa3;border-color:currentColor}
+
+.wp-core-ui .fw-workspace .fw-send-actions .button.fw-close-deposit,.wp-core-ui .fw-workspace .button.fw-close-deposit {background:var(--fw-control-soft);border:1px solid var(--fw-action-danger);color:var(--fw-action-danger)}
+.fw-workspace .fw-attempt-panel {padding:18px;border:1px solid var(--fw-line);border-radius:12px;margin:16px 0;background:var(--fw-brand-white)}
+.fw-attempt-switch {display:flex;align-items:center;gap:8px;font-weight:600}
+.fw-attempt-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:16px}
+.fw-attempt-fields label,.fw-attempt-fields input {display:block;width:100%;box-sizing:border-box}
+.fw-attempt-panel [data-attempt-summary] {padding:10px 12px;border-left:3px solid var(--fw-brand-slate);background:var(--fw-control-soft);border-radius:5px}
+.fw-attempt-scroll {overflow:auto}
+.fw-attempt-scroll td {vertical-align:middle}
+
+.fw-attempt-switch{border-bottom:1px solid var(--fw-line);padding-bottom:14px}
+.fw-attempt-label{flex:1}
+.fw-attempt-label small,.fw-attempt-scroll small{display:block;color:var(--fw-brand-slate);font-weight:400}
+.fw-attempt-icon{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--fw-control-soft);border-radius:8px}
+.fw-attempt-icon .fw-action-icon{margin:0}
+.fw-attempt-pill{font-size:12px;padding:2px 9px;border-radius:20px;background:var(--fw-control-soft)}
+.fw-attempt-pill.yes{background:#e4f6ea;color:#11643e}
+.fw-attempt-switch:has(input:checked) .no,.fw-attempt-switch:not(:has(input:checked)) .yes{display:none}
+.fw-attempt-list{--fw-action-icon:url('icons/list.svg')}
+.fw-attempt-switch input[role=switch]{appearance:none;position:relative;width:35px;height:21px;border-radius:20px;background:#64758b;flex:none;margin:0}
+.fw-attempt-switch input[role=switch]:checked{background:var(--fw-brand-navy)}
+.fw-attempt-switch input[role=switch]::before{content:"";position:absolute;left:3px;top:3px;background:white;width:13px;height:13px;border-radius:50%;margin:0}
+.fw-attempt-switch input[role=switch]:checked::before{left:16px}
+
+.fw-permission-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.fw-workspace .fw-welcome-icon{margin-bottom:8px}
+.fw-workspace .fw-shortcode-card h2,.fw-workspace .fw-preview-toolbar h2,.fw-workspace .fw-appearance>h2{font-size:20px;font-weight:600}
+.fw-workspace input:is(#fw-setting-trash_days,#fw-setting-upload_mb){width:calc(8ch + 2rem);max-width:100%}
+.fw-workspace .fw-attempt-switch{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start}
+.fw-workspace .fw-attempt-switch .fw-attempt-label{display:contents}
+.fw-attempt-switch strong{order:0}.fw-attempt-switch input{order:1}.fw-attempt-switch .fw-attempt-pill{order:2}.fw-attempt-switch small{order:3;flex-basis:100%}
+.fw-backup-components>strong{display:block;margin-bottom:12px}
+.wp-core-ui .fw-workspace dialog .button.fw-modal-close{border:0;background:transparent;color:var(--fw-brand-navy);box-shadow:none;padding:0;width:38px;min-width:38px;height:38px;display:grid;place-items:center;font-size:22px}
+.wp-core-ui .fw-workspace dialog .button.fw-modal-close:is(:hover,:focus-visible){background:var(--fw-control-hover)}
+.fw-icon-files{--fw-action-icon:url(icons/files.svg)}
+.fw-icon-radio{--fw-action-icon:url(icons/radio.svg)}
+.fw-icon-bolt{--fw-action-icon:url(icons/bolt.svg)}
+
+.fw-workspace .fw-compact-action .dashicons{color:inherit;font-size:18px;width:18px;height:18px;line-height:1}
+
+.fw-workspace .fw-global-trash > h2:first-child {margin-top:0}
+.fw-workspace .fw-attempt-panel {background:transparent;border:0;border-top:1px solid var(--fw-line);border-radius:0;padding:20px 0 0;margin-top:24px}
+.fw-workspace .fw-attempt-fields {display:flex;flex-wrap:wrap;gap:12px 24px}
+.fw-workspace .fw-attempt-fields input[type=number] {width:8ch}
+.fw-workspace .fw-settings-panel > h2 {display:flex;align-items:center;gap:10px}
+.fw-workspace .fw-settings-panel > h2 :is(.fw-settings-icon,.fw-action-icon) {width:1em;height:1em;margin:0;color:inherit;background-color:currentColor}
+@media(max-width:600px){.fw-workspace .fw-attempt-fields{flex-direction:column}}
+
+.fw-workspace .fw-trash-table .fw-header-selection {margin-inline-end:8px}
+.fw-send-picker [data-group=folders] {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}
+.fw-workspace .fw-send-picker [data-results] button {display:flex;align-items:center;gap:8px;width:100%;text-align:start;white-space:normal;overflow-wrap:anywhere;padding:8px 10px}
+.fw-send-picker [data-results] h3 {font-size:14px;margin:12px 0 5px}
+.fw-workspace .fw-send-picker [data-group=folders] button {background:var(--fw-control-soft)}
+.fw-send-picker [data-group=folders] button::after {content:"›";margin-inline-start:auto}
+.fw-send-picker [data-group=files] button small {margin-inline-start:auto;color:var(--fw-muted)}
+.fw-send-picker [data-group=files] button::after {content:"";width:13px;height:13px;border:1px solid currentColor;border-radius:50%;flex:none}
+.fw-send-picker [data-group=files] button[aria-pressed=true]::after {background:var(--fw-brand-navy);box-shadow:inset 0 0 0 2px white}
+
+.fw-icon-users {--fw-action-icon:url('icons/users.svg')}
+.fw-icon-bell {--fw-action-icon:url('icons/bell.svg')}
+.fw-attempt-panel > h4 {display:flex;align-items:center;gap:8px;font-size:15px;margin:15px 0 6px}
+.fw-workspace .fw-attempt-fields .fw-interval {display:flex;align-items:center;gap:6px}
+
+/* Give the security table the available panel width. */
+.fw-settings form:has(#fw-settings-storage:not([hidden])), .fw-settings #fw-settings-storage {max-width:none;min-width:0}
+.fw-workspace .fw-attempt-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:500px}
+.fw-settings .fw-attempt-scroll table {width:100%;min-width:610px;table-layout:auto}
+.fw-attempt-scroll :is(td,th) {white-space:nowrap}
+.fw-attempt-scroll th:first-child {min-width:145px}
+.fw-attempt-scroll th:nth-child(2) {width:38%}
+.fw-attempt-scroll :is(td,th):last-child {text-align:end}
+.fw-workspace .fw-attempt-scroll .fw-secondary,.fw-workspace .fw-send-picker [data-group=folders] button {background:var(--fw-control-soft);color:var(--fw-brand-navy);border:1px solid var(--fw-line)}
+.fw-workspace .fw-send-picker [data-group=folders] button {border-inline-start:3px solid var(--fw-brand-slate)}
+.fw-send-picker [data-group=files] {display:grid;gap:6px}
+.fw-send-picker [data-results] {scrollbar-gutter:stable;padding-inline-end:8px}
+.fw-size-notice,.fw-notify-recipient,.fw-send-upload {background:var(--fw-control-soft);padding:12px 15px;border-radius:7px}
+.fw-size-notice {margin-bottom:1em;border-inline-start:3px solid var(--fw-brand-slate)}
+.fw-send-upload {text-align:center;border:1px dashed var(--fw-brand-slate)}
+.fw-send-upload input {display:block;max-width:100%;margin:8px auto}
+.fw-notify-recipient[hidden],.fw-notify-recipient label[hidden],.fw-send-upload[hidden] {display:none}
+@media(max-width:560px){.fw-workspace .fw-attempt-fields{grid-template-columns:1fr}}
+
+.fw-receive dialog.fw-deposit-editor {
+    width:min(600px,calc(100vw - 32px));
+    max-width:600px;
+    max-height:calc(100dvh - 32px);
+    overflow:hidden;
+}
+.fw-deposit-editor[open], .fw-deposit-editor form {
+    display:flex;
+    flex-direction:column;
+}
+.fw-deposit-editor form {min-height:0}
+.fw-deposit-fields {overflow-y:auto;min-height:0;padding:3px;scrollbar-gutter:stable}
+.fw-deposit-editor .fw-send-footer {flex:none}
+.fw-receive .fw-deposit-limits {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.fw-send-upload [role=alert]:not(:empty) {display:block;margin-top:8px;color:#a32119;text-align:start}
+@media(max-width:560px){.fw-receive .fw-deposit-limits{grid-template-columns:1fr}}
+
+.fw-editor-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;margin-bottom:12px}
+.fw-workspace dialog .fw-editor-heading h2 {margin:0}
+.fw-editor-heading .fw-modal-close {position:static;flex:none;margin:0}
+.fw-send-console dialog.fw-send-editor {width:min(600px,calc(100vw - 32px));max-width:600px}
+.fw-send-picker [data-path] {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fw-send-picker [data-path] .button-link {color:var(--fw-brand-slate);text-decoration:underline}
+.wp-core-ui .fw-workspace .fw-send-picker [data-group=folders] .button {background:var(--fw-control-soft);border-inline-start:3px solid var(--fw-brand-slate)}
+.wp-core-ui .fw-workspace .fw-send-picker [data-group=folders] .button:hover {background:var(--fw-control-hover)}
+.fw-settings form:has(> .fw-mail-layout) {max-width:none;min-width:0}
+.fw-mail-layout {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2vw,32px)}
+.fw-mail-layout > div {min-width:0}
+.fw-mail-window {overflow:hidden;border:1px solid var(--fw-line);border-radius:10px}
+.fw-mail-bar,.fw-mail-envelope {padding:12px 16px;border-bottom:1px solid var(--fw-line)}
+.fw-mail-bar {background:var(--fw-control-soft)}
+.fw-mail-envelope {overflow-wrap:anywhere}
+.fw-mail-envelope strong {display:block;margin-bottom:6px}
+.fw-mail-preview {display:block;height:450px}
+.fw-example-action .dashicons {color:inherit}
+@media(max-width:900px){.fw-mail-layout{grid-template-columns:minmax(0,1fr)}}

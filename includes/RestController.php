@@ -187,6 +187,20 @@ final class RestController {
 	 * @return mixed Operation result.
 	 */
 	public function document( $request ) {
+		$seconds = AttemptGuard::remaining();
+		if ( $seconds ) {
+			return new \WP_REST_Response(
+				array(
+					'code'    => 'filewarden_temporarily_blocked',
+					'message' => __( 'Access temporarily suspended', 'filewarden' ),
+				),
+				429,
+				array(
+					'Retry-After'   => (string) $seconds,
+					'Cache-Control' => 'private, no-store',
+				)
+			);
+		}
 		return $this->response( fn() => $this->service->metadata( $this->service->get( $request['uuid'] ) ) );
 	}
 
@@ -197,6 +211,20 @@ final class RestController {
 	 * @return mixed Operation result.
 	 */
 	public function documents( $request ) {
+		$seconds = AttemptGuard::remaining();
+		if ( $seconds ) {
+			return new \WP_REST_Response(
+				array(
+					'code'    => 'filewarden_temporarily_blocked',
+					'message' => __( 'Access temporarily suspended', 'filewarden' ),
+				),
+				429,
+				array(
+					'Retry-After'   => (string) $seconds,
+					'Cache-Control' => 'private, no-store',
+				)
+			);
+		}
 		return $this->response(
 			function () use ( $request ) {
 				$folder = self::integer( $request['folder_id'] );
@@ -220,6 +248,20 @@ final class RestController {
 	 * @return mixed Operation result.
 	 */
 	public function folders( $request ) {
+		$seconds = AttemptGuard::remaining();
+		if ( $seconds ) {
+			return new \WP_REST_Response(
+				array(
+					'code'    => 'filewarden_temporarily_blocked',
+					'message' => __( 'Access temporarily suspended', 'filewarden' ),
+				),
+				429,
+				array(
+					'Retry-After'   => (string) $seconds,
+					'Cache-Control' => 'private, no-store',
+				)
+			);
+		}
 		return $this->response(
 			function () use ( $request ) {
 				$parent = self::integer( $request['parent_id'] );

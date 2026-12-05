@@ -33,6 +33,7 @@ $files[] = 'assets/icons/' . basename( $file );
 $files[] = 'assets/icons/LICENSE-lucide.txt';
 $files[] = 'assets/send.js';
 $files[] = 'assets/receive.js';
+$files[] = 'assets/recipient.js';
 $files[] = 'assets/appearance.js';
 $files[] = 'assets/library.js';
 $files[] = 'assets/action-dialog.js';
@@ -48,10 +49,14 @@ foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/GOVERNANCE.md', 'docs/C
     $files[] = $guide;
 }
 $files[] = 'docs/releases/v' . $version . '.md';
+if ( '1.0.0-rc.4' === $version ) {
+	$files[] = 'docs/releases/v1.0.0-rc.3.md';
+}
 if ( '1.0.0-rc.2' !== $version ) {
 	$files[] = 'docs/releases/v1.0.0-rc.2.md';
 }
 $files[] = 'assets/illustrations/folder-welcome.png';
+$files[] = 'assets/branding/filewarden-menu-bouclier-cadenas.svg';
 $files[] = 'assets/branding/filewarden-logo-512.png';
 foreach ( glob( $root . '/includes/*.php' ) as $file ) {
 	$files[] = 'includes/' . basename( $file );

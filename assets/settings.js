@@ -11,7 +11,7 @@
         }
         for (const panel of panels) panel.hidden = '#' + panel.id !== link.getAttribute('href');
         const save = nav.closest('.fw-settings-layout').querySelector('form .submit');
-        if (save) save.hidden = ['backup', 'diagnostic', 'roles'].includes(link.dataset.settingsSection);
+        if (save) save.hidden = ['backup', 'diagnostic', 'roles', 'notifications', 'accessibility','storage'].includes(link.dataset.settingsSection);
         if (focus) document.querySelector(link.getAttribute('href')).querySelector('h2').focus();
     };
     const tablist = nav.querySelector('.fw-settings-links') || nav;
@@ -36,7 +36,8 @@
             event.preventDefault(); select(links[index]); links[index].focus();
         });
     });
-    select(links.find(link => link.hash === location.hash) || links[0]);
+    const initialHash = location.hash === '#fw-settings-documents' ? '#fw-settings-storage' : location.hash;
+    select(links.find(link => link.hash === initialHash) || links[0]);
     window.addEventListener('hashchange', () => {
         const target = links.find(link => link.hash === location.hash);
         if (target) select(target);
@@ -52,6 +53,30 @@
             if (helper) { helper.classList.add('fw-helper-highlight'); helper.scrollIntoView({block:'center'}); helper.focus({preventScroll:true}); }
         }
     });
+    const switches = [...document.querySelectorAll('.fw-access-card input[role=switch]')];
+    switches.forEach(control => control.addEventListener('change', async () => {
+        const requested = control.checked;
+        control.checked = control.defaultChecked;
+        switches.forEach(item => item.disabled = true);
+        try {
+            const body = new URLSearchParams({action:'filewarden_accessibility',
+                nonce:control.closest('.fw-access-grid').dataset.nonce, option:control.dataset.option,
+                value:requested ? '1' : '0'});
+            const response = await fetch(window.ajaxurl, {method:'POST', body, keepalive:true});
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error();
+            let style = document.getElementById('filewarden-controls-inline-css');
+            if (!style) {style = document.createElement('style'); style.id='filewarden-controls-inline-css'; document.head.append(style);}
+            style.textContent = result.data.css;
+            control.defaultChecked = control.checked = requested;
+            const state = control.closest('label').querySelector(requested ? '.fw-switch-on' : '.fw-switch-off');
+            window.FileWardenNotices?.show({type:'success', message:control.getAttribute('aria-label') + ' · ' + state.textContent});
+        } catch {
+            window.FileWardenNotices?.show({type:'error', message:window.filewardenNotices.failed});
+        } finally {
+            switches.forEach(item => item.disabled = false);
+        }
+    }));
     const repair = new URL(location.href).searchParams.get('repair');
     if (['wordpress','plugin'].includes(repair)) {
         const helper = document.getElementById(repair === 'wordpress' ? 'fw-wp-table-conversion' : 'fw-database-repair-section');
@@ -109,9 +134,10 @@ document.querySelectorAll('[data-fw-grants]').forEach(form => {
     function refresh() {
         const items = [];
         for (const box of boxes) {
-            const dependent = !['library','deposit','send'].includes(box.value);
-            box.disabled = inherited.has(box) || (dependent && !library.checked);
-            if (box.checked && (!dependent || library.checked)) {
+            const prerequisite = box.value === 'send_library' ? boxes.find(item => item.value === 'send') : library;
+            const dependent = !['library','deposit','send','receive'].includes(box.value);
+            box.disabled = inherited.has(box) || (dependent && !prerequisite.checked);
+            if (box.checked && (!dependent || prerequisite.checked)) {
                 const item = document.createElement('li');
                 item.textContent = box.parentElement.textContent.trim();
                 items.push(item);
@@ -122,4 +148,136 @@ document.querySelectorAll('[data-fw-grants]').forEach(form => {
     }
     form.addEventListener('change', refresh);
     refresh();
+});
+
+(() => {
+    const form = document.querySelector('#fw-settings-notifications form');
+    if (!form) return;
+    const field = name => form.elements.namedItem(name);
+    if (field('webhook')) {
+        const sync = () => { const fields = form.querySelector('[data-fw-hook-fields]');
+            fields.querySelectorAll('input,button').forEach(control => { control.disabled = !field('webhook').checked; });
+            const help = fields.querySelector('#fw-hook-help');
+            help.dataset.on ??= help.textContent;
+            help.textContent = field('webhook').checked ? help.dataset.on : help.dataset.off;
+            fields.classList.toggle('fw-channel-off', !field('webhook').checked); };
+        field('webhook').addEventListener('change', sync);
+        const copy = form.querySelector('[data-copy-secret]');
+        copy?.addEventListener('click', async () => {
+            const details = copy.closest('details');
+            try {
+                await navigator.clipboard.writeText(details.querySelector('code').textContent);
+                details.querySelector('output').textContent = '✓';
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(details.querySelector('code'));
+                window.getSelection().removeAllRanges();
+                window.getSelection().addRange(range);
+            }
+        });
+        sync();
+        return;
+    }
+    const frame = form.querySelector('.fw-mail-preview');
+    if (!frame) return;
+    let mailSize;
+    frame.addEventListener('load', () => {
+        mailSize?.disconnect();
+        const body = frame.contentDocument?.body;
+        if (!body || !window.ResizeObserver) return;
+        body.style.margin = '0';
+        mailSize = new ResizeObserver(() => {
+            const height = Math.ceil(body.getBoundingClientRect().height);
+            if (height > 0) frame.style.height = height + 'px';
+        });
+        mailSize.observe(body);
+    });
+    const presets = JSON.parse(frame.dataset.presets);
+    let logo = new DOMParser().parseFromString(frame.dataset.template, 'text/html').querySelector('img').src;
+    function preview() {
+        const custom = field('custom').checked;
+        form.querySelector('[data-fw-mail-custom]').disabled = !custom;
+        form.querySelector('[data-fw-mail-colors]').hidden = field('palette').value !== 'custom';
+        if (!custom) { frame.srcdoc = frame.dataset.public; return; }
+        const doc = new DOMParser().parseFromString(frame.dataset.template, 'text/html');
+        const colors = presets[field('palette').value] || Object.fromEntries(
+            [...form.querySelectorAll('input[type=color]')].map(input => [input.name.slice(7, -1), input.value])
+        );
+        const outer = doc.body.firstElementChild, inner = outer.querySelector('[data-mail-card]'), action = inner.querySelector('a');
+        outer.style.backgroundColor = colors.background;
+        inner.style.color = colors.text;
+        inner.querySelector('[data-mail-detail]').style.backgroundColor = colors.background;
+        inner.querySelector('[data-mail-button]').setAttribute('bgcolor',colors.button);
+        for (const cell of inner.querySelectorAll('td[style*="border-"]')) cell.style.borderColor = colors.border;
+        inner.style.borderColor = colors.border;
+        inner.style.backgroundColor = colors.surface;
+        inner.style.borderTopColor = colors.button;
+        action.style.backgroundColor = colors.button;
+        action.style.color = colors.button_text;
+        const image = inner.querySelector('img');
+        image.src = logo;
+        image.removeAttribute('width');
+        image.removeAttribute('height');
+        image.style.maxWidth = '96px';
+        image.style.height = '34px';
+        image.style.objectFit = 'contain';
+        const name = inner.querySelector('b');
+        const showLogo = field('show_logo').checked;
+        const showName = field('show_name').checked;
+        image.closest('td').hidden = !showLogo;
+        name.closest('td').hidden = !showName;
+        name.closest('td').style.paddingLeft = showLogo ? '8px' : '0';
+        image.closest('table').closest('tr').hidden = !showLogo && !showName;
+        name.textContent = field('brand').value;
+        frame.srcdoc = doc.body.innerHTML;
+    }
+    form.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
+        field('palette').value = button.dataset.preset;
+        form.querySelectorAll('[data-preset]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        preview();
+    }));
+    form.addEventListener('input', preview);
+    form.querySelector('[data-fw-mail-reset]').addEventListener('click', () => {
+        field('logo_id').value = 0;
+        logo = frame.dataset.defaultLogo;
+        preview();
+    });
+    const picker = form.querySelector('[data-fw-mail-logo]');
+    picker.disabled = !window.wp?.media;
+    picker.addEventListener('click', () => {
+        const media = wp.media({library:{type:'image'},multiple:false});
+        media.on('select', () => {
+            const image = media.state().get('selection').first().toJSON();
+            field('logo_id').value = image.id;
+            logo = image.url;
+            preview();
+        });
+        media.open();
+    });
+    preview();
+})();
+
+document.getElementById('fw-test-duration')?.addEventListener('click', event => {
+    const button = event.currentTarget;
+    const duration = Number(document.getElementById('fw-notification-seconds').value);
+    window.FileWardenNotices?.show({type:'success', title:button.dataset.title, duration,
+        message:button.dataset.message.replace('{seconds}', String(duration))});
+});
+
+(() => {
+    const form = document.getElementById('fw-attempt-rule');
+    if (!form) return;
+    const note = document.querySelector('[data-attempt-summary]');
+    const initial = note.textContent;
+    function refresh() {
+        const {enabled, limit, window: period, duration} = form.elements;
+        for (const input of [limit,period,duration]) input.readOnly = !enabled.checked;
+        note.textContent = enabled.checked ? note.dataset.template.replace('{limit}',limit.value).replace('{window}',period.value).replace('{duration}',duration.value) : initial;
+    }
+    [...form.elements].forEach(field=>field.addEventListener('input',refresh));
+    refresh();
+})();
+
+document.getElementById('fw-setting-upload_mb')?.addEventListener('input', event => {
+    document.querySelector('.fw-size-notice output').value = event.target.value || '—';
 });

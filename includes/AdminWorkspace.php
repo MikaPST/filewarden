@@ -109,7 +109,7 @@ final class AdminWorkspace {
 				'parent_id' => 0,
 			);
 			echo '<div class="wrap filewarden-admin fw-workspace" lang="' . esc_attr( Language::html() ) . '">';
-			AdminBrand::heading( __( 'Document library', 'filewarden' ) );
+			AdminBrand::heading( __( 'Document library', 'filewarden' ), 'library-big' );
 			$this->notices();
 			$tabs = array( 'documents' => __( 'Documents', 'filewarden' ) );
 			if ( current_user_can( 'filewarden_upload_files' ) && current_user_can( 'filewarden_manage_permissions' ) ) {
@@ -552,7 +552,7 @@ final class AdminWorkspace {
 			if ( ! $trash ) {
 				LibraryConsole::rename_button( 'document', $row['uuid'], $row['name'] );
 			}
-			if ( ! $trash && ! empty( $row['folder_id'] ) && Send::allowed() ) {
+			if ( ! $trash && ! empty( $row['folder_id'] ) && Send::library_allowed() ) {
 				Send::shortcut( $row['uuid'] );
 			}
 			$actions = $trash ? array( 'restore' => __( 'Restore', 'filewarden' ) ) : array(
@@ -565,7 +565,7 @@ final class AdminWorkspace {
 			echo '<details class="fw-context"><summary aria-label="' . esc_attr__( 'More actions', 'filewarden' ) . '">⋯</summary><div class="fw-context-menu">';
 			if ( ! $trash ) {
 				echo '<div class="fw-mobile-file-actions"><a data-filewarden-preview href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Preview', 'filewarden' ) . '</a><a href="' . esc_url( add_query_arg( 'download', '1', $url ) ) . '">' . esc_html__( 'Download', 'filewarden' ) . '</a>';
-				if ( ! empty( $row['folder_id'] ) && Send::allowed() ) {
+				if ( ! empty( $row['folder_id'] ) && Send::library_allowed() ) {
 					echo '<a href="' . esc_url( add_query_arg( 'document', $row['uuid'], admin_url( 'admin.php?page=filewarden-send' ) ) ) . '">' . esc_html__( 'New Send', 'filewarden' ) . '</a>';
 				}
 				echo '</div>';

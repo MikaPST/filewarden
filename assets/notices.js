@@ -5,6 +5,23 @@
     if (!scope) return;
     const config = window.filewardenNotices;
     if (!config) return;
+    function ensureClose(dialog) {
+        if (dialog.querySelector('.fw-modal-close, .fw-drawer-close, .fw-panel-close')) return;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'button fw-modal-close fw-corner-close';
+        close.setAttribute('aria-label',config.close);
+        close.textContent = '×';
+        close.addEventListener('click',()=>dialog.close());
+        dialog.prepend(close);
+    }
+    const modalObserver = new MutationObserver(changes => {
+        for (const change of changes) {
+            if (change.target.matches?.('dialog[open]')) ensureClose(change.target);
+        }
+    });
+    modalObserver.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+    document.querySelectorAll('dialog[open]').forEach(ensureClose);
     const seconds = [5, 10, 15, 20, 30].includes(Number(config.duration)) ? Number(config.duration) : 10;
     const types = ['success', 'info', 'warning', 'error'];
     const region = document.createElement('section');
@@ -84,7 +101,7 @@
         card.title.textContent = options.title || config.titles?.[type] || type; card.message.textContent = options.message || '';
         card.persistent = options.persistent === undefined ? ['error', 'warning'].includes(type) : !!options.persistent;
         card.element.dataset.fwPersistent = String(card.persistent); card.track.hidden = card.persistent;
-        card.total = seconds * 1000; card.remaining = card.total; card.last = performance.now();
+        card.total = ([5, 10, 15, 20, 30].includes(options.duration) ? options.duration : seconds) * 1000; card.remaining = card.total; card.last = performance.now();
         card.fill.style.transform = 'scaleX(1)';
     };
     const show = (options, existing) => {
@@ -144,3 +161,12 @@
     enhance();
     new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
 })();
+
+// Text inputs also match :focus-visible after a mouse click. Track pointer use
+// separately so keyboard navigation keeps its visible indicator.
+document.addEventListener('pointerdown', () => document.body.classList.add('fw-pointer-focus'), true);
+document.addEventListener('keydown', event => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow')) document.body.classList.remove('fw-pointer-focus');
+}, true);
+
+

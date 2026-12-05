@@ -3,7 +3,25 @@
 ## Mission and status
 FileWarden is a **free, open-source WordPress document-management plugin** licensed **GPL-2.0-or-later**. Prioritize secure private document storage, strict inherited access control, reliable auditability, accessibility, and maintainability.
 
-**Current candidate: 1.0.0-rc.3, for preproduction. See the candidate release notes, SUIVI.md and the stable acceptance checklist.**
+**Current candidate: 1.0.0-rc.4, for preproduction. See the candidate release notes, SUIVI.md and the stable acceptance checklist.**
+
+## Intellectual Property and Licensing
+
+FileWarden must be independently implemented.
+
+Existing software products may be used as functional
+references, but their proprietary or incompatibly
+licensed source code must not be copied, translated,
+adapted, or reproduced.
+
+All third-party code and dependencies must be reviewed
+for license compatibility before integration.
+
+FileWarden must maintain its own architecture,
+implementation, visual identity, and documentation.
+
+AI-assisted development must follow the same
+intellectual property and licensing requirements.
 
 ## Intellectual Property and Licensing
 

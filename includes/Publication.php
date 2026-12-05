@@ -65,6 +65,7 @@ final class Publication {
 	 * @param DocumentService $service Document service.
 	 */
 	public static function serve( DocumentService $service ) {
+		AttemptGuard::enforce();
 		nocache_headers();
 		header( 'Cache-Control: private, no-store, max-age=0' );
 		header( 'Vary: Cookie' );

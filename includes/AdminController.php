@@ -55,6 +55,14 @@ final class AdminController {
 				add_menu_page( 'FileWarden Send', 'FileWarden Send', 'read', 'filewarden-send', fn() => Send::page( $this->service ), 'dashicons-share' );
 			}
 		}
+		if ( ! Delegations::admin() && Delegations::allows( 'receive' ) ) {
+			$parent = current_user_can( 'filewarden_manage_settings' ) ? 'filewarden' : ( Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) ? 'filewarden-library' : 'filewarden-send' );
+			if ( 'filewarden-send' === $parent && ! Delegations::allows( 'send' ) ) {
+				add_menu_page( 'FileWarden Receive', 'FileWarden Receive', 'read', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ), plugins_url( 'assets/icons/inbox.svg', FILEWARDEN_PATH . 'filewarden.php' ) );
+			} else {
+				add_submenu_page( $parent, 'Receive', 'Receive', 'read', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ) );
+			}
+		}
 		add_submenu_page( 'filewarden', __( 'Publication', 'filewarden' ), __( 'Publication', 'filewarden' ), 'filewarden_manage_settings', 'filewarden-publication', array( $this, 'publish_page' ) );
 		add_submenu_page( 'filewarden', __( 'Settings', 'filewarden' ), __( 'Settings', 'filewarden' ), 'filewarden_manage_settings', 'filewarden-settings', array( $this, 'settings_page' ) );
 		add_submenu_page( 'filewarden', __( 'Audit log', 'filewarden' ), __( 'Audit log', 'filewarden' ), 'filewarden_view_audit', 'filewarden-audit', array( $this, 'audit_page' ) );
@@ -82,11 +90,16 @@ final class AdminController {
 		}
 		wp_enqueue_style( 'filewarden-admin', plugins_url( 'assets/admin.css', FILEWARDEN_PATH . 'filewarden.php' ), array(), self::asset_version( 'assets/admin.css' ) );
 		wp_enqueue_style( 'filewarden-controls', plugins_url( 'assets/admin-controls.css', FILEWARDEN_PATH . 'filewarden.php' ), array( 'filewarden-admin' ), self::asset_version( 'assets/admin-controls.css' ) );
+		wp_add_inline_style( 'filewarden-controls', Accessibility::styles() );
 		wp_enqueue_script( 'filewarden-notices', plugins_url( 'assets/notices.js', FILEWARDEN_PATH . 'filewarden.php' ), array(), self::asset_version( 'assets/notices.js' ), true );
 		wp_localize_script(
 			'filewarden-notices',
 			'filewardenNotices',
 			array(
+				'close'    => __( 'Close', 'filewarden' ),
+				'copied'   => __( 'Link copied to clipboard.', 'filewarden' ),
+				'manual'   => __( 'Copy the link manually.', 'filewarden' ),
+				'failed'   => __( 'Changes could not be saved. Check the values and try again.', 'filewarden' ),
 				'dismiss'  => __( 'Dismiss notification', 'filewarden' ),
 				'label'    => __( 'FileWarden notifications', 'filewarden' ),
 				'duration' => Notice::duration(),
@@ -103,6 +116,9 @@ final class AdminController {
 			LibraryConsole::assets();
 		}
 		if ( 'filewarden_page_filewarden-settings' === $hook ) {
+			if ( Delegations::admin() && current_user_can( 'upload_files' ) ) {
+				wp_enqueue_media();
+			}
 			BackupConsole::assets( $this->service );
 			DiagnosticConsole::assets();
 			WordPressTableConsole::assets();

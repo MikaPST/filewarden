@@ -9,7 +9,7 @@ namespace FileWarden;
 /** Never trust client forwarding headers without a server-configured proxy. */
 final class AuditIp {
 	/** Events whose network origin helps investigate sensitive operations. */
-	const EVENTS = array( 'access_denied', 'document_policy_changed', 'folder_policy_changed', 'document_purged', 'folder_deleted_files_recovered', 'settings_changed', 'all_file_types_enabled', 'all_file_types_disabled', 'backup_requested', 'backup_created', 'backup_download_started', 'backup_analysis_requested', 'backup_restore_requested', 'backup_restored', 'backup_failed', 'backup_restore_failed', 'audit_export_requested', 'audit_purged', 'database_repair_requested', 'database_repaired', 'wordpress_tables_converted' );
+	const EVENTS = array( 'access_denied', 'document_policy_changed', 'folder_policy_changed', 'document_purged', 'folder_deleted_files_recovered', 'settings_changed', 'all_file_types_enabled', 'all_file_types_disabled', 'backup_requested', 'backup_created', 'backup_download_started', 'backup_analysis_requested', 'backup_restore_requested', 'backup_restored', 'backup_failed', 'backup_restore_failed', 'audit_export_requested', 'audit_purged', 'database_repair_requested', 'database_repaired', 'wordpress_tables_converted', 'send_created', 'send_updated', 'send_revoked', 'receive_created', 'receive_close', 'receive_reopen', 'receive_limits_changed', 'receive_transfer', 'receive_download', 'receive_delete_started', 'receive_delete', 'receive_remove_file', 'delegation_changed', 'webhook_configuration_changed', 'origin_blocked', 'origin_released', 'attempt_rule_changed' );
 
 	/** Test an IP against an explicitly configured exact address or CIDR.
 	 *

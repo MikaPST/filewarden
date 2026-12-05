@@ -70,14 +70,18 @@ final class Plugin {
 		add_action( 'admin_post_filewarden_grants', static fn() => Delegations::save( $service ) );
 		add_action( 'deleted_user', static fn( $id ) => delete_option( 'filewarden_grants_user_' . (int) $id ) );
 		DelegatedLibrary::register( $service );
+		add_action( 'admin_post_filewarden_attempt_settings', array( AttemptSettings::class, 'submit' ) );
+		add_action( 'filewarden_audit_cleanup', array( AttemptGuard::class, 'cleanup' ) );
 		Send::register( $service );
 		Receive::register( $service );
+		Notifications::register();
 		add_filter( 'media_row_actions', array( $admin, 'media_action' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $admin, 'media_assets' ) );
 		add_action( 'rest_api_init', array( $rest, 'register' ) );
 		add_action( 'rest_api_init', static fn() => LibraryConsole::register( $service ) );
 		add_action( 'admin_post_filewarden_content', array( $content, 'serve' ) );
 		add_action( 'admin_post_nopriv_filewarden_content', array( $content, 'serve' ) );
+		add_action( 'wp_ajax_filewarden_accessibility', static fn() => Accessibility::save( $audit ) );
 		add_action( 'wp_ajax_filewarden_backup', static fn() => BackupConsole::handle( $service ) );
 		add_action( 'wp_ajax_filewarden_diagnostic', static fn() => DiagnosticConsole::handle( $service ) );
 		add_action( 'wp_ajax_filewarden_wp_tables', array( WordPressTables::class, 'handle' ) );
@@ -129,5 +133,6 @@ final class Plugin {
 	 */
 	public static function deactivate() {
 		wp_clear_scheduled_hook( 'filewarden_audit_cleanup' );
+		wp_unschedule_hook( Notifications::HOOK );
 	}
 }

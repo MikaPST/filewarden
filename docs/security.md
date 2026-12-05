@@ -41,3 +41,10 @@ Dans les seuls chemins média des conteneurs DOCX/XLSX/PPTX, un sous-ensemble st
 ## Annulation et journalisation — RC2
 
 Les mutations documentaires individuelles et les réglages sont liés à leur audit par transaction, avec points de sauvegarde pour les opérations imbriquées. Pour les réglages, la table options doit être en InnoDB ; aucune conversion automatique n’est exécutée. Les caches d’options sont invalidés après annulation. Le [rapport local RC2](security-review-rc2.md) détaille la reproduction, les corrections et les limites.
+
+
+### Temporary origin blocking
+
+Storage and security lets WordPress administrators opt in to a shared failure threshold for Send and Receive. The default rule after activation is five failures in ten minutes, followed by a fixed fifteen-minute restriction. Incorrect passwords and invalid sharing keys count. A valid expired link, a document permission denial or a rejected file format does not. Existing per-link password limits also apply.
+
+Content, folder publication, public document listings and recipient requests check the deadline before serving data. Administration remains available to lift a block. Counters use a site-keyed HMAC of the validated network address. Configure trusted proxies only for known infrastructure. Addresses are shown only when audit IP collection is enabled; otherwise a short reference identifies the block. Each visitor behind the same NAT shares the restriction. Deadlines apply immediately, and scheduled cleanup erases expired rows.

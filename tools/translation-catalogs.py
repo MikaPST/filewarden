@@ -59,7 +59,7 @@ def compile_mo(items):
     for original, translated in encoded:
         value_offsets.append((len(translated), base + len(key_data) + len(value_data)))
         value_data += translated + b'\0'
-    return (struct.pack('<7I', 0x950412de, 0, size, 28, 28 + 8 * size, 0, 0)
+    return (struct.pack('<7I', 0x950412de, 0, size, 28, 28 + 8 * size, 0, base)
             + b''.join(struct.pack('<2I', *row) for row in key_offsets + value_offsets)
             + key_data + value_data)
 

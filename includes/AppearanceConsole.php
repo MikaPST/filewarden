@@ -8,16 +8,27 @@ namespace FileWarden;
 
 /** Render persistent settings beside the existing authorized publication preview. */
 final class AppearanceConsole {
-	/** Render the progressive settings form using the existing administration POST.
+	/** Shared labels for publication and email appearance. */
+	public static function color_labels() {
+		return array(
+			'background'  => __( 'Interface background', 'filewarden' ),
+			'surface'     => __( 'Cards and fields', 'filewarden' ),
+			'text'        => __( 'Main text', 'filewarden' ),
+			'button'      => __( 'Button background', 'filewarden' ),
+			'button_text' => __( 'Button text', 'filewarden' ),
+			'link'        => __( 'Links and action icons', 'filewarden' ),
+			'hover'       => __( 'Button hover', 'filewarden' ),
+			'muted'       => __( 'Secondary text', 'filewarden' ),
+			'border'      => __( 'Borders', 'filewarden' ),
+			'accent'      => __( 'Decorative accent', 'filewarden' ),
+		);
+	}
+
+	/** Render the shared palette chooser.
 	 *
-	 * @param DocumentService $service Shared services.
+	 * @param array $value Appearance settings.
 	 */
-	public static function form( DocumentService $service ) {
-		$value = FrontendAppearance::current();
-		$ui    = new AdminController( $service );
-		echo '<section class="fw-appearance"><h2>' . esc_html__( 'Public appearance', 'filewarden' ) . '</h2><p class="description">' . esc_html__( 'One appearance for all FileWarden publications on this site. Changes apply only after saving.', 'filewarden' ) . '</p>';
-		$ui->form_start( 'appearance' );
-		echo '<input type="hidden" name="appearance[version]" value="1"><section class="fw-appearance-section"><h3>' . esc_html__( 'Color palette', 'filewarden' ) . '</h3><div class="fw-appearance-presets">';
+	public static function palette_buttons( $value ) {
 		$labels             = array(
 			'filewarden' => __( 'FileWarden', 'filewarden' ),
 			'neutral'    => __( 'Neutral', 'filewarden' ),
@@ -41,19 +52,21 @@ final class AppearanceConsole {
 			$palette = '--fw-palette-button:' . $swatch[0] . ';--fw-palette-accent:' . $swatch[1] . ';--fw-palette-background:' . $swatch[2];
 			echo '<button type="button" class="fw-appearance-preset" data-preset="' . esc_attr( $key ) . '" aria-pressed="' . ( $value['preset'] === $key ? 'true' : 'false' ) . '"><span class="fw-palette" aria-hidden="true"><span class="fw-palette-' . esc_attr( $key ) . '" style="' . esc_attr( $palette ) . '"></span></span><strong>' . esc_html( $labels[ $key ] ) . '</strong><small>' . esc_html( $captions[ $key ] ) . '</small></button>';
 		}
+	}
+
+	/** Render the progressive settings form using the existing administration POST.
+	 *
+	 * @param DocumentService $service Shared services.
+	 */
+	public static function form( DocumentService $service ) {
+		$value = FrontendAppearance::current();
+		$ui    = new AdminController( $service );
+		echo '<section class="fw-appearance"><h2>' . esc_html__( 'Public appearance', 'filewarden' ) . '</h2><p class="description">' . esc_html__( 'One appearance for all FileWarden publications on this site. Changes apply only after saving.', 'filewarden' ) . '</p>';
+		$ui->form_start( 'appearance' );
+		echo '<input type="hidden" name="appearance[version]" value="1"><section class="fw-appearance-section"><h3>' . esc_html__( 'Color palette', 'filewarden' ) . '</h3><div class="fw-appearance-presets">';
+		self::palette_buttons( $value );
 		echo '</div><input type="hidden" name="appearance[preset]" value="' . esc_attr( $value['preset'] ) . '"><p class="description">' . esc_html__( 'Choose a preset palette or customize your colors while keeping your custom name and logo.', 'filewarden' ) . '</p></section><details class="fw-appearance-section" open><summary><span class="fw-action-icon fw-icon-palette" aria-hidden="true"></span>' . esc_html__( 'Interface colors', 'filewarden' ) . '</summary>';
-		$color_labels = array(
-			'background'  => __( 'Interface background', 'filewarden' ),
-			'surface'     => __( 'Cards and fields', 'filewarden' ),
-			'text'        => __( 'Main text', 'filewarden' ),
-			'button'      => __( 'Button background', 'filewarden' ),
-			'button_text' => __( 'Button text', 'filewarden' ),
-			'link'        => __( 'Links and action icons', 'filewarden' ),
-			'hover'       => __( 'Button hover', 'filewarden' ),
-			'muted'       => __( 'Secondary text', 'filewarden' ),
-			'border'      => __( 'Borders', 'filewarden' ),
-			'accent'      => __( 'Decorative accent', 'filewarden' ),
-		);
+		$color_labels = self::color_labels();
 		foreach ( $color_labels as $key => $label ) {
 			if ( 'hover' === $key ) {
 				echo '<details class="fw-appearance-advanced"><summary>' . esc_html__( 'Additional colors', 'filewarden' ) . '</summary>';

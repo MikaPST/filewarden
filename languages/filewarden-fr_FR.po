@@ -2780,3 +2780,568 @@ msgstr "Nombre maximal de fichiers dépassé."
 
 msgid "Unsupported format or insufficient space."
 msgstr "Format non accepté ou espace insuffisant."
+
+msgid "You can allow up to 1 GB per deposit."
+msgstr "Vous pouvez autoriser jusqu’à 1 Go par dépôt."
+
+msgid "You can allow up to %d MB based on available storage."
+msgstr "Vous pouvez autoriser jusqu’à %d Mo, compte tenu de l’espace libre détecté."
+
+msgid "Changes saved."
+msgstr "Modifications enregistrées."
+
+msgid "Delete deposit"
+msgstr "Supprimer le dépôt"
+
+msgid "This deposit and all its files (%d) will be permanently deleted. Transfer files to the library first to keep them."
+msgstr "Ce dépôt et tous ses fichiers (%d) seront définitivement supprimés. Pour les conserver, transférez-les d’abord dans la bibliothèque."
+
+msgid "This deposit is empty. Deletion is permanent."
+msgstr "Ce dépôt est vide. Sa suppression est définitive."
+
+msgid "Transfer"
+msgstr "Transférer"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "The file will leave this deposit after transfer."
+msgstr "Le fichier quittera le dépôt après son transfert."
+
+msgid "Link copied to clipboard."
+msgstr "Lien copié dans le presse-papiers."
+
+msgid "Copy the link manually."
+msgstr "Copiez le lien manuellement."
+
+msgid "Changes could not be saved. Check the values and try again."
+msgstr "Enregistrement impossible. Vérifiez les valeurs et réessayez."
+
+msgid "Refresh the page and submit your files again."
+msgstr "Actualisez la page, puis déposez à nouveau vos fichiers."
+
+msgid "Check the deposit password or try again later."
+msgstr "Vérifiez le mot de passe du dépôt ou réessayez plus tard."
+
+msgid "Check the number of selected files and try again."
+msgstr "Vérifiez le nombre de fichiers sélectionnés et réessayez."
+
+msgid "The files exceed the available space or the permitted file size."
+msgstr "Les fichiers dépassent l’espace disponible ou la taille autorisée."
+
+msgid "Check that each file uses an accepted format."
+msgstr "Vérifiez que chaque fichier utilise un format accepté."
+
+msgid "Deposit saved."
+msgstr "Dépôt enregistré."
+
+msgid "File transferred to the library."
+msgstr "Fichier transféré dans la bibliothèque."
+
+msgid "File deleted."
+msgstr "Fichier supprimé."
+
+msgid "Deposit deleted."
+msgstr "Dépôt supprimé."
+
+msgid "Create and manage own Receive deposits"
+msgstr "Créer et gérer ses dépôts Receive"
+
+msgid "Email me when files arrive in this deposit"
+msgstr "Me prévenir par e-mail lors d’un dépôt"
+
+msgid "Deposit capacity reached"
+msgstr "Capacité du dépôt atteinte"
+
+msgid "Share access limit reached"
+msgstr "Nombre maximal d’accès au Send atteint"
+
+msgid "Files in this submission: %d"
+msgstr "Fichiers reçus lors de cet envoi : %d"
+
+msgid "View received files"
+msgstr "Consulter les fichiers reçus"
+
+msgid "Sample deposit"
+msgstr "Assemblée générale"
+
+msgid "Channels and events"
+msgstr "Canaux et événements"
+
+msgid "Customize emails"
+msgstr "Personnaliser"
+
+msgid "Test accepted by the delivery service."
+msgstr "Test pris en charge par le service d’envoi."
+
+msgid "Check the settings and save the channel before testing."
+msgstr "Vérifiez les réglages et enregistrez le canal avant de le tester."
+
+msgid "Notification channels"
+msgstr "Canaux de notification"
+
+msgid "WordPress email"
+msgstr "E-mail WordPress"
+
+msgid "Send me a test email"
+msgstr "M’envoyer un e-mail de test"
+
+msgid "Webhook signing key"
+msgstr "Clé de signature du webhook"
+
+msgid "Test webhook"
+msgstr "Tester le webhook"
+
+msgid "Events"
+msgstr "Événements"
+
+msgid "Use a separate email appearance"
+msgstr "Personnaliser l’apparence des e-mails"
+
+msgid "Emails follow the public appearance by default."
+msgstr "Par défaut, les e-mails reprennent l’apparence publique."
+
+msgid "Palette"
+msgstr "Palette"
+
+msgid "Choose logo"
+msgstr "Choisir un logo"
+
+msgid "Use FileWarden logo"
+msgstr "Utiliser le logo FileWarden"
+
+msgid "Send me this example"
+msgstr "M’envoyer cet exemple"
+
+msgid "Event"
+msgstr "Événement"
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Public name"
+msgstr "Nom public"
+
+msgid "New files received"
+msgstr "Nouveaux fichiers reçus"
+
+msgid "%1$d file was received in the deposit %2$s."
+msgstr "%1$d fichier a été reçu dans le dépôt %2$s."
+
+msgid "%1$d files were received in the deposit %2$s."
+msgstr "%1$d fichiers ont été reçus dans le dépôt %2$s."
+
+msgid "Uses the email service configured in WordPress."
+msgstr "Utilise le service de messagerie configuré dans WordPress."
+
+msgid "Send selected events to an external service."
+msgstr "Transmet les événements sélectionnés à un service externe."
+
+msgid "Destination URL (HTTPS)"
+msgstr "URL de destination (HTTPS)"
+
+msgid "Enter the HTTPS address supplied by the receiving service and save before testing."
+msgstr "Saisissez l’adresse HTTPS fournie par le service destinataire et enregistrez avant de tester."
+
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+msgid "Strengthen the active element outline"
+msgstr "Renforcer le contour de l’élément actif"
+
+msgid "Alerts and confirmations"
+msgstr "Alertes et confirmations"
+
+msgid "Display duration"
+msgstr "Durée d’affichage"
+
+msgid "Example confirmation"
+msgstr "Exemple de confirmation"
+
+msgid "This message disappears after {seconds} seconds."
+msgstr "Ce message disparaîtra dans {seconds} secondes."
+
+msgid "Test display"
+msgstr "Tester l’affichage"
+
+msgid "Choose how long temporary messages appear in the top right of FileWarden."
+msgstr "Choisissez combien de temps les messages temporaires restent visibles en haut à droite de FileWarden."
+
+msgid "Make the active field, button or link easier to locate."
+msgstr "Repérez plus facilement le champ, le bouton ou le lien actif."
+
+msgid "Reduce motion"
+msgstr "Réduire les animations"
+
+msgid "Show alerts and confirmations without animation. Device preferences are always respected."
+msgstr "Affiche les alertes et les confirmations sans animation. Les préférences de l’appareil sont toujours respectées."
+
+msgid "Underline links"
+msgstr "Souligner les liens"
+
+msgid "Underline links in text and lists so they are easier to identify."
+msgstr "Souligne les liens dans les textes et les listes pour les repérer plus facilement."
+
+msgid "Enlarge click targets"
+msgstr "Agrandir les zones cliquables"
+
+msgid "Give small action buttons more room and a minimum target size of 44 by 44 pixels."
+msgstr "Espace les petits boutons d’action et agrandit leur zone cliquable à au moins 44 × 44 pixels."
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Enabled"
+msgstr "Activé"
+
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s fichier"
+msgstr[1] "%s fichiers"
+
+msgid "d/m/Y H:i T"
+msgstr "d/m/Y à H:i T"
+
+msgid "Expires on"
+msgstr "Expire le"
+
+msgid "Expired on"
+msgstr "Expiré le"
+
+msgid "Uses"
+msgstr "Accès utilisés"
+
+msgid "Remaining: %d"
+msgstr "Accès restants : %d"
+
+msgid "Quota reached"
+msgstr "Quota atteint"
+
+msgid "Administrators only"
+msgstr "Administrateurs uniquement"
+
+msgid "Deposit closed. Received files remain available."
+msgstr "Dépôt fermé. Les fichiers reçus restent disponibles."
+
+msgid "Share created."
+msgstr "Partage créé."
+
+msgid "Share revoked."
+msgstr "Partage révoqué."
+
+msgid "Close this deposit? New submissions will stop. Received files remain available."
+msgstr "Fermer ce dépôt ? Les nouveaux envois seront bloqués. Les fichiers reçus resteront disponibles."
+
+msgid "Revoke this share? The recipient link will stop working."
+msgstr "Révoquer ce partage ? Le lien cessera de fonctionner pour les destinataires."
+
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+msgid "Send created"
+msgstr "Send créé"
+
+msgid "Send updated"
+msgstr "Send modifié"
+
+msgid "Send revoked"
+msgstr "Send révoqué"
+
+msgid "Send accessed"
+msgstr "Accès au Send"
+
+msgid "Deposit saved"
+msgstr "Dépôt enregistré"
+
+msgid "Deposit created"
+msgstr "Dépôt créé"
+
+msgid "Deposit updated"
+msgstr "Dépôt modifié"
+
+msgid "Deposit limits or protection changed"
+msgstr "Limites ou protection du dépôt modifiées"
+
+msgid "Deposit closed"
+msgstr "Dépôt fermé"
+
+msgid "Deposit reopened"
+msgstr "Dépôt rouvert"
+
+msgid "Received file download started"
+msgstr "Téléchargement d’un fichier reçu démarré"
+
+msgid "Received file deleted"
+msgstr "Fichier reçu supprimé"
+
+msgid "Received file transferred"
+msgstr "Fichier reçu transféré"
+
+msgid "Deposit deletion started"
+msgstr "Suppression du dépôt démarrée"
+
+msgid "Deposit deleted"
+msgstr "Dépôt supprimé"
+
+msgid "Access delegation changed"
+msgstr "Délégation d’accès modifiée"
+
+msgid "Webhook settings changed"
+msgstr "Configuration du webhook modifiée"
+
+msgid "Notification settings changed"
+msgstr "Réglages de notification modifiés"
+
+msgid "Accessibility setting changed"
+msgstr "Option d’accessibilité modifiée"
+
+msgid "E-mail accepted"
+msgstr "E-mail accepté"
+
+msgid "E-mail failed"
+msgstr "E-mail en échec"
+
+msgid "E-mail test accepted"
+msgstr "E-mail de test accepté"
+
+msgid "E-mail test failed"
+msgstr "E-mail de test en échec"
+
+msgid "Webhook accepted"
+msgstr "Webhook accepté"
+
+msgid "Webhook failed"
+msgstr "Webhook en échec"
+
+msgid "Webhook test accepted"
+msgstr "Webhook de test accepté"
+
+msgid "Webhook test failed"
+msgstr "Webhook de test en échec"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+msgid "%d access remaining"
+msgstr "%d accès restant"
+
+msgid "%d accesses remaining"
+msgstr "%d accès restants"
+
+msgid "Test recipient"
+msgstr "Destinataire du test"
+
+msgid "d/m/Y H:i"
+msgstr "d/m/Y à H:i"
+
+msgid "Enable Webhook to enter the destination address."
+msgstr "Activez le webhook pour saisir l’adresse de destination."
+
+msgid "Temporary block triggered"
+msgstr "Blocage temporaire déclenché"
+
+msgid "Temporary block lifted"
+msgstr "Blocage temporaire levé"
+
+msgid "Blocking rule changed"
+msgstr "Règle de protection modifiée"
+
+msgid "No accesses remaining"
+msgstr "Aucun accès restant"
+
+msgid "Repeated attempt protection"
+msgstr "Protection contre les tentatives répétées"
+
+msgid "Enable temporary IP blocking"
+msgstr "Activer le blocage temporaire par IP"
+
+msgid "Failure threshold"
+msgstr "Seuil de blocage"
+
+msgid "Observation period (minutes)"
+msgstr "Période d’observation (minutes)"
+
+msgid "Block duration (minutes)"
+msgstr "Durée du blocage (minutes)"
+
+msgid "After {limit} failed attempts in {window} min, access is suspended for {duration} min."
+msgstr "Échecs déclenchant le blocage : {limit} en {window} min. Durée de suspension : {duration} min."
+
+msgid "Protects access to documents, Send links and Receive deposits."
+msgstr "Protège l’accès aux documents, aux liens Send et aux dépôts Receive."
+
+msgid "Active blocks"
+msgstr "Blocages en cours"
+
+msgid "IP address or reference"
+msgstr "Adresse IP ou référence"
+
+msgid "Reason"
+msgstr "Motif"
+
+msgid "Start"
+msgstr "Début"
+
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+msgid "Invalid sharing key"
+msgstr "Clé de partage invalide"
+
+msgid "Unblock"
+msgstr "Débloquer"
+
+msgid "No active blocks."
+msgstr "Aucun blocage en cours."
+
+msgid "The change could not be saved."
+msgstr "La modification n’a pas pu être enregistrée."
+
+msgid "Access temporarily suspended"
+msgstr "Accès temporairement suspendu"
+
+msgid "Several unsuccessful attempts were detected from your connection."
+msgstr "Plusieurs tentatives infructueuses ont été détectées depuis votre connexion."
+
+msgid "You can try again at"
+msgstr "Vous pourrez réessayer à"
+
+msgid "IP collection is off. Each block is identified by its reference."
+msgstr "La collecte des IP est désactivée. Chaque blocage est identifié par sa référence."
+
+msgid "File types and sizes"
+msgstr "Types et taille des fichiers"
+
+msgid "Maximum file size (MB)"
+msgstr "Taille maximale par fichier (Mo)"
+
+msgid "A lower server limit takes precedence."
+msgstr "Si le serveur impose une limite inférieure, celle-ci s’applique."
+
+msgid "This share is password protected"
+msgstr "Ce partage est protégé"
+
+msgid "This deposit is password protected"
+msgstr "Ce dépôt est protégé"
+
+msgid "Enter the password supplied by the person who sent you this link."
+msgstr "Saisissez le mot de passe que l’expéditeur vous a communiqué."
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+msgid "Open share"
+msgstr "Ouvrir le partage"
+
+msgid "Open deposit"
+msgstr "Ouvrir le dépôt"
+
+msgid "Incorrect password. Please try again."
+msgstr "Mot de passe incorrect. Veuillez réessayer."
+
+msgid "Link expired"
+msgstr "Lien expiré"
+
+msgid "Download document"
+msgstr "Télécharger le document"
+
+msgid "You can try again"
+msgstr "Vous pouvez réessayer"
+
+msgid "The waiting period has ended. Reopen the link to continue."
+msgstr "Le délai de blocage est écoulé. Rouvrez le lien pour continuer."
+
+msgid "Try again"
+msgstr "Réessayer"
+
+msgid "Protected share"
+msgstr "Partage protégé"
+
+msgid "Protected deposit"
+msgstr "Dépôt protégé"
+
+msgid "Maximum files per deposit"
+msgstr "Fichiers maximum par dépôt"
+
+msgid "Files received: %1$d / %2$d."
+msgstr "Fichiers reçus : %1$d sur %2$d."
+
+msgid "This deposit has reached its file limit."
+msgstr "Ce dépôt a atteint sa limite de fichiers."
+
+msgid "Use this document"
+msgstr "Utiliser ce document"
+
+msgid "New file received"
+msgstr "Nouveau fichier reçu"
+
+msgid "Manage deposit"
+msgstr "Gérer le dépôt"
+
+msgid "Manage share"
+msgstr "Gérer le partage"
+
+msgid "Files received in this submission"
+msgstr "Fichiers reçus lors de cet envoi"
+
+msgid "Automatic notification"
+msgstr "Notification automatique"
+
+msgid "Deposit"
+msgstr "Dépôt"
+
+msgid "You can submit %s more file."
+msgid_plural "You can submit %s more files."
+msgstr[0] "Vous pouvez encore déposer %s fichier."
+msgstr[1] "Vous pouvez encore déposer %s fichiers."
+
+msgid "Observation period"
+msgstr "Période d’observation"
+
+msgid "Block duration"
+msgstr "Durée du blocage"
+
+msgid "min"
+msgstr "min"
+
+msgid "IP address"
+msgstr "Adresse IP"
+
+msgid "Share accessible library documents via Send"
+msgstr "Partager via Send des documents accessibles de la bibliothèque"
+
+msgid "Personal files and text can be shared via Send. Library sharing also requires read access to the document."
+msgstr "Send permet de partager ses fichiers personnels et du texte. Le partage depuis la bibliothèque nécessite aussi le droit de lire le document."
+
+msgid "File from my computer"
+msgstr "Fichier depuis mon ordinateur"
+
+msgid "Library document"
+msgstr "Document de la bibliothèque"
+
+msgid "Drop a file here or browse your computer"
+msgstr "Glissez un fichier ici ou parcourez votre ordinateur"
+
+msgid "Creator email"
+msgstr "Adresse du compte créateur"
+
+msgid "Use another address for this deposit"
+msgstr "Utiliser une autre adresse pour ce dépôt"
+
+msgid "Notification email address"
+msgstr "Adresse de notification"
+
+msgid "By default, executables, macros, active content and unsafe archives are refused. This option allows additional formats. Access, storage and size restrictions still apply."
+msgstr "Par défaut, FileWarden refuse les exécutables, les macros, les contenus actifs et les archives dangereuses. Cette option élargit les formats acceptés. Les limites de taille et les protections du stockage et des accès restent en vigueur."
+
+msgid "File refused. Its format or contents are not allowed. Choose another file."
+msgstr "Fichier refusé. Son format ou son contenu est interdit. Choisissez un autre fichier."
+
+msgid "Inbox"
+msgstr "Boîte de réception"

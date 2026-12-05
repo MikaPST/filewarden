@@ -21,37 +21,42 @@ final class SettingsConsole {
 	 */
 	public static function sections() {
 		$sections = array(
-			'general'   => array(
+			'general'       => array(
 				'label'       => __( 'General', 'filewarden' ),
 				'description' => __( 'Personalize how FileWarden behaves.', 'filewarden' ),
 				'icon'        => 'sliders-horizontal',
 			),
-			'roles'     => array(
+			'accessibility' => array(
+				'label'       => __( 'Accessibility', 'filewarden' ),
+				'description' => '',
+				'icon'        => 'accessibility',
+			),
+			'roles'         => array(
 				'label'       => __( 'Roles and access', 'filewarden' ),
 				'description' => '',
 				'icon'        => 'users',
 			),
-			'storage'   => array(
+			'notifications' => array(
+				'label'       => __( 'Notifications', 'filewarden' ),
+				'description' => '',
+				'icon'        => 'bell',
+			),
+			'storage'       => array(
 				'label'       => __( 'Storage and security', 'filewarden' ),
 				'description' => __( 'Keep your documents separate from the plugin code.', 'filewarden' ),
 				'icon'        => 'shield-check',
 			),
-			'backup'    => array(
+			'backup'        => array(
 				'label'       => __( 'Backup and migration', 'filewarden' ),
 				'description' => __( 'Export or restore an encrypted library.', 'filewarden' ),
 				'icon'        => 'download',
 			),
-			'documents' => array(
-				'label'       => __( 'Documents and limits', 'filewarden' ),
-				'description' => __( 'Set document upload limits.', 'filewarden' ),
-				'icon'        => 'files',
-			),
-			'retention' => array(
+			'retention'     => array(
 				'label'       => __( 'Retention', 'filewarden' ),
 				'description' => __( 'Choose how long deleted documents remain in the trash.', 'filewarden' ),
 				'icon'        => 'archive-box',
 			),
-			'audit'     => array(
+			'audit'         => array(
 				'label'       => __( 'Audit log', 'filewarden' ),
 				'description' => __( 'Choose how long recorded events are retained.', 'filewarden' ),
 				'icon'        => 'scroll-text',
@@ -186,7 +191,7 @@ final class SettingsConsole {
 			'critical'   => __( 'Critical', 'filewarden' ),
 		);
 		echo '<div class="wrap fw-workspace fw-settings" lang="' . esc_attr( Language::html() ) . '">';
-		AdminBrand::heading( __( 'FileWarden settings', 'filewarden' ) );
+		AdminBrand::heading( __( 'FileWarden settings', 'filewarden' ), 'sliders-horizontal' );
 		echo '<section class="fw-content fw-health" data-storage-status="' . esc_attr( $status ) . '"><div class="fw-health-summary"><span class="fw-action-icon fw-icon-shield-check" aria-hidden="true"></span><h2>' . esc_html__( 'FileWarden health', 'filewarden' ) . '</h2><strong class="fw-health-status">' . esc_html__( 'Storage', 'filewarden' ) . ' : ' . esc_html( $labels[ $status ] ) . '</strong><span class="fw-health-check">' . esc_html__( 'Last check', 'filewarden' ) . ' <time datetime="' . esc_attr( gmdate( 'c', $checked ) ) . '">' . esc_html( wp_date( 'Y-m-d H:i:s T', $checked ) ) . '</time></span></div>';
 		if ( 'verified' !== $status ) {
 			echo '<p class="fw-health-alert">' . esc_html( $message ) . '</p>'; }
@@ -216,12 +221,12 @@ final class SettingsConsole {
 		echo '</div></nav><section class="fw-content">';
 		$ui->form_start( 'settings' );
 		foreach ( $sections as $id => $section ) {
-			if ( in_array( $id, array( 'backup', 'diagnostic', 'roles' ), true ) ) {
+			if ( in_array( $id, array( 'backup', 'diagnostic', 'roles', 'notifications' ), true ) ) {
 				continue; }
-			echo '<section id="fw-settings-' . esc_attr( $id ) . '" class="fw-settings-panel"><h2 tabindex="-1">' . esc_html( $section['label'] ) . '</h2><p class="fw-settings-description">' . esc_html( $section['description'] ) . '</p>';
+			echo '<section id="fw-settings-' . esc_attr( $id ) . '" class="fw-settings-panel"><h2 tabindex="-1"><span aria-hidden="true" class="fw-settings-icon" style="' . esc_attr( '--fw-settings-icon:url(' . plugins_url( 'assets/icons/' . $section['icon'] . '.svg', FILEWARDEN_PATH . 'filewarden.php' ) . ')' ) . '"></span>' . esc_html( $section['label'] ) . '</h2><p class="fw-settings-description">' . esc_html( $section['description'] ) . '</p>';
 			if ( 'general' === $id ) {
 				self::language_panel();
-				echo '<p class="fw-settings-version">FileWarden ' . esc_html( FILEWARDEN_VERSION ) . '</p><p>' . esc_html__( 'Single-site document management. Publishing and document permissions remain independent of these limits.', 'filewarden' ) . '</p><h3>' . esc_html__( 'Notifications', 'filewarden' ) . '</h3><p><label for="fw-notification-seconds">' . esc_html__( 'Automatic display duration', 'filewarden' ) . '</label><select id="fw-notification-seconds" name="notification_seconds" aria-describedby="fw-notification-help">';
+				echo '<h3><span class="fw-action-icon fw-icon-info" aria-hidden="true"></span> ' . esc_html__( 'Alerts and confirmations', 'filewarden' ) . '</h3><p><label for="fw-notification-seconds">' . esc_html__( 'Display duration', 'filewarden' ) . '</label><select id="fw-notification-seconds" name="notification_seconds" aria-describedby="fw-notification-help">';
 				foreach ( Notice::DURATIONS as $seconds ) {
 					/* translators: %d: notification duration in seconds. */
 					$duration_label = sprintf( __( '%d seconds', 'filewarden' ), $seconds );
@@ -229,26 +234,29 @@ final class SettingsConsole {
 						$duration_label .= ' — ' . __( 'default', 'filewarden' ); }
 					echo '<option value="' . esc_attr( $seconds ) . '"' . selected( Notice::duration(), $seconds, false ) . '>' . esc_html( $duration_label ) . '</option>';
 				}
-				echo '</select></p><p id="fw-notification-help" class="description">' . esc_html__( 'Set how long notifications remain visible before they disappear automatically.', 'filewarden' ) . '</p>'; }
+				echo '</select></p><p id="fw-notification-help" class="description">' . esc_html__( 'Choose how long temporary messages appear in the top right of FileWarden.', 'filewarden' ) . '</p><button type="button" class="button fw-button-accent" id="fw-test-duration" data-title="' . esc_attr__( 'Example confirmation', 'filewarden' ) . '" data-message="' . esc_attr__( 'This message disappears after {seconds} seconds.', 'filewarden' ) . '">' . esc_html__( 'Test display', 'filewarden' ) . '</button>'; }
+			if ( 'accessibility' === $id ) {
+				Accessibility::cards();
+			}
 			if ( 'storage' === $id ) {
 				echo '<p>' . esc_html__( 'Documents are stored separately from the plugin. Storage operations remain blocked until protection is verified.', 'filewarden' ) . '</p><p>' . esc_html( $message ) . '</p>'; }
 			if ( 'storage' === $id ) {
 				self::import_panel();
+				submit_button( __( 'Save settings', 'filewarden' ), 'primary', 'save_storage', false );
+				AttemptSettings::panel();
 				WordPressTableConsole::render();
 				if ( ! $database_ready ) {
 					self::database_panel( $database, $pending );
 				}
 			}
 			$field = match ( $id ) {
-				'documents' => 'upload_mb', 'retention' => 'trash_days', 'audit' => 'audit_days', default => null };
+				'retention' => 'trash_days', 'audit' => 'audit_days', default => null };
 			if ( $field ) {
 				$label = match ( $field ) {
-					'upload_mb' => __( 'Upload limit (MB, also bounded by server limits)', 'filewarden' ), 'trash_days' => __( 'Trash retention (days)', 'filewarden' ), default => __( 'Audit retention (days)', 'filewarden' ) };
+					'trash_days' => __( 'Trash retention (days)', 'filewarden' ), default => __( 'Audit retention (days)', 'filewarden' ) };
 				$bounds = self::FIELDS[ $field ];
 				echo '<p><label for="fw-setting-' . esc_attr( $field ) . '">' . esc_html( $label ) . '</label><input type="number" id="fw-setting-' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" min="' . esc_attr( $bounds[1] ) . '" max="' . esc_attr( $bounds[2] ) . '" value="' . esc_attr( get_option( 'filewarden_' . $field, $bounds[0] ) ) . '" required></p>';
 			}
-			if ( 'documents' === $id && ! ImportPolicy::unrestricted() ) {
-				echo '<p>' . esc_html__( 'ZIP files remain downloadable archives; they are inspected but never extracted automatically.', 'filewarden' ) . '</p><p>' . esc_html__( 'Executable files, active content, macros and unsafe archives are refused.', 'filewarden' ) . '</p>'; }
 			if ( 'audit' === $id ) {
 				echo '<section class="fw-audit-ip-settings"><h3>' . esc_html__( 'Network origin of sensitive events', 'filewarden' ) . '</h3><input type="hidden" name="audit_collect_ip" value="0"><label><input type="checkbox" name="audit_collect_ip" value="1"' . checked( '1' === get_option( 'filewarden_audit_collect_ip', '0' ), true, false ) . '> ' . esc_html__( 'Record IP addresses for access refusals and sensitive operations', 'filewarden' ) . '</label><p class="description">' . esc_html__( 'Disabled by default. Includes permission and security-setting changes, permanent deletion, audit exports and backup/restoration operations. Ordinary document views are excluded.', 'filewarden' ) . '</p><p><label for="fw-audit-ip-days">' . esc_html__( 'IP retention (days)', 'filewarden' ) . '</label><input id="fw-audit-ip-days" name="audit_ip_days" type="number" min="1" max="3650" value="' . esc_attr( get_option( 'filewarden_audit_ip_days', 30 ) ) . '" required></p><p class="description">' . esc_html__( 'Initially 30 days, never longer than audit retention. Expired IPs are hidden immediately and erased by scheduled cleanup. Disabling collection stops new IP records.', 'filewarden' ) . '</p><p class="description">' . esc_html__( 'The server connection address is used. Forwarded headers are accepted only from proxies explicitly configured by the server operator.', 'filewarden' ) . '</p></section>';
 				echo '<a class="button fw-button-accent" href="' . esc_url( admin_url( 'admin.php?page=filewarden-audit' ) ) . '"><span class="fw-action-icon fw-icon-scroll-text" aria-hidden="true"></span>' . esc_html__( 'Open audit log', 'filewarden' ) . '</a>'; }
@@ -258,8 +266,10 @@ final class SettingsConsole {
 		echo '</form>';
 		$ui->form_start( 'database_repair' );
 		echo '</form>';
+		AttemptSettings::forms();
 		self::import_confirmation();
 		Delegations::settings();
+		Notifications::settings();
 		BackupConsole::render();
 		DiagnosticConsole::render();
 		echo '</section></div></div>';
@@ -283,13 +293,14 @@ final class SettingsConsole {
 	/** Render a default-off opt-in without weakening the independent storage controls. */
 	private static function import_panel() {
 		$enabled = ImportPolicy::unrestricted();
-		echo '<section class="fw-import-settings"><h3>' . esc_html__( 'File types', 'filewarden' ) . '</h3><input type="hidden" name="allow_all_types" value="0"><div class="fw-import-option"><label for="fw-allow-all-types"><input id="fw-allow-all-types" type="checkbox" name="allow_all_types" value="1" data-fw-enabled="' . ( $enabled ? 'true' : 'false' ) . '"' . checked( $enabled, true, false ) . '> ' . esc_html__( 'Allow all file types', 'filewarden' ) . '</label><p>' . esc_html__( 'Allow formats normally refused, including files containing macros or active content.', 'filewarden' ) . '</p><p class="fw-import-caution">' . esc_html__( 'Advanced option — disabled by default', 'filewarden' ) . '</p></div>';
+		echo '<section class="fw-import-settings"><h3><span class="fw-action-icon fw-icon-files" aria-hidden="true"></span> ' . esc_html__( 'File types and sizes', 'filewarden' ) . '</h3><input type="hidden" name="allow_all_types" value="0"><div class="fw-import-option"><label for="fw-allow-all-types"><input id="fw-allow-all-types" type="checkbox" name="allow_all_types" value="1" data-fw-enabled="' . ( $enabled ? 'true' : 'false' ) . '"' . checked( $enabled, true, false ) . '> ' . esc_html__( 'Allow all file types', 'filewarden' ) . '</label><p>' . esc_html__( 'By default, executables, macros, active content and unsafe archives are refused. This option allows additional formats. Access, storage and size restrictions still apply.', 'filewarden' ) . '</p><p class="fw-import-caution">' . esc_html__( 'Advanced option — disabled by default', 'filewarden' ) . '</p></div>';
 		if ( $enabled ) {
 			echo '<p class="fw-import-active"><strong>' . esc_html__( 'All file types are allowed.', 'filewarden' ) . '</strong> ' . esc_html__( 'Format and active-content restrictions are lifted. Check the origin of shared files.', 'filewarden' ) . '</p>';
 		} else {
 			echo '<noscript><p class="fw-import-caution">' . esc_html__( 'Some files may contain malicious programs, macros or scripts. Sharing and opening them can put users at risk.', 'filewarden' ) . '</p><label><input type="checkbox" name="all_types_confirmed" value="1"> ' . esc_html__( 'I understand the risks and confirm that I want to allow all file types.', 'filewarden' ) . '</label></noscript>';
 		}
-		echo '<p class="description">' . esc_html__( 'Access rules, file-size limits and storage protection remain enforced.', 'filewarden' ) . '</p></section>';
+		$bounds = self::FIELDS['upload_mb'];
+		echo '<p><label for="fw-setting-upload_mb">' . esc_html__( 'Maximum file size (MB)', 'filewarden' ) . '</label><input id="fw-setting-upload_mb" name="upload_mb" type="number" required min="' . esc_attr( $bounds[1] ) . '" max="' . esc_attr( $bounds[2] ) . '" value="' . esc_attr( get_option( 'filewarden_upload_mb', $bounds[0] ) ) . '"></p><div class="fw-size-notice"><strong>' . esc_html__( 'Maximum file size (MB)', 'filewarden' ) . ' · <output for="fw-setting-upload_mb">' . esc_html( get_option( 'filewarden_upload_mb', $bounds[0] ) ) . '</output></strong> — ' . esc_html__( 'A lower server limit takes precedence.', 'filewarden' ) . '<br>' . esc_html__( 'ZIP files remain downloadable archives; they are inspected but never extracted automatically.', 'filewarden' ) . '</div></section>';
 	}
 
 	/** Native dialog: cancellation never activates or saves the opt-in. */

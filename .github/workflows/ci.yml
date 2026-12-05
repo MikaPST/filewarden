@@ -97,6 +97,9 @@ jobs:
           wp eval-file "$GITHUB_WORKSPACE/tests/rc3-delegations.php" --path=/tmp/fw-fresh
           FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc3-send-browser.cjs
           FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc3-receive-http.cjs
+          FILEWARDEN_WP_LOAD=/tmp/fw-fresh/wp-load.php php tests/rc4-notification-delivery.php
+          FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc4-notification-browser.cjs
+          FILEWARDEN_URL=http://127.0.0.1:8080 NODE_PATH=/tmp/fw-browser/node_modules node tests/rc4-attempt-guard.cjs
       - name: Check the installed ZIP with official Plugin Check
         run: |
           wp plugin install plugin-check --version=2.2.0 --path=/tmp/fw-fresh
@@ -134,6 +137,7 @@ jobs:
           - {version: '0.1.19-alpha.1', schema: '9'}
           - {version: '0.1.19-beta.1', schema: '9'}
           - {version: '1.0.0-rc.2', schema: '9'}
+          - {version: '1.0.0-rc.3', schema: '9'}
     services:
       mysql:
         image: mysql:8.0
@@ -233,7 +237,7 @@ jobs:
           FILEWARDEN_SECURITY_FIXTURE="$FILEWARDEN_ACCEPTANCE_DIR/security-http-fixture.json" python3 tests/security-http.py
       - name: Preserve the exact ZIP installed and tested
         uses: actions/upload-artifact@v4
-        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.0-rc.2'
+        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.0-rc.3'
         with:
           name: filewarden-tested-candidate
           path: build/filewarden-*.zip

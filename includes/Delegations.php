@@ -11,15 +11,17 @@ final class Delegations {
 	/** Return the delegable actions and their interface labels. */
 	public static function labels() {
 		return array(
-			'send'     => __( 'Create and manage own Sends', 'filewarden' ),
-			'deposit'  => __( 'Deposit into Documents to classify', 'filewarden' ),
-			'library'  => __( 'Open the library', 'filewarden' ),
-			'upload'   => __( 'Add documents to accessible folders', 'filewarden' ),
-			'edit'     => __( 'Rename and edit descriptions', 'filewarden' ),
-			'move'     => __( 'Move or classify documents', 'filewarden' ),
-			'trash'    => __( 'Move documents to trash', 'filewarden' ),
-			'read_all' => __( 'Read all private folders', 'filewarden' ),
-			'policy'   => __( 'Edit document and folder access rules', 'filewarden' ),
+			'send'         => __( 'Create and manage own Sends', 'filewarden' ),
+			'send_library' => __( 'Share accessible library documents via Send', 'filewarden' ),
+			'receive'      => __( 'Create and manage own Receive deposits', 'filewarden' ),
+			'deposit'      => __( 'Deposit into Documents to classify', 'filewarden' ),
+			'library'      => __( 'Open the library', 'filewarden' ),
+			'upload'       => __( 'Add documents to accessible folders', 'filewarden' ),
+			'edit'         => __( 'Rename and edit descriptions', 'filewarden' ),
+			'move'         => __( 'Move or classify documents', 'filewarden' ),
+			'trash'        => __( 'Move documents to trash', 'filewarden' ),
+			'read_all'     => __( 'Read all private folders', 'filewarden' ),
+			'policy'       => __( 'Edit document and folder access rules', 'filewarden' ),
 		);
 	}
 
@@ -44,7 +46,7 @@ final class Delegations {
 	private static function inherited( $user ) {
 		$grants = array();
 		foreach ( $user->roles as $role ) {
-			$grants = array_merge( $grants, (array) get_option( self::option( 'role', $role ), array() ) );
+			$grants = array_merge( $grants, (array) get_option( self::option( 'role', $role ), array( 'send' ) ) );
 		}
 		return array_unique( $grants );
 	}
@@ -59,8 +61,12 @@ final class Delegations {
 		if ( ! $user->ID ) {
 			return false;
 		}
-		$grants = array_merge( self::inherited( $user ), (array) get_option( self::option( 'user', $user->ID ), array() ) );
-		return in_array( $action, $grants, true ) && ( in_array( $action, array( 'deposit', 'send' ), true ) || in_array( 'library', $grants, true ) );
+		$own    = (array) get_option( self::option( 'user', $user->ID ), array() );
+		$grants = array_merge( self::inherited( $user ), $own );
+		if ( in_array( $action, array( 'send', 'send_library' ), true ) ) {
+			return ! empty( $user->roles ) && ! in_array( 'send_off', $own, true ) && in_array( 'send', $grants, true ) && in_array( $action, $grants, true ) && ! in_array( $action . '_off', $own, true );
+		}
+		return in_array( $action, $grants, true ) && ( in_array( $action, array( 'deposit', 'send', 'receive' ), true ) || in_array( 'library', $grants, true ) );
 	}
 
 	/** Render role and account assignment forms for site administrators. */
@@ -73,7 +79,7 @@ final class Delegations {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation; modifications use separately authorized POST forms.
 		$target = sanitize_key( wp_unslash( $_GET['fw_target'] ?? '' ) );
 		$base   = admin_url( 'admin.php?page=filewarden-settings' );
-		echo '<section id="fw-settings-roles" class="fw-settings-panel"><h2 tabindex="-1">' . esc_html__( 'Roles and access', 'filewarden' ) . '</h2><nav class="fw-tabs">';
+		echo '<section id="fw-settings-roles" class="fw-settings-panel"><h2 tabindex="-1"><span class="fw-action-icon fw-icon-users" aria-hidden="true"></span>' . esc_html__( 'Roles and access', 'filewarden' ) . '</h2><nav class="fw-tabs">';
 		foreach ( array(
 			'role' => __( 'By role', 'filewarden' ),
 			'user' => __( 'By user', 'filewarden' ),
@@ -165,22 +171,24 @@ final class Delegations {
 				return;
 			}
 			$name        = translate_user_role( $roles[ $target ] );
-			$own         = get_option( self::option( $mode, $target ), array() );
+			$own         = get_option( self::option( $mode, $target ), array( 'send' ) );
 			$base_grants = array();
 		}
 		echo '<h3>' . esc_html( $name ) . '</h3><form data-fw-grants method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="filewarden_grants"><input type="hidden" name="mode" value="' . esc_attr( $mode ) . '"><input type="hidden" name="target" value="' . esc_attr( $target ) . '">';
 		wp_nonce_field( 'fw-grants-' . $mode . '-' . $target );
 		foreach ( self::labels() as $key => $label ) {
-			$inherited = in_array( $key, $base_grants, true );
-			echo '<p><label><input type="checkbox" name="grant[]" value="' . esc_attr( $key ) . '"' . checked( $inherited || in_array( $key, $own, true ), true, false ) . disabled( $inherited, true, false ) . '> ' . esc_html( $label ) . ( $inherited ? ' · ' . esc_html__( 'Inherited from role', 'filewarden' ) : '' ) . '</label></p>';
+			$personal_send = $user && in_array( $key, array( 'send', 'send_library' ), true );
+			$inherited     = ! $personal_send && in_array( $key, $base_grants, true );
+			echo '<p><label><input type="checkbox" name="grant[]" value="' . esc_attr( $key ) . '"' . checked( $personal_send ? self::allows( $key, $user ) : $inherited || in_array( $key, $own, true ), true, false ) . disabled( $inherited, true, false ) . '> ' . esc_html( $label ) . ( $inherited ? ' · ' . esc_html__( 'Inherited from role', 'filewarden' ) : '' ) . '</label></p>';
 		}
-		echo '<p class="description">' . esc_html__( 'Members can manage their own Sends. Only administrators can grant external file access.', 'filewarden' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Personal files and text can be shared via Send. Library sharing also requires read access to the document.', 'filewarden' ) . '</p>';
 		echo '<aside class="fw-effective-grants" hidden><h3>' . esc_html__( 'Access after saving', 'filewarden' ) . '</h3><ul aria-live="polite"></ul></aside>';
+		echo '<div class="fw-permission-buttons">';
 		submit_button( __( 'Save permissions', 'filewarden' ), 'primary', 'save', false );
 		if ( $user ) {
 			submit_button( __( 'Remove delegation', 'filewarden' ), 'secondary', 'remove', false );
 		}
-		echo '</form></section>';
+		echo '</div></form></section>';
 	}
 
 	/** Save allowlisted grants and the audit event atomically.
@@ -201,18 +209,27 @@ final class Delegations {
 			wp_die( '', '', 400 );
 		}
 		if ( ! in_array( 'library', array_merge( $grants, $user ? self::inherited( $user ) : array() ), true ) ) {
-			$grants = array_values( array_intersect( $grants, array( 'deposit', 'send' ) ) );
+			$grants = array_values( array_intersect( $grants, array( 'deposit', 'send', 'send_library', 'receive' ) ) );
+		}
+		if ( $user && ! isset( $_POST['remove'] ) ) {
+			foreach ( array( 'send', 'send_library' ) as $action ) {
+				if ( ! in_array( $action, $grants, true ) && in_array( $action, self::inherited( $user ), true ) ) {
+					$grants[] = $action . '_off';
+				} elseif ( in_array( $action, self::inherited( $user ), true ) ) {
+					$grants = array_values( array_diff( $grants, array( $action ) ) );
+				}
+			}
 		}
 		$lock = $service->repository->lock( 'delegations' );
 		try {
 			$option = self::option( $mode, $id );
 			LibraryActions::options_transaction(
 				array( $option ),
-				static function () use ( $service, $user, $option, $grants ) {
-					if ( get_option( $option, array() ) !== $grants && ! update_option( $option, $grants, false ) ) {
+				static function () use ( $service, $user, $id, $option, $grants ) {
+					if ( get_option( $option, false ) !== $grants && ! update_option( $option, $grants, false ) ) {
 						throw new \RuntimeException( 'Permission update failed.' );
 					}
-					$service->audit->record( 'delegation_changed', $user ? $user->ID : 0 );
+					$service->audit->record( 'delegation_changed', $user ? $user->ID : 0, array( 'context' => $user ? $user->user_login : $id ) );
 				}
 			);
 		} finally {

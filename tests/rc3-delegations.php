@@ -42,9 +42,21 @@ fw_rc3_expect( ! $permissions->can_read( $repo->document( $uuid ), new WP_User( 
 delete_option( 'filewarden_grants_user_' . $id );
 fw_rc3_expect( ! FileWarden\Delegations::allows( 'edit' ) && FileWarden\Delegations::allows( 'deposit' ), 'Revocation removed inherited rights or kept individual rights.' );
 delete_option( 'filewarden_grants_role_subscriber' );
+fw_rc3_expect( FileWarden\Delegations::allows( 'send' ) && ! FileWarden\Send::library_allowed() && ! FileWarden\Receive::can_manage(), 'Default permissions incorrect.' );
+update_option( 'filewarden_grants_user_' . $id, array( 'send_library' ), false );
+fw_rc3_expect( FileWarden\Send::library_allowed() && ! $permissions->can_read( $repo->document( $uuid ), wp_get_current_user() ), 'Library selection bypassed reading rights.' );
+update_option( 'filewarden_grants_user_' . $id, array( 'send_library', 'send_off' ), false );
+fw_rc3_expect( ! FileWarden\Send::allowed() && ! FileWarden\Send::library_allowed(), 'Library selection allowed without Send.' );
+delete_option( 'filewarden_grants_user_' . $id );
 wp_set_current_user( 0 );
 fw_rc3_expect( ! FileWarden\Delegations::allows( 'deposit' ), 'Anonymous deposit granted.' );
 if ( ! username_exists( 'rc3_portal_member' ) ) {
 	wp_insert_user( array( 'user_login' => 'rc3_portal_member', 'user_pass' => 'disposable-rc3-local', 'role' => 'subscriber' ) );
 }
+wp_set_current_user( 1 );
+$sample = wp_tempnam();
+file_put_contents( $sample, $bytes );
+$sample_key = $storage->put( $sample, strlen( $bytes ) );
+unlink( $sample );
+$repo->insert( 'documents', array( 'uuid' => wp_generate_uuid4(), 'name' => 'member-readable.txt', 'folder_id' => $public, 'policy' => array( 'type' => 'roles', 'roles' => array( 'subscriber' ) ), 'storage_key' => $sample_key, 'size' => strlen( $bytes ), 'mime' => 'text/plain', 'sha256' => hash( 'sha256', $bytes ) ) );
 WP_CLI::success( 'Delegated permissions, inherited rights, restricted transfer and revocation verified.' );

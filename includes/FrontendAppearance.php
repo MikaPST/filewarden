@@ -294,7 +294,11 @@ final class FrontendAppearance {
 		foreach ( self::current()['colors'] as $key => $value ) {
 			$css .= '--fw-public-' . str_replace( '_', '-', $key ) . ':' . $value . ';';
 		}
-		return '<style id="fw-public-appearance" nonce="' . esc_attr( self::nonce() ) . '">' . $css . '}</style>';
+		$css .= '}' . Accessibility::styles();
+		if ( get_option( 'filewarden_enhanced_focus', 0 ) ) {
+			$css .= '.fw-public-theme :focus{outline:3px solid currentColor!important;outline-offset:3px}';
+		}
+		return '<style id="fw-public-appearance" nonce="' . esc_attr( self::nonce() ) . '">' . $css . '</style>';
 	}
 
 	/** Identify public stylesheet contents when replacing a same-version ZIP.

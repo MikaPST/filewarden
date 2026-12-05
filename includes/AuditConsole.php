@@ -47,7 +47,7 @@ final class AuditConsole {
 			$cursor = isset( $_GET['before'] ) ? min( $upper, RestController::integer( wp_unslash( $_GET['before'] ) ) ) : $upper;
 			$rows   = AuditHistory::rows( $filters, $cursor );
 			echo '<div class="wrap fw-workspace" lang="' . esc_attr( Language::html() ) . '">';
-			AdminBrand::heading( __( 'Audit log', 'filewarden' ) );
+			AdminBrand::heading( __( 'Audit log', 'filewarden' ), 'scroll-text' );
 			echo '<div class="fw-audit-layout"><section class="fw-content"><h2>' . esc_html__( 'Recorded events', 'filewarden' ) . '</h2><p>' . esc_html__( 'Times shown in the site timezone:', 'filewarden' ) . ' ' . esc_html( wp_timezone_string() ) . '</p><nav class="fw-audit-views" aria-label="' . esc_attr__( 'Event display mode', 'filewarden' ) . '">';
 			foreach ( array(
 				'simple'    => __( 'Simplified', 'filewarden' ),
@@ -89,11 +89,14 @@ final class AuditConsole {
 						/* translators: %d: numeric WordPress user ID. */
 						$actor = sprintf( __( 'WordPress user #%d', 'filewarden' ), $actor_id );
 					}
-					$resource   = self::resource_name( $row );
-					$detail     = $resource ? ( 'folder' === $technical['resource_type'] ? __( 'Folder', 'filewarden' ) : __( 'Document', 'filewarden' ) ) . ' : ' . $resource : __( 'Resource name unavailable', 'filewarden' );
+					$resource = self::resource_name( $row );
+					$detail   = $resource ? ( 'folder' === $technical['resource_type'] ? __( 'Folder', 'filewarden' ) : __( 'Document', 'filewarden' ) ) . ' : ' . $resource : __( 'Resource name unavailable', 'filewarden' );
+					if ( in_array( AuditEvents::classify( $row['event'] )[0], array( 'send', 'receive', 'settings', 'notifications', 'permissions' ), true ) && ! $technical['resource_type'] ) {
+						$detail = $resource;
+					}
 					$appearance = AuditAppearance::event( $row['event'] );
 					$icon       = plugins_url( 'assets/icons/' . $appearance[2] . '.svg', FILEWARDEN_PATH . 'filewarden.php' );
-					echo '<article class="fw-log-line fw-log-simple fw-log-' . esc_attr( $appearance[0] ) . '" data-event-id="' . esc_attr( $row['id'] ) . '"><div class="fw-log-summary"><time>' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i:s' ) ) . '</time><div class="fw-log-event"><span class="fw-log-category"><span class="fw-log-icon" style="' . esc_attr( '--fw-log-icon:url(' . $icon . ')' ) . '" aria-hidden="true"></span>' . esc_html( AuditEvents::statuses()[ AuditEvents::classify( $row['event'] )[1] ] ) . '</span><strong>' . esc_html( AuditEvents::actions()[ AuditEvents::classify( $row['event'] )[0] ] ) . '</strong></div><span>' . esc_html( $actor ) . '</span></div><p class="fw-log-resource">' . esc_html( $detail ) . '</p><details><summary>' . esc_html__( 'Show technical details', 'filewarden' ) . '</summary><pre><code>' . esc_html( wp_json_encode( $technical, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</code></pre></details></article>';
+					echo '<article class="fw-log-line fw-log-simple fw-log-' . esc_attr( $appearance[0] ) . '" data-event-id="' . esc_attr( $row['id'] ) . '"><div class="fw-log-summary"><time>' . esc_html( get_date_from_gmt( $row['created_at'], 'Y-m-d H:i:s' ) ) . '</time><div class="fw-log-event"><span class="fw-log-category fw-outcome-' . esc_attr( AuditEvents::classify( $row['event'] )[1] ) . '">' . esc_html( AuditEvents::statuses()[ AuditEvents::classify( $row['event'] )[1] ] ) . '</span><strong><span class="fw-log-icon" style="' . esc_attr( '--fw-log-icon:url(' . $icon . ')' ) . '" aria-hidden="true"></span>' . esc_html( self::event_label( $row['event'] ) ) . '</strong></div><span>' . esc_html( $actor ) . '</span></div><p class="fw-log-resource">' . esc_html( $detail ) . '</p><details><summary>' . esc_html__( 'Show technical details', 'filewarden' ) . '</summary><pre><code>' . esc_html( wp_json_encode( $technical, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</code></pre></details></article>';
 				}
 			}
 			if ( ! $rows ) {
@@ -206,6 +209,7 @@ final class AuditConsole {
 		$summary = $all ? __( 'All', 'filewarden' ) : sprintf( __( '%d selected', 'filewarden' ), count( $selected ) );
 		/* translators: %d: number of selected filter choices, updated locally before applying. */
 		echo '<div class="fw-audit-picker"><span id="fw-' . esc_attr( $name ) . '-label">' . esc_html( $label ) . '</span><details data-audit-picker data-all="' . esc_attr__( 'All', 'filewarden' ) . '" data-count="' . esc_attr__( '%d selected', 'filewarden' ) . '"><summary aria-labelledby="fw-' . esc_attr( $name ) . '-label fw-' . esc_attr( $name ) . '-summary"><span id="fw-' . esc_attr( $name ) . '-summary">' . esc_html( $summary ) . '</span></summary><div class="fw-audit-picker-options"><input type="hidden" name="' . esc_attr( $name ) . '[]" value="none">';
+		echo '<label><input type="checkbox" data-toggle-all> ' . esc_html__( 'Select all', 'filewarden' ) . '</label>';
 		foreach ( $choices as $key => $text ) {
 			echo '<label><input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $selected, true ), true, false ) . '> ' . esc_html( $text ) . '</label>';
 		}
@@ -235,8 +239,11 @@ final class AuditConsole {
 	private static function resource_name( array $row ) {
 		$event = (string) $row['event'];
 		$id    = (int) $row['object_id'];
+		if ( 'delegation_changed' === $event ) {
+			return Delegations::admin() ? ( $row['resource_name'] ?? '' ) : '';
+		}
 		if ( $id < 1 ) {
-			return ''; }
+			return Delegations::admin() && in_array( AuditEvents::classify( $event )[0], array( 'send', 'receive' ), true ) ? ( $row['resource_name'] ?? '' ) : ''; }
 		$type = $row['resource_type'] ?? '';
 		if ( ! $type ) {
 			$type = str_starts_with( $event, 'document_' ) || in_array( $event, array( 'preview_requested', 'download_started', 'download_head' ), true ) ? 'document' : ( str_starts_with( $event, 'folder_' ) || 'upload_requested' === $event || str_starts_with( $event, 'upload_failed_' ) ? 'folder' : '' ); }
@@ -310,6 +317,38 @@ final class AuditConsole {
 	 */
 	private static function event_label( $event ) {
 		$labels = array(
+			'send_created'                     => __( 'Send created', 'filewarden' ),
+			'send_updated'                     => __( 'Send updated', 'filewarden' ),
+			'send_revoked'                     => __( 'Send revoked', 'filewarden' ),
+			'send_accessed'                    => __( 'Send accessed', 'filewarden' ),
+			'receive_save'                     => __( 'Deposit saved', 'filewarden' ),
+			'receive_created'                  => __( 'Deposit created', 'filewarden' ),
+			'receive_updated'                  => __( 'Deposit updated', 'filewarden' ),
+			'receive_limits_changed'           => __( 'Deposit limits or protection changed', 'filewarden' ),
+			'receive_close'                    => __( 'Deposit closed', 'filewarden' ),
+			'receive_reopen'                   => __( 'Deposit reopened', 'filewarden' ),
+			'receive_deposit'                  => __( 'Files received', 'filewarden' ),
+			'receive_download'                 => __( 'Received file download started', 'filewarden' ),
+			'receive_remove_file'              => __( 'Received file deleted', 'filewarden' ),
+			'receive_transfer'                 => __( 'Received file transferred', 'filewarden' ),
+			'receive_delete_started'           => __( 'Deposit deletion started', 'filewarden' ),
+			'receive_delete'                   => __( 'Deposit deleted', 'filewarden' ),
+			'delegation_changed'               => __( 'Access delegation changed', 'filewarden' ),
+			'origin_blocked'                   => __( 'Temporary block triggered', 'filewarden' ),
+			'origin_released'                  => __( 'Temporary block lifted', 'filewarden' ),
+			'attempt_rule_changed'             => __( 'Blocking rule changed', 'filewarden' ),
+			'webhook_configuration_changed'    => __( 'Webhook settings changed', 'filewarden' ),
+			'notifications_updated'            => __( 'Notification settings changed', 'filewarden' ),
+			'accessibility_changed'            => __( 'Accessibility setting changed', 'filewarden' ),
+			'email_accepted'                   => __( 'E-mail accepted', 'filewarden' ),
+			'email_failed'                     => __( 'E-mail failed', 'filewarden' ),
+			'email_test_accepted'              => __( 'E-mail test accepted', 'filewarden' ),
+			'email_test_failed'                => __( 'E-mail test failed', 'filewarden' ),
+			'webhook_accepted'                 => __( 'Webhook accepted', 'filewarden' ),
+			'webhook_failed'                   => __( 'Webhook failed', 'filewarden' ),
+			'webhook_test_accepted'            => __( 'Webhook test accepted', 'filewarden' ),
+			'webhook_test_failed'              => __( 'Webhook test failed', 'filewarden' ),
+
 			'database_repair_requested'        => __( 'Database repair requested', 'filewarden' ),
 			'database_repaired'                => __( 'Database tables repaired and verified', 'filewarden' ),
 			'wordpress_tables_converted'       => __( 'WordPress restoration tables converted and verified', 'filewarden' ),

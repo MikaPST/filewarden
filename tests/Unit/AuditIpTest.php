@@ -7,6 +7,17 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 
 final class AuditIpTest extends TestCase {
+    public function test_new_sensitive_event_allowlist_excludes_recipient_activity(): void {
+        foreach (['send_created','send_revoked','receive_limits_changed','receive_transfer','delegation_changed','webhook_configuration_changed'] as $event) {
+            self::assertContains($event, AuditIp::EVENTS);
+            self::assertSame('success', AuditEvents::classify($event)[1]);
+        }
+        foreach (['send_accessed','receive_deposit','accessibility_changed','email_accepted','receive_updated'] as $event) {
+            self::assertNotContains($event, AuditIp::EVENTS);
+        }
+        self::assertSame(['receive','started'], AuditEvents::classify('receive_delete_started'));
+        self::assertSame(['notifications','failure'], AuditEvents::classify('webhook_failed'));
+    }
     public function test_forwarded_headers_require_an_explicit_trusted_server_hop(): void {
         self::assertSame('203.0.113.5',AuditIp::resolve('203.0.113.5','198.51.100.9'));
         self::assertSame('203.0.113.5',AuditIp::resolve('203.0.113.5','198.51.100.9',['10.0.0.0/8']));

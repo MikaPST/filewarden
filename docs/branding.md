@@ -469,3 +469,7 @@ Reuse the existing centered native action dialog, original type assets, Navy pri
 ### Approved preproduction refinements — same-name/access/modal lot
 
 Understand access uses illustrated steps from the actual chain: icon, source title, right-aligned rule and a short explanatory line. Restrictive predicates use Slate/soft surface; retained rules use existing Classification Amber. Keep all ancestors, native disclosure semantics and mobile wrapping. Shared fw-modal-close applies the same quiet borderless Navy cross, 8px radius, turquoise-tinted hover and visible keyboard focus in Rename/Information/action dialogs, preserving 34px fine and 44px coarse targets. Copy/Move destination uses a 14px semi-bold label, 10px label/select gap and 18px before actions. Same-name copy suggestions must be visible before confirmation; no silent overwrite or persistent duplicate badge. Existing official type assets are unchanged.
+
+### Actions secondaires
+
+Les boutons de test utilisent un fond bleu-gris clair, une bordure fine et un pictogramme bleu marine. Les actions de ligne affichent leur libellé au survol et au focus clavier.

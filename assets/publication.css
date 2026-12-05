@@ -83,10 +83,51 @@ body.fw-public-theme{background:var(--fw-public-background,#f4f7fb);color:var(--
 .fw-send-recipient .fw-tagline {margin:1rem auto 0;text-align:center;font-size:.8rem;line-height:1.5;color:var(--fw-public-text, currentColor);opacity:.85}
 .fw-feature-mark {display:inline-block;width:2rem;height:2rem;background:currentColor;mask:var(--fw-mark) center / contain no-repeat}
 .fw-mark-send {--fw-mark:url(icons/send.svg)}
-.fw-mark-receive {--fw-mark:url(icons/archive-box.svg)}
+.fw-mark-receive {--fw-mark:url(icons/inbox.svg)}
 .fw-selection {margin:1rem 0;text-align:start}
 .fw-selection ul {padding:0;list-style:none}
 .fw-selection li {display:flex;align-items:center;gap:.65rem;padding:.65rem 0;border-bottom:1px solid currentColor}
 .fw-selection li span {flex:1;overflow-wrap:anywhere}
 .fw-selection li img {width:32px;height:36px}
 .fw-selection li button {background:transparent;color:inherit;border:1px solid currentColor;border-radius:.4rem;padding:.4rem;cursor:pointer}
+
+.fw-send-recipient .fw-receipt-good,.fw-send-recipient .fw-receipt-error {margin:16px auto;padding:16px;border-radius:10px;text-align:start}
+.fw-send-recipient .fw-receipt-good {color:#155a39;background:#e6f4ea}
+.fw-send-recipient .fw-receipt-good strong span {display:inline-grid;place-items:center;border:1.5px solid currentColor;width:22px;height:22px;border-radius:50%;margin-inline-end:4px}
+.fw-send-recipient .fw-receipt-good ul {list-style:none;padding:0;margin:10px 0 0}
+.fw-send-recipient .fw-receipt-good li {display:flex;align-items:center;gap:8px;margin:6px 0;overflow-wrap:anywhere}
+.fw-send-recipient .fw-receipt-error {color:#862118;background:#fff0ee}
+
+.fw-send-recipient .fw-feature-mark.fw-mark-receive {width:1.75rem;height:1.75rem}
+.fw-receipt-good {box-sizing:border-box;width:min(100%,36rem);margin-inline:auto}
+.fw-send-recipient .fw-receipt-good strong {display:flex;align-items:center;gap:.35rem;justify-content:center;text-align:center;width:100%}
+.fw-send-recipient .fw-receipt-good strong span {background:#146244;color:white;border:0}
+.fw-receipt-good li {text-align:start;overflow-wrap:anywhere}
+
+.fw-public-theme :is(input,select,textarea):focus-visible{outline:1px solid currentColor;outline-offset:1px}
+
+.fw-attempt-shield {display:inline-block;width:28px;height:28px;background:currentColor;mask:url('icons/shield-check.svg') center/contain no-repeat}
+.fw-attempt-retry {display:inline-block;border:1px solid currentColor;border-radius:8px;padding:8px 14px}
+
+.fw-send-recipient .fw-recipient-card{box-sizing:border-box;width:min(100%,520px);margin-inline:auto;padding:clamp(20px,4vw,36px)}
+.fw-recipient-mark{position:relative;display:grid;place-items:center;width:52px;height:52px;margin:0 auto 18px;border-radius:15px;background:color-mix(in srgb,var(--fw-public-button) 10%,var(--fw-public-surface));color:var(--fw-public-link)}
+.fw-recipient-mark .fw-feature-mark{margin:0;width:28px;height:28px}
+.fw-mark-badge{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--fw-public-surface);display:grid;place-items:center}
+.fw-mark-badge::before,.fw-pass-eye::before,.fw-mark-document{content:"";width:16px;height:16px;background:currentColor;mask:url(icons/lock-keyhole.svg) center/contain no-repeat}
+.fw-badge-clock::before{mask-image:url(icons/clock.svg)}
+.fw-mark-document{mask-image:url(icons/files.svg)}
+.fw-recipient-gate{text-align:start;margin:20px auto}
+.fw-recipient-gate label{display:block;font-weight:600;margin-bottom:6px}
+.fw-password-entry{position:relative}.fw-password-entry input{box-sizing:border-box;width:100%;padding-inline-end:50px;min-height:46px}
+.fw-pass-eye{position:absolute;right:1px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:inherit;width:44px;height:44px;display:grid;place-items:center}
+.fw-pass-eye::before{mask-image:url(icons/eye.svg);width:20px;height:20px}.fw-pass-eye.showing::after{content:"";position:absolute;width:22px;border-top:2px solid currentColor;transform:rotate(-45deg)}
+.fw-send-recipient .fw-recipient-gate .fw-login,.fw-recipient-card form>.fw-login{width:100%;box-sizing:border-box}
+.fw-recipient-card [hidden]{display:none!important}
+.fw-recipient-card .fw-attempt-retry{display:block;border:0;background:color-mix(in srgb,var(--fw-public-button) 9%,var(--fw-public-surface));margin:18px auto 0;padding:14px}
+.fw-attempt-retry strong{display:block;font-size:1.55em}
+.fw-recipient-card .fw-expiry{margin-top:22px;padding-top:12px;border-top:1px solid var(--fw-public-border);font-size:.875em}
+
+.fw-shared-document{display:flex;align-items:center;text-align:start;gap:12px;padding:14px;border:1px solid var(--fw-public-border);border-radius:10px;margin:16px auto}
+.fw-shared-document .fw-send-file-icon{width:32px;height:40px;margin:0}
+.fw-shared-document small{display:block;color:var(--fw-public-muted)}
+.fw-recipient-card #fw-send-text{margin-top:8px}.fw-recipient-card #fw-copy-text{width:100%;border-radius:9px;min-height:44px}

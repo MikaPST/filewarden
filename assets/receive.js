@@ -49,6 +49,7 @@
         panel.replaceChildren(element('strong', title), list);
         panel.hidden = !files.length;
         const error = files.length > max ? limitError : invalid ? formatError : '';
+        status.classList.toggle('fw-receipt-error', Boolean(error));
         input.setCustomValidity(error);
         submit.disabled = !files.length || !!error;
         status.textContent = [countLabel + ' · ' + files.length + ' / ' + max, totalLabel + ' · ' + size(total), error].filter(Boolean).join(' — ');

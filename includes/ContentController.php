@@ -36,6 +36,7 @@ final class ContentController {
 	 * @return mixed Operation result.
 	 */
 	public function serve() {
+		AttemptGuard::enforce();
 		nocache_headers();
 		header( 'Cache-Control: private, no-store, max-age=0' );
 		header( 'Vary: Cookie, Authorization' );
