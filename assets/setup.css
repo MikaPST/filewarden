@@ -1,0 +1,148 @@
+
+#fwsetup{background:#fff;color:#1c2942;border:1px solid #dce4ee;border-radius:16px;overflow:hidden;font:15px/1.5 system-ui,sans-serif}
+#fwsetup *{box-sizing:border-box}#fwsetup header,#fwsetup footer,#fwsetup .row,#fwsetup .actions,#fwsetup .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#fwsetup header{justify-content:space-between;padding:18px 26px;border-bottom:1px solid #dce4ee}
+#fwsetup .brand{font-weight:750;letter-spacing:2px}#fwsetup .brand svg{color:#197974;width:29px;height:29px}
+#fwsetup small,#fwsetup .sub{color:#53667f}#fwsetup .layout{display:grid;grid-template-columns:195px 1fr}
+#fwsetup aside{background:#f4f7fb;padding:25px 16px}#fwsetup aside strong{display:block;margin:0 10px 15px}
+#fwsetup main{min-width:0;padding:clamp(16px,3vw,34px)}#fwsetup h2{color:#1c2942;font-size:clamp(21px,3vw,29px);line-height:1.2;margin:8px 0 12px}
+#fwsetup p{margin:8px 0 18px}#fwsetup .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fwsetup button,#fwsetup input,#fwsetup select{font:inherit;color:inherit}#fwsetup button{border:1px solid #c4cfdd;border-radius:8px;background:#fff;padding:9px 13px;font-weight:600;cursor:pointer}
+#fwsetup button.primary{background:#1c2942;color:white;border-color:#1c2942}#fwsetup button:disabled{opacity:.55;cursor:default}
+#fwsetup button.choice{display:grid;align-content:start;text-align:left;gap:9px;padding:17px;position:relative;min-width:0}
+#fwsetup .choice[aria-pressed=true]{border:2px solid #29455f;padding:16px;background:#f0f5f9}
+#fwsetup .choice[aria-pressed=true]:after{content:'✓';position:absolute;right:13px;top:11px;color:#215b58}
+#fwsetup .choice:disabled{background:#f5f6f7;color:#526074;opacity:.78}
+#fwsetup .symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#e8eff4;color:#24445c}
+#fwsetup .symbol svg{width:29px;height:29px}#fwsetup .choice strong{font-size:17px}#fwsetup .choice small{font-weight:400}
+#fwsetup .pill{background:#e4f4ec;color:#226344;border-radius:20px;padding:3px 9px;width:fit-content;font-size:12px}#fwsetup .muted{background:#e3e7ed;color:#49586a}
+#fwsetup .note,#fwsetup .warn{padding:12px 14px;border-left:3px solid #3b556d;background:#f1f5f9;border-radius:5px;margin:15px 0}
+#fwsetup .warn{background:#fff3dc;color:#744517;border-color:#b57924}#fwsetup details{margin:14px 0}#fwsetup summary{cursor:pointer;font-weight:600}
+#fwsetup .check{display:flex;align-items:center;gap:10px;padding:9px 0}#fwsetup input{accent-color:#233a53}
+#fwsetup .field{display:grid;gap:5px;margin:10px 0;min-width:0}#fwsetup input:not([type=checkbox]),#fwsetup select{padding:8px 10px;min-width:0;border:1px solid #bacadb;border-radius:6px;background:#fff}
+#fwsetup .tile,#fwsetup .review{display:flex;align-items:center;gap:12px;border:1px solid #dce4ee;border-radius:9px;padding:12px;margin:8px 0}#fwsetup .tile span,#fwsetup .review span{flex:1}#fwsetup .tile small,#fwsetup .review small{display:block}
+#fwsetup footer{justify-content:space-between;border-top:1px solid #dce4ee;margin-top:24px;padding-top:16px}#fwsetup .quiet{border:0;color:#40546c;padding-left:0}#fwsetup .nums{display:flex;flex-wrap:wrap;gap:14px}#fwsetup .nums input{width:88px}#fwsetup .check input{flex-shrink:0}
+#fwsetup dialog{max-width:min(440px,92%);color:#1c2942;background:white;border:1px solid #dce4ee;border-radius:12px;padding:24px}#fwsetup dialog::backdrop{background:#15213988}#fwsetup .danger{background:#9e321e;color:white}#fwsetup .actions{justify-content:flex-end}
+@media(max-width:720px){#fwsetup .layout{grid-template-columns:1fr}#fwsetup aside{display:none}}@media(max-width:490px){#fwsetup .grid{grid-template-columns:1fr}#fwsetup header{padding:13px}#fwsetup .review{flex-wrap:wrap}}
+#fwsetup .finish{text-align:center;padding:22px 4px}#fwsetup .finish .warn{text-align:left}
+#fwsetup{margin:20px 20px 20px 0}
+#fwsetup .symbol{margin:auto;background:none;width:60px;height:60px}
+#fwsetup .symbol img{width:48px;height:48px}
+#fwsetup .note img,#fwsetup .tile img{width:23px;height:23px;vertical-align:middle}
+#fwsetup input:not([type=checkbox]){background:white;color:#1c2942}
+#fwsetup dialog{width:520px;max-width:90vw}
+#fwsetup .folders{max-height:28vh;overflow:auto;display:grid;gap:6px;margin:12px 0}
+#fwsetup-error{padding:10px 24px;color:#94291b}
+
+
+#fwsetup .brand { flex-wrap:nowrap; gap:9px; color:#1c2942 }
+#fwsetup .brand img { display:block; object-fit:contain }
+#fwsetup .setup-icon {
+	display:inline-block; flex:none; width:20px; height:20px; background:currentColor;
+	mask:var(--symbol) center / contain no-repeat;
+}
+#fwsetup .symbol { color:inherit }
+#fwsetup .symbol .setup-icon { width:48px; height:48px }
+#fwsetup .choice:enabled,#fwsetup .tile { color:#1c2942 }
+#fwsetup .recommended { background:#e9eff4; color:#3b556d; font-weight:600 }
+#fwsetup .choice .recommended { position:absolute; top:10px; left:10px }
+#fwsetup .choice .symbol { margin-top:24px }
+#fwsetup .crumbs { display:flex; flex-wrap:wrap; align-items:baseline; gap:7px; font-size:1rem }
+#fwsetup button.crumb { padding:2px 0; border:0; background:transparent; color:#3b556d; text-decoration:underline; font-weight:500 }
+#fwsetup .crumbs strong,#fwsetup .crumbs button,#fwsetup dialog p { overflow-wrap:anywhere }
+#fwsetup .folders { scrollbar-gutter:stable; padding-inline-end:4px }
+#fwsetup button.folder-entry {
+	display:flex; align-items:center; gap:9px; text-align:left; color:#1c2942;
+	background:#f0f5f9; border:1px solid #dce4ee; border-left:3px solid #3b556d; overflow-wrap:anywhere;
+}
+#fwsetup button.folder-entry::after { content:""; margin-left:auto; width:7px; height:7px; flex:none; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg) }
+#fwsetup .folder-entry:hover { background:#e7eef4 }
+#fwsetup button.primary:not([hidden]),#fwsetup .path-status:not(:empty) { display:inline-flex; align-items:center; gap:7px; vertical-align:middle }
+#fwsetup .path-status { color:#196644; font-weight:600; margin-inline-start:8px }
+#fwsetup .path-status.invalid { display:block; color:#94291b; margin:5px 0 }
+#fwsetup .encryption { display:flex; gap:8px; align-items:baseline }
+#fwsetup .encryption .setup-icon { align-self:start; margin-top:.12em }
+
+#fwsetup .tile .setup-icon { flex:none }
+
+#fwsetup .choice[aria-pressed=true] .recommended,
+#fwsetup .recommended[data-selected=true] { background:#1c2942; color:#fff }
+
+@media (min-width:960px) {
+	#fwsetup { font-size:14px; margin:18px 18px 18px 0 }
+	#fwsetup header { padding:16px 23px }
+	#fwsetup .layout { grid-template-columns:176px 1fr }
+	#fwsetup aside { padding:22px 14px }
+
+	#fwsetup main { padding:clamp(16px,2.7vw,30px) }
+	#fwsetup h2 { font-size:26px; margin:7px 0 11px }
+	#fwsetup p { margin:7px 0 16px }
+	#fwsetup .choice strong { font-size:16px }
+	#fwsetup .choice small,#fwsetup .tile small { font-size:13px }
+	#fwsetup button { padding:8px 12px }
+	#fwsetup button.choice { padding:15px; gap:8px }
+	#fwsetup .choice[aria-pressed=true] { padding:14px }
+	#fwsetup .choice .symbol { width:54px; height:54px; margin-top:21px }
+	#fwsetup .symbol .setup-icon { width:43px; height:43px }
+	#fwsetup .note,#fwsetup .warn { padding:11px 13px; margin:13px 0 }
+	#fwsetup .tile,#fwsetup .review { padding:10px; gap:10px }
+	#fwsetup .check { padding:8px 0 }
+	#fwsetup .field { margin:9px 0 }
+	#fwsetup input:not([type=checkbox]),#fwsetup select { padding:7px 9px }
+	#fwsetup footer { margin-top:21px; padding-top:14px }
+	#fwsetup dialog { width:468px; padding:21px }
+	#fwsetup .crumbs { font-size:15px }
+
+}
+@media (max-width:959px), (pointer:coarse) {
+	#fwsetup button,#fwsetup summary,#fwsetup .check { min-height:44px }
+}
+
+#fwsetup { box-sizing:border-box; container-type:inline-size; width:calc(100% - 20px); max-width:1280px; margin:18px auto }
+#fwsetup .choice .symbol,#fwsetup .choice .setup-icon {
+	width:clamp(43px,calc(4.5cqw + 3px),60px);
+	height:clamp(43px,calc(4.5cqw + 3px),60px);
+}
+#fwsetup nav ol { list-style:none; margin:0; padding:0 }
+#fwsetup nav li { position:relative; display:flex; align-items:flex-start; gap:10px; padding:9px; margin:0; line-height:1.35; border-radius:7px; color:#3b556d; font-size:clamp(14px,1.25cqw,16px) }
+#fwsetup nav li:not(:last-child)::before { content:""; position:absolute; inset-inline-start:22px; top:22px; bottom:-22px; width:1px; background:#bdccd9 }
+#fwsetup nav b { z-index:1; flex:none; display:grid; place-items:center; width:27px; height:27px; border-radius:50%; font-size:13px; border:1px solid #bacbd8; background:#f4f7fb }
+#fwsetup nav small { display:block; font-size:12px; font-weight:400; margin-top:2px }
+#fwsetup nav .completed b { background:#e1f1ea; color:#196448 }
+#fwsetup nav .active { background:#e2edf2; font-weight:700; color:#1c2942 }
+#fwsetup nav .active b { background:#1c2942; color:white }
+@media (min-width:721px) {
+	#fwsetup .layout { grid-template-columns:clamp(186px,21.32cqw,272px) minmax(0,1fr) }
+}
+@container(max-width:680px) {
+	#fwsetup .layout { grid-template-columns:1fr }
+	#fwsetup aside { display:none }
+}
+#fwsetup .channel + .channel { margin-top:24px; padding-top:18px; border-top:1px solid #dce4ee }
+#fwsetup .channel h3 { display:flex; align-items:center; gap:8px; color:#1c2942; font-size:18px; margin:14px 0 9px }
+#fwsetup .channel-box { border:1px solid #cdd9e4; border-radius:9px; padding:14px }
+#fwsetup .channel-box > .check,#fwsetup legend { font-weight:650 }
+#fwsetup fieldset { border:0; margin:0; padding:0; min-width:0 }
+#fwsetup .channel .field input:disabled { background:#edf1f5; color:#53667f }
+#fwsetup .test-email { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px; background:#f1f5f9; border-radius:7px; margin-top:10px; overflow-wrap:anywhere }
+#fwsetup .review-info { flex:1; min-width:0; overflow-wrap:anywhere }
+#fwsetup .review > .setup-icon,#fwsetup .route > span { flex:none }
+#fwsetup .review > .setup-icon { align-self:flex-start }
+#fwsetup .review .route { display:flex; align-items:center; gap:6px; margin-top:4px }
+#fwsetup .route > span { width:16px; height:16px; font-size:16px }
+#fwsetup .success-mark { display:inline-grid; place-items:center; width:clamp(78px,11cqw,100px); aspect-ratio:1; border-radius:50%; background:#3b556d; color:white; font:700 clamp(46px,6cqw,60px)/1 system-ui,sans-serif }
+
+#fwsetup .storage-confirm {
+	--fw-brand-navy:#1c2942; --fw-brand-slate:#3b556d; --fw-control-hover:#e2f2ef;
+}
+#fwsetup .confirm-heading { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#fwsetup .confirm-heading h2 { margin:0 }
+#fwsetup .confirm-heading .fw-modal-close {
+	display:grid; place-items:center; flex:none; margin:0; padding:0; width:38px; height:38px; min-height:38px;
+}
+#fwsetup .storage-confirm .fw-button-danger { border-radius:8px; min-height:38px; font-weight:600 }
+#fwsetup .storage-confirm .fw-button-danger:focus-visible { outline:2px solid #3b556d; outline-offset:2px }
+@media (max-width:720px),(pointer:coarse) {
+	#fwsetup .confirm-heading .fw-modal-close { width:44px; height:44px; min-height:44px }
+	#fwsetup .storage-confirm .actions button { min-height:44px }
+}

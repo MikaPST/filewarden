@@ -13,8 +13,8 @@ final class AttemptGuard {
 	const DEFAULTS = array(
 		'enabled'  => false,
 		'limit'    => 5,
-		'window'   => 10,
-		'duration' => 15,
+		'window'   => 3,
+		'duration' => 30,
 	);
 
 	/** Current site policy. */

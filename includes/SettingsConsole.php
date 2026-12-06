@@ -239,6 +239,7 @@ final class SettingsConsole {
 				Accessibility::cards();
 			}
 			if ( 'storage' === $id ) {
+				echo '<p><a class="button fw-button-accent" href="' . esc_url( SetupWizard::url() ) . '"><span class="fw-action-icon fw-icon-rotate-ccw" aria-hidden="true"></span>' . esc_html_x( 'Relaunch setup wizard', 'Setup wizard', 'filewarden' ) . '</a></p>';
 				echo '<p>' . esc_html__( 'Documents are stored separately from the plugin. Storage operations remain blocked until protection is verified.', 'filewarden' ) . '</p><p>' . esc_html( $message ) . '</p>'; }
 			if ( 'storage' === $id ) {
 				self::import_panel();

@@ -3348,3 +3348,623 @@ msgstr "Boîte de réception"
 
 msgid "Folder restrictions"
 msgstr "Restrictions du dossier"
+
+msgctxt "Setup wizard"
+msgid "Access denied."
+msgstr "Accès refusé."
+
+msgctxt "Setup wizard"
+msgid "Additional formats allowed"
+msgstr "Formats étendus autorisés"
+
+msgctxt "Setup wizard"
+msgid "Additional formats are enabled. Files may contain scripts or macros."
+msgstr "Formats étendus activés. Les fichiers peuvent contenir des scripts ou des macros."
+
+msgctxt "Setup wizard"
+msgid "Advanced options"
+msgstr "Options avancées"
+
+msgctxt "Setup wizard"
+msgid "After"
+msgstr "Après"
+
+msgctxt "Setup wizard"
+msgid "All feature menus hidden"
+msgstr "Tous les menus masqués"
+
+msgctxt "Setup wizard"
+msgid "Allow additional file types"
+msgstr "Autoriser d’autres types de fichiers"
+
+msgctxt "Setup wizard"
+msgid "Allow additional formats"
+msgstr "Autoriser les formats étendus"
+
+msgctxt "Setup wizard"
+msgid "Allow more file types?"
+msgstr "Élargir les formats acceptés ?"
+
+msgctxt "Setup wizard"
+msgid "Allow unencrypted storage?"
+msgstr "Autoriser le stockage en clair ?"
+
+msgctxt "Setup wizard"
+msgid "Anyone with access to the folder or its backup will be able to read new files."
+msgstr "Toute personne ayant accès au dossier ou à sa sauvegarde pourra lire les nouveaux fichiers."
+
+msgctxt "Setup wizard"
+msgid "Anyone with storage access will be able to read the files and their backups."
+msgstr "Les fichiers et leurs sauvegardes seront lisibles par toute personne ayant accès au stockage."
+
+msgctxt "Setup wizard"
+msgid "Apply configuration"
+msgstr "Appliquer la configuration"
+
+msgctxt "Setup wizard"
+msgid "Apply unencrypted storage?"
+msgstr "Appliquer le stockage en clair ?"
+
+msgctxt "Setup wizard"
+msgid "Block duration (min)"
+msgstr "Blocage (min)"
+
+msgctxt "Setup wizard"
+msgid "Blocking threshold"
+msgstr "Seuil de blocage"
+
+msgctxt "Setup wizard"
+msgid "Browse server"
+msgstr "Parcourir le serveur"
+
+msgctxt "Setup wizard"
+msgid "Accepted file extensions"
+msgstr "Formats acceptés par défaut pour protéger les documents"
+
+msgctxt "Setup wizard"
+msgid "Cancel"
+msgstr "Annuler"
+
+msgctxt "Setup wizard"
+msgid "Check the folder configuration in wp-config.php."
+msgstr "Vérifiez la configuration du chemin dans wp-config.php."
+
+msgctxt "Setup wizard"
+msgid "Check the temporary blocking parameters."
+msgstr "Vérifiez les valeurs de la protection temporaire."
+
+msgctxt "Setup wizard"
+msgid "Choose a folder outside the web root. Your host may restrict the available locations."
+msgstr "Choisissez un dossier hors de la racine web. Votre hébergeur peut limiter les emplacements accessibles."
+
+msgctxt "Setup wizard"
+msgid "Choose a location outside the web root."
+msgstr "Choisissez un emplacement hors de la racine web."
+
+msgctxt "Setup wizard"
+msgid "Choose a new, empty folder dedicated to FileWarden."
+msgstr "Choisissez un nouveau dossier vide dédié à FileWarden."
+
+msgctxt "Setup wizard"
+msgid "Choose a readable and writable private folder outside the web roots."
+msgstr "Choisissez un dossier privé accessible en lecture et en écriture, en dehors des racines web."
+
+msgctxt "Setup wizard"
+msgid "Choose how this WordPress site will manage your documents."
+msgstr "Choisissez comment ce site WordPress gérera vos documents."
+
+msgctxt "Setup wizard"
+msgid "Choose this folder"
+msgstr "Choisir ce dossier"
+
+msgctxt "Setup wizard"
+msgid "Invite someone to send files through a private deposit link. Choose its capacity and the number of files accepted."
+msgstr "Invitez une personne à vous envoyer des fichiers via un lien de dépôt privé. Vous choisissez la capacité du dépôt et le nombre de fichiers acceptés."
+
+msgctxt "Setup wizard"
+msgid "Configuration applied"
+msgstr "Configuration appliquée"
+
+msgctxt "Setup wizard"
+msgid "Configuration cannot be applied at this time."
+msgstr "La configuration ne peut pas être appliquée actuellement."
+
+msgctxt "Setup wizard"
+msgid "Configure a webhook"
+msgstr "Configurer un webhook"
+
+msgctxt "Setup wizard"
+msgid "Confirm and apply"
+msgstr "Confirmer et appliquer"
+
+msgctxt "Setup wizard"
+msgid "Confirm the unencrypted storage choice."
+msgstr "Confirmez le stockage en clair."
+
+msgctxt "Setup wizard"
+msgid "Confirm unencrypted storage"
+msgstr "Confirmer le stockage en clair"
+
+msgctxt "Setup wizard"
+msgid "Connect this site to a remote FileWarden server for centralized document management."
+msgstr "Reliez ce site à un serveur FileWarden distant pour centraliser la gestion des documents."
+
+msgctxt "Setup wizard"
+msgid "Conversion preserves links and verifies each file before removing its unencrypted copy."
+msgstr "La conversion conserve les liens et vérifie chaque fichier avant de retirer la copie en clair."
+
+msgctxt "Setup wizard"
+msgid "Could not complete the operation. Check the path, server permissions and settings."
+msgstr "Opération impossible. Vérifiez le chemin, les droits du serveur et les paramètres saisis."
+
+msgctxt "Setup wizard"
+msgid "Could not create the folder. It already exists or FileWarden does not have permission to create it here."
+msgstr "Création impossible. Le dossier existe déjà ou FileWarden ne dispose pas des droits nécessaires à cet emplacement."
+
+msgctxt "Setup wizard"
+msgid "Create and manage own Receive deposits"
+msgstr "Créer et gérer ses dépôts Receive"
+
+msgctxt "Setup wizard"
+msgid "Create folder"
+msgstr "Créer le dossier"
+
+msgctxt "Setup wizard"
+msgid "Current storage contains files. Use backup and restore to change locations."
+msgstr "Le stockage actuel contient des fichiers. Utilisez la sauvegarde et la restauration pour changer d’emplacement."
+
+msgctxt "Setup wizard"
+msgid "Currently unavailable"
+msgstr "Non disponible pour le moment"
+
+msgctxt "Setup wizard"
+msgid "Custom private folder"
+msgstr "Dossier privé personnalisé"
+
+msgctxt "Setup wizard"
+msgid "Customize parameters"
+msgstr "Personnaliser les paramètres"
+
+msgctxt "Setup wizard"
+msgid "Default"
+msgstr "Par défaut"
+
+msgctxt "Setup wizard"
+msgid "Default file type restrictions"
+msgstr "Formats protégés par défaut"
+
+msgctxt "Setup wizard"
+msgid "Destination URL (HTTPS)"
+msgstr "URL de destination (HTTPS)"
+
+msgctxt "Setup wizard"
+msgid "Disable encryption for new files"
+msgstr "Désactiver le chiffrement des nouveaux fichiers"
+
+msgctxt "Setup wizard"
+msgid "Edit"
+msgstr "Modifier"
+
+msgctxt "Setup wizard"
+msgid "Email"
+msgstr "E-mail"
+
+msgctxt "Setup wizard"
+msgid "Enable email notifications"
+msgstr "Activer les notifications par e-mail"
+
+msgctxt "Setup wizard"
+msgid "Enable temporary IP blocking"
+msgstr "Activer le blocage temporaire par IP"
+
+msgctxt "Setup wizard"
+msgid "Encrypt remaining files"
+msgstr "Chiffrer les fichiers restants"
+
+msgctxt "Setup wizard"
+msgid "Encryption enabled"
+msgstr "Chiffrement activé"
+
+msgctxt "Setup wizard"
+msgid "Encryption is enabled by default in both locations."
+msgstr "Chiffrement activé par défaut dans les deux emplacements."
+
+msgctxt "Setup wizard"
+msgid "Enter a valid folder name."
+msgstr "Saisissez un nom de dossier valide."
+
+msgctxt "Setup wizard"
+msgid "Enter a valid public HTTPS URL."
+msgstr "Saisissez une URL HTTPS publique valide."
+
+msgctxt "Setup wizard"
+msgid "Example"
+msgstr "Exemple"
+
+msgctxt "Setup wizard"
+msgid "Exit"
+msgstr "Quitter"
+
+msgctxt "Setup wizard"
+msgid "Exit and resume later"
+msgstr "Quitter et reprendre plus tard"
+
+msgctxt "Setup wizard"
+msgid "Exit setup wizard"
+msgstr "Quitter l’assistant"
+
+msgctxt "Setup wizard"
+msgid "Features"
+msgstr "Usages"
+
+msgctxt "Setup wizard"
+msgid "File formats"
+msgstr "Formats"
+
+msgctxt "Setup wizard"
+msgid "FileWarden prepares and protects the folder. Recommended for shared hosting."
+msgstr "FileWarden prépare et protège le dossier. Conseillé pour les hébergements mutualisés."
+
+msgctxt "Setup wizard"
+msgid "FileWarden setup"
+msgstr "Assistant FileWarden"
+
+msgctxt "Setup wizard"
+msgid "FileWarden test"
+msgstr "Test FileWarden"
+
+msgctxt "Setup wizard"
+msgid "Files containing macros or active content can put recipients at risk."
+msgstr "Les fichiers contenant des macros ou du contenu actif peuvent présenter un risque."
+
+msgctxt "Setup wizard"
+msgid "Folder name"
+msgstr "Nom du dossier"
+
+msgctxt "Setup wizard"
+msgid "Folder path"
+msgstr "Chemin du dossier"
+
+msgctxt "Setup wizard"
+msgid "Folder verified"
+msgstr "Dossier vérifié"
+
+msgctxt "Setup wizard"
+msgid "How would you like to use FileWarden?"
+msgstr "Comment souhaitez-vous utiliser FileWarden ?"
+
+msgctxt "Setup wizard"
+msgid "Individual exceptions can be configured under Roles and access."
+msgstr "Les exceptions individuelles se règlent dans « Rôles et accès »."
+
+msgctxt "Setup wizard"
+msgid "Installation"
+msgstr "Installation"
+
+msgctxt "Setup wizard"
+msgid "Library"
+msgstr "Bibliothèque"
+
+msgctxt "Setup wizard"
+msgid "Managed by FileWarden"
+msgstr "Géré par FileWarden"
+
+msgctxt "Setup wizard"
+msgid "My hosting space"
+msgstr "Mon hébergement"
+
+msgctxt "Setup wizard"
+msgid "New documents will be readable on disk. A warning will remain visible in Settings."
+msgstr "Les nouveaux documents seront lisibles sur disque. Un avertissement restera visible dans les réglages."
+
+msgctxt "Setup wizard"
+msgid "New files received"
+msgstr "Nouveaux fichiers reçus"
+
+msgctxt "Setup wizard"
+msgid "New folder"
+msgstr "Nouveau dossier"
+
+msgctxt "Setup wizard"
+msgid "Next"
+msgstr "Suivant"
+
+msgctxt "Setup wizard"
+msgid "No custom folder is configured."
+msgstr "Aucun dossier personnalisé."
+
+msgctxt "Setup wizard"
+msgid "No roles"
+msgstr "Aucun rôle"
+
+msgctxt "Setup wizard"
+msgid "Notifications"
+msgstr "Notifications"
+
+msgctxt "Setup wizard"
+msgid "Observation window (min)"
+msgstr "Observation (min)"
+
+msgctxt "Setup wizard"
+msgid "Organize site documents into folders and choose who can read them."
+msgstr "Classez les documents du site dans des dossiers et choisissez qui peut les consulter."
+
+msgctxt "Setup wizard"
+msgid "Path configured in wp-config.php."
+msgstr "Chemin défini dans wp-config.php."
+
+msgctxt "Setup wizard"
+msgid "Permissions"
+msgstr "Droits"
+
+msgctxt "Setup wizard"
+msgid "Previous"
+msgstr "Précédent"
+
+msgctxt "Setup wizard"
+msgid "Private storage is unavailable. Check the path and permissions."
+msgstr "Le stockage privé est indisponible. Vérifiez le chemin et les permissions."
+
+msgctxt "Setup wizard"
+msgid "Progress"
+msgstr "Progression"
+
+msgctxt "Setup wizard"
+msgid "After repeated failed attempts from the same IP address, FileWarden temporarily blocks further attempts from that address. This protects documents, Send links and Receive deposits."
+msgstr "Si plusieurs tentatives d’accès échouent depuis la même adresse IP, FileWarden bloque temporairement les nouvelles tentatives depuis cette adresse. Cette protection couvre les documents, les liens Send et les dépôts Receive."
+
+msgctxt "Setup wizard"
+msgid "Protection"
+msgstr "Protection"
+
+msgctxt "Setup wizard"
+msgid "Protection against repeated attempts"
+msgstr "Protection contre les tentatives répétées"
+
+msgctxt "Setup wizard"
+msgid "Protection disabled"
+msgstr "Protection désactivée"
+
+msgctxt "Setup wizard"
+msgid "Publication"
+msgstr "Publication"
+
+msgctxt "Setup wizard"
+msgid "Display a library folder on a WordPress page. Visitors see the documents they can access."
+msgstr "Affichez un dossier de la bibliothèque sur une page WordPress. Chaque visiteur voit les documents auxquels il a accès."
+
+msgctxt "Setup wizard"
+msgid "Recommended"
+msgstr "Recommandé"
+
+msgctxt "Setup wizard"
+msgid "Recommended protection"
+msgstr "Recommandée"
+
+msgctxt "Setup wizard"
+msgid "Relaunch setup wizard"
+msgstr "Relancer l’assistant de configuration"
+
+msgctxt "Setup wizard"
+msgid "Return to summary"
+msgstr "Revenir au récapitulatif"
+
+msgctxt "Setup wizard"
+msgid "Review configuration"
+msgstr "Vérifier la configuration"
+
+msgctxt "Setup wizard"
+msgid "Review storage"
+msgstr "Examiner le stockage"
+
+msgctxt "Setup wizard"
+msgid "Send me a test email"
+msgstr "M’envoyer un e-mail de test"
+
+msgctxt "Setup wizard"
+msgid "Setup wizard"
+msgstr "Assistant de configuration"
+
+msgctxt "Setup wizard"
+msgid "Share a file or text using a temporary link. You can add a password and limit the number of visits."
+msgstr "Partagez un fichier ou un texte avec un lien temporaire. Vous pouvez ajouter un mot de passe et limiter le nombre d’accès."
+
+msgctxt "Setup wizard"
+msgid "Share a personal file or text"
+msgstr "Partager un fichier personnel ou du texte"
+
+msgctxt "Setup wizard"
+msgid "Share an accessible library document"
+msgstr "Partager un document accessible de la bibliothèque"
+
+msgctxt "Setup wizard"
+msgid "FileWarden WordPress"
+msgstr "FileWarden WordPress"
+
+msgctxt "Setup wizard"
+msgid "Step"
+msgstr "Étape"
+
+msgctxt "Setup wizard"
+msgid "Storage"
+msgstr "Stockage"
+
+msgctxt "Setup wizard"
+msgid "Storage configuration"
+msgstr "Configuration du stockage"
+
+msgctxt "Setup wizard"
+msgid "Summary"
+msgstr "Récapitulatif"
+
+msgctxt "Setup wizard"
+msgid "Test email submitted to WordPress"
+msgstr "E-mail transmis à WordPress"
+
+msgctxt "Setup wizard"
+msgid "Test recipient ·"
+msgstr "Destinataire du test ·"
+
+msgctxt "Setup wizard"
+msgid "The current folder must be accessible before changing locations."
+msgstr "Le dossier actuel doit être accessible avant de changer d’emplacement."
+
+msgctxt "Setup wizard"
+msgid "The operation could not be completed."
+msgstr "Opération impossible."
+
+msgctxt "Setup wizard"
+msgid "The path is fixed in wp-config.php."
+msgstr "Le chemin est imposé dans wp-config.php."
+
+msgctxt "Setup wizard"
+msgid "These choices control the menu for the whole site. You can change them later in Settings."
+msgstr "Ces choix déterminent les rubriques du menu pour tout le site. Vous pourrez les modifier dans les réglages."
+
+msgctxt "Setup wizard"
+msgid "This folder is unavailable."
+msgstr "Ce dossier est inaccessible."
+
+msgctxt "Setup wizard"
+msgid "Unencrypted storage"
+msgstr "Stockage en clair"
+
+msgctxt "Setup wizard"
+msgid "Unencrypted storage is enabled for new files in the private folder."
+msgstr "Stockage en clair activé pour les nouveaux fichiers du dossier privé."
+
+msgctxt "Setup wizard"
+msgid "Unknown action."
+msgstr "Action inconnue."
+
+msgctxt "Setup wizard"
+msgid "Verify path"
+msgstr "Vérifier le chemin"
+
+msgctxt "Setup wizard"
+msgid "Where would you like to store your documents?"
+msgstr "Où souhaitez-vous stocker vos documents ?"
+
+msgctxt "Setup wizard"
+msgid "Which events should trigger notifications?"
+msgstr "Quels événements notifier ?"
+
+msgctxt "Setup wizard"
+msgid "Which features should appear on this site?"
+msgstr "Quels usages pour ce site ?"
+
+msgctxt "Setup wizard"
+msgid "Which file types should be accepted?"
+msgstr "Quels formats accepter ?"
+
+msgctxt "Setup wizard"
+msgid "Who can use Send and Receive?"
+msgstr "Qui peut utiliser Send et Receive ?"
+
+msgctxt "Setup wizard"
+msgid "WordPress could not send the message."
+msgstr "WordPress n’a pas pu envoyer le message."
+
+msgctxt "Setup wizard"
+msgid "Your FileWarden settings have been saved for this site."
+msgstr "Vos réglages FileWarden sont enregistrés pour ce site."
+
+msgctxt "Setup wizard"
+msgid "FileWarden runs independently on your WordPress site. Your library, Send links and Receive deposits are hosted on this site."
+msgstr "FileWarden fonctionne de manière autonome sur votre site WordPress. Votre bibliothèque, vos partages Send et vos dépôts Receive sont hébergés sur ce site."
+
+msgctxt "Setup wizard"
+msgid "failures in"
+msgstr "échecs en"
+
+msgctxt "Setup wizard"
+msgid "file(s) remaining."
+msgstr "fichier(s) restant(s)."
+
+msgctxt "Setup wizard"
+msgid "min, access is blocked for"
+msgstr "min, le blocage dure"
+
+msgctxt "Setup wizard"
+msgid "of"
+msgstr "sur"
+
+msgctxt "Setup wizard"
+msgid "unencrypted file(s)."
+msgstr "fichier(s) en clair."
+
+msgctxt "Setup wizard"
+msgid "Some existing files still need encryption."
+msgstr "Des fichiers existants restent à chiffrer."
+
+msgctxt "Setup wizard"
+msgid "Choose the installation mode."
+msgstr "Choisir le mode d’installation."
+
+msgctxt "Setup wizard"
+msgid "Choose where to store files."
+msgstr "Choisir où conserver les fichiers."
+
+msgctxt "Setup wizard"
+msgid "Enable site features."
+msgstr "Activer les fonctions du site."
+
+msgctxt "Setup wizard"
+msgid "Assign permissions by role."
+msgstr "Attribuer les accès par rôle."
+
+msgctxt "Setup wizard"
+msgid "Choose accepted files."
+msgstr "Choisir les fichiers acceptés."
+
+msgctxt "Setup wizard"
+msgid "Limit repeated attempts."
+msgstr "Limiter les tentatives répétées."
+
+msgctxt "Setup wizard"
+msgid "Choose events to report."
+msgstr "Choisir les événements à signaler."
+
+msgctxt "Setup wizard"
+msgid "Review and apply your choices."
+msgstr "Vérifier et appliquer vos choix."
+
+msgctxt "Setup wizard"
+msgid "How would you like to receive notifications?"
+msgstr "Comment souhaitez-vous recevoir les notifications ?"
+
+msgctxt "Setup wizard"
+msgid "Email notifications"
+msgstr "Notifications par e-mail"
+
+msgctxt "Setup wizard"
+msgid "Receive an email when a selected event occurs."
+msgstr "Recevez un e-mail lorsque l’un des événements sélectionnés se produit."
+
+msgctxt "Setup wizard"
+msgid "Send selected events to an external service."
+msgstr "Transmettez automatiquement les événements sélectionnés à un service externe."
+
+msgctxt "Setup wizard"
+msgid "Events to report by email"
+msgstr "Événements à notifier par e-mail"
+
+msgctxt "Setup wizard"
+msgid "Events to send to the webhook"
+msgstr "Événements à transmettre au webhook"
+
+msgctxt "Setup wizard"
+msgid "Optional channel"
+msgstr "Facultatif"
+
+msgctxt "Setup wizard"
+msgid "Channel disabled"
+msgstr "Désactivé"
+
+msgctxt "Setup wizard"
+msgid "No events selected"
+msgstr "Aucun événement sélectionné"
+
+msgctxt "Setup wizard"
+msgid "Completed step"
+msgstr "Étape terminée"

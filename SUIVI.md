@@ -1,3 +1,15 @@
+# RC5 — préproduction locale
+
+Assistant, lot visuel 4 : fermeture et confirmation du stockage en clair, chevrons de Publication et bouton de relance avec flèche circulaire dans les réglages.
+
+Assistant, lot visuel 3 : parcours vertical guidé, largeur plafonnée, canaux distincts, pictogrammes du récapitulatif et confirmation bleu ardoise.
+
+Assistant, lot visuel 2 : présentation compacte sur ordinateur, nom FileWarden WordPress et pastilles liées à la sélection.
+
+Assistant, lot visuel 1 : en-tête officiel, navigation dans les dossiers, vérification conditionnelle du chemin, descriptifs, pastilles et action de test e-mail.
+
+Assistant à huit étapes, relance depuis Stockage et sécurité, chiffrement par défaut et conversion vérifiée des fichiers RC4. [Notes RC5](docs/releases/v1.0.0-rc.5.md).
+
 # FileWarden â€” Ã©tat courant
 
 2 dÃ©cembre 2026. RC3 destinÃ©e Ã  la prÃ©production. Publication de la prÃ©version et du tag autorisÃ©e par le mainteneur. Voir [les changements RC3](docs/releases/v1.0.0-rc.3.md).

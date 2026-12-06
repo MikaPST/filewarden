@@ -32,7 +32,7 @@ Protéger ensemble la base et le stockage chiffré dans les sauvegardes du site.
 
 Une installation qui définit déjà `FILEWARDEN_STORAGE_DIR` conserve son mode. Exemple de configuration serveur : un stockage dans `/home/compte/filewarden-private`, hors de toutes les racines Web, avec propriétaire adapté au processus PHP et permissions restrictives (répertoire 0700, fichiers 0600, ou ACL équivalentes).
 
-`FILEWARDEN_STORAGE_VERIFIED` relève de l’administration serveur et ne remplace pas une vérification réelle. Ne pas activer un simple contournement pour faire disparaître un blocage. L’emplacement hors du Web ne fournit pas automatiquement un chiffrement au repos : le backend historique conserve son format. Ne pas changer ces constantes sur une bibliothèque existante sans migration conçue et validée.
+`FILEWARDEN_STORAGE_VERIFIED` relève de l’administration serveur et ne remplace pas une vérification réelle. Ne pas activer un simple contournement pour faire disparaître un blocage. Le dossier privé personnalisé est chiffré par défaut avec Sodium. Les fichiers RC4 en clair restent lisibles et peuvent être convertis depuis « Examiner le stockage ». Seule une double confirmation de l’administrateur autorise les nouvelles écritures en clair dans ce dossier. Ne pas changer ces constantes sur une bibliothèque existante sans migration conçue et validée.
 
 ## Premier dossier et publication
 

@@ -20,6 +20,19 @@ final class ManagedStorage {
 	 * @var bool
 	 */
 	private $verified = false;
+	/** Optional validator for storage outside the web root.
+	 *
+	 * @var StorageService|null
+	 */
+	private $private_root;
+
+	/** Reuse the encryption format in a verified custom directory.
+	 *
+	 * @param StorageService|null $private_root Custom directory validator.
+	 */
+	public function __construct( ?StorageService $private_root = null ) {
+		$this->private_root = $private_root;
+	}
 
 	/**
 	 * Verify direct access against a public control and a protected witness.
@@ -31,6 +44,9 @@ final class ManagedStorage {
 		$directory = WP_CONTENT_DIR . '/' . self::DIRECTORY;
 		if ( ! function_exists( 'sodium_crypto_secretstream_xchacha20poly1305_init_push' ) ) {
 			throw new \RuntimeException( esc_html__( 'Enable the PHP Sodium extension for this site, then reload this page.', 'filewarden' ) );
+		}
+		if ( $this->private_root ) {
+			return $this->private_root->root();
 		}
 		if ( is_link( $directory ) ) {
 			throw new \RuntimeException( esc_html__( 'The FileWarden storage directory is a symbolic link. Use a regular directory.', 'filewarden' ) );

@@ -52,3 +52,7 @@ Le droit supplémentaire de partager un document de la bibliothèque est désact
 Le droit Receive peut être délégué seul. Le gestionnaire accède aux dépôts dont il est propriétaire. Un administrateur gère tous les dépôts, y compris les anciens sans propriétaire. Le retrait du droit désactive les liens de dépôt de ce compte. Le transfert requiert le droit d’ajouter des fichiers dans la destination, avec contrôle des droits du dossier.
 
 Receive reste réservé par défaut aux administrateurs et conserve les délégations existantes. Les notifications utilisent l’adresse du créateur, sauf remplacement explicite au niveau du dépôt.
+
+## Assistant de configuration
+
+Seul l’administrateur WordPress disposant du droit de gérer les réglages FileWarden peut parcourir le serveur, créer un dossier, appliquer la configuration du site ou convertir le stockage. Les droits individuels restent gérés dans « Rôles et accès ».

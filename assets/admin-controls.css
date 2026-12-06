@@ -381,9 +381,9 @@
 .fw-workspace .fw-arrival-date{white-space:nowrap;font-size:12px}
 .fw-workspace .fw-arrival-date small{display:block;color:var(--fw-muted);margin-top:4px;font-size:11px}
 .wp-core-ui .fw-library-dialog .button.fw-dialog-close,.wp-core-ui .fw-action-dialog .fw-inspector .fw-close{width:34px;height:34px;min-height:34px;max-height:34px;padding:0;margin:0;aspect-ratio:1;display:grid;place-items:center;line-height:1;box-sizing:border-box}
-.wp-core-ui .filewarden-admin .button.fw-modal-close{border:0;border-radius:8px;background:transparent;color:var(--fw-brand-navy);font-size:22px;font-weight:400;line-height:1;text-decoration:none;box-shadow:none}
-.wp-core-ui .filewarden-admin .button.fw-modal-close:hover,.wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible{border:0;background:var(--fw-control-hover);color:var(--fw-brand-navy);box-shadow:none}
-.wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible{outline:1px solid var(--fw-brand-slate);outline-offset:2px}
+.wp-core-ui .filewarden-admin .button.fw-modal-close,#fwsetup .storage-confirm .button.fw-modal-close{border:0;border-radius:8px;background:transparent;color:var(--fw-brand-navy,#1c2942);font-size:22px;font-weight:400;line-height:1;text-decoration:none;box-shadow:none}
+.wp-core-ui .filewarden-admin .button.fw-modal-close:hover,.wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible,#fwsetup .storage-confirm .button.fw-modal-close:hover,#fwsetup .storage-confirm .button.fw-modal-close:focus-visible{border:0;background:var(--fw-control-hover);color:var(--fw-brand-navy);box-shadow:none}
+.wp-core-ui .filewarden-admin .button.fw-modal-close:focus-visible,#fwsetup .storage-confirm .button.fw-modal-close:focus-visible{outline:1px solid var(--fw-brand-slate);outline-offset:2px}
 .filewarden-admin.fw-library-dialog :is(input,button):focus-visible{outline:1px solid var(--fw-brand-slate);outline-offset:2px;box-shadow:none}
 .fw-workspace .fw-appearance-presets{grid-template-columns:repeat(auto-fit,minmax(120px,150px))}
 .fw-workspace .fw-backup [data-backup-custom-options]>fieldset{border:0;padding:12px 0 0;margin:12px 0 0;border-top:1px solid var(--fw-line)}

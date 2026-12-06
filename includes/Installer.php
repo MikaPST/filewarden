@@ -37,6 +37,9 @@ final class Installer {
 		}
 		if ( get_option( WordPressTables::CHECKPOINT ) ) {
 			return; }
+		if ( false === get_option( 'filewarden_schema', false ) ) {
+			add_option( 'filewarden_first_setup', '1', '', false );
+		}
 		// An interrupted engine repair must remain accessible after reactivation, without schema writes.
 		if ( ! get_option( BackupJobs::BARRIER ) && ! get_option( DatabaseUpgrade::CHECKPOINT ) && ! get_option( WordPressTables::CHECKPOINT ) ) {
 			self::migrate(); }

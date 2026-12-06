@@ -23,7 +23,7 @@ Upload 50 Mo par défaut, borné par PHP et la configuration ; corbeille 30 jour
 
 Sauvegarde : 10 000 lignes par table, manifeste 4 Mio, 256 Mio par document, tâche d’une heure et limite d’envoi PHP pour l’import. Ces limites ne prouvent pas des performances à ces volumes. La restauration de bibliothèque exige une destination vide, corbeille comprise ; configuration seule possible sur destination existante. Sans reprise des droits, le contenu est privé et réservé à l’administration. Aucun compte ni privilège WordPress source n’est créé.
 
-Le chiffrement au repos concerne le mode géré ; le backend avancé hors racine conserve son format. Les paquets portables sont chiffrés dans les deux modes. Les prérequis de protection de l’hébergement et de capacité restent à valider. Une médiathèque source ou un logo public ne devient pas privé par la copie FileWarden.
+Le dossier privé personnalisé est chiffré par défaut avec Sodium. Les fichiers RC4 en clair restent lisibles et peuvent être convertis depuis « Examiner le stockage ». Seule une double confirmation de l’administrateur autorise les nouvelles écritures en clair dans ce dossier. Les paquets portables sont chiffrés dans les deux modes. Les prérequis de protection de l’hébergement et de capacité restent à valider. Une médiathèque source ou un logo public ne devient pas privé par la copie FileWarden.
 
 ## Différé, non annoncé comme disponible
 

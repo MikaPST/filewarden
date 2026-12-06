@@ -26,7 +26,7 @@ Les mutations utilisent les verrous prévus, une revue de destination/sélection
 
 AuditHistory utilise des prédicats fixes et des valeurs préparées identiques pour lecture, revue et purge. Les codes CSV Action/Statut viennent du catalogue fixe ; les inconnus/casses et acteurs importés gardent leur distinction. Les dates vides passent par NULLIF pour MySQL strict. BackupManifest sélectionne des colonnes explicites compatibles avec le schéma et des périmètres actifs/corbeille paramétrés.
 
-Le chiffrement des sauvegardes et les transactions SQL ne rendent pas les fichiers et la base atomiques par magie : le protocole utilise un staging, des checkpoints et un marqueur d’activation pour reprendre ou préserver l’état incertain. Le mode avancé hors racine conserve son backend historique, sans migration silencieuse vers le mode géré.
+Le chiffrement des sauvegardes et les transactions SQL ne rendent pas les fichiers et la base atomiques par magie : le protocole utilise un staging, des checkpoints et un marqueur d’activation pour reprendre ou préserver l’état incertain. Le dossier personnalisé hors racine utilise le même format chiffré que le stockage géré. Le lecteur distingue les objets historiques en clair des objets chiffrés. La conversion conserve les identifiants, authentifie les octets et compare leur empreinte avant de retirer la copie en clair.
 
 Le JS améliore les formulaires et interfaces existants ; le serveur reste autoritaire. Les routes REST utilisent `filewarden/v1` et les contenus passent par des routes protégées. Les fenêtres et cadres ne transmettent pas les documents à un service de visualisation externe.
 

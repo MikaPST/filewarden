@@ -10,7 +10,7 @@ namespace FileWarden;
 /**
  * StorageService implementation.
  */
-final class StorageService {
+class StorageService {
 	/**
 	 * Service state.
 	 *
@@ -238,6 +238,18 @@ final class StorageService {
 		if ( ! $input ) {
 			throw new \RuntimeException( 'File unavailable.' );
 		}
+		$this->visit_stream( $id, $size, $input, $consume );
+	}
+
+	/** Consume an opened object stream and close it even on authentication failure.
+	 *
+	 * @param string   $id Stored object identifier.
+	 * @param int      $size Expected plaintext length.
+	 * @param resource $input Open private object.
+	 * @param callable $consume Chunk consumer.
+	 * @throws \RuntimeException On integrity failure.
+	 */
+	public function visit_stream( $id, $size, $input, callable $consume ) {
 		try {
 			if ( $this->managed ) {
 				$key   = $this->managed->key( $id );
@@ -250,7 +262,7 @@ final class StorageService {
 				$bytes  = BackupArchive::read( $input, $length + ( $this->managed ? 17 : 0 ) );
 				if ( $this->managed ) {
 					$plain = sodium_crypto_secretstream_xchacha20poly1305_pull( $state, $bytes );
-					$tag   = $remaining === $length ? SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL : SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
+					$tag   = $remaining === $length ? SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL : 0;
 					if ( false === $plain || $plain[1] !== $tag ) {
 						throw new \RuntimeException( 'File integrity check failed.' );
 					}

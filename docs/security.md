@@ -8,7 +8,7 @@ Si le stockage, l’intégrité ou l’autorisation ne peuvent pas être établi
 
 Une copie des fichiers chiffrés seule n’est pas suffisante pour restaurer le mode géré : la clé d’origine et la base sont indispensables à une sauvegarde du site cohérente. L’accès simultané à la clé et aux fichiers permet leur déchiffrement. Un compte administrateur ou serveur compromis dépasse les garanties d’une simple restriction documentaire.
 
-Un stockage explicitement hors racine Web conserve son format historique ; l’absence d’URL publique n’est pas un chiffrement au repos. Les fichiers et répertoires temporaires doivent être privés et disposer de capacités suffisantes. Les réponses privées sont sans cache public, les noms/chemins physiques et les clés ne sont pas des métadonnées à exposer.
+Le dossier privé personnalisé est chiffré par défaut avec Sodium. Les fichiers RC4 en clair restent lisibles et peuvent être convertis depuis « Examiner le stockage ». Seule une double confirmation de l’administrateur autorise les nouvelles écritures en clair dans ce dossier. Les fichiers et répertoires temporaires doivent être privés et disposer de capacités suffisantes. Les réponses privées sont sans cache public, les noms/chemins physiques et les clés ne sont pas des métadonnées à exposer.
 
 ## Imports et contenus actifs
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FileWarden
  * Description: Private document management for WordPress (release candidate).
- * Version: 1.0.0-rc.4
+ * Version: 1.0.0-rc.5
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Author: Michaël PASTOR
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FILEWARDEN_VERSION', '1.0.0-rc.4' );
+define( 'FILEWARDEN_VERSION', '1.0.0-rc.5' );
 define( 'FILEWARDEN_PATH', plugin_dir_path( __FILE__ ) );
 
 spl_autoload_register(

@@ -4369,3 +4369,623 @@ msgstr ""
 
 msgid "Folder restrictions"
 msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Access denied."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Additional formats allowed"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Additional formats are enabled. Files may contain scripts or macros."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Advanced options"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "After"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "All feature menus hidden"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Allow additional file types"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Allow additional formats"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Allow more file types?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Allow unencrypted storage?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Anyone with access to the folder or its backup will be able to read new files."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Anyone with storage access will be able to read the files and their backups."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Apply configuration"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Apply unencrypted storage?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Block duration (min)"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Blocking threshold"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Browse server"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Accepted file extensions"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Cancel"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Check the folder configuration in wp-config.php."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Check the temporary blocking parameters."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose a folder outside the web root. Your host may restrict the available locations."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose a location outside the web root."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose a new, empty folder dedicated to FileWarden."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose a readable and writable private folder outside the web roots."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose how this WordPress site will manage your documents."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose this folder"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Invite someone to send files through a private deposit link. Choose its capacity and the number of files accepted."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Configuration applied"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Configuration cannot be applied at this time."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Configure a webhook"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Confirm and apply"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Confirm the unencrypted storage choice."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Confirm unencrypted storage"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Connect this site to a remote FileWarden server for centralized document management."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Conversion preserves links and verifies each file before removing its unencrypted copy."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Could not complete the operation. Check the path, server permissions and settings."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Could not create the folder. It already exists or FileWarden does not have permission to create it here."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Create and manage own Receive deposits"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Create folder"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Current storage contains files. Use backup and restore to change locations."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Currently unavailable"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Custom private folder"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Customize parameters"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Default"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Default file type restrictions"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Destination URL (HTTPS)"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Disable encryption for new files"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Edit"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Email"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Enable email notifications"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Enable temporary IP blocking"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Encrypt remaining files"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Encryption enabled"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Encryption is enabled by default in both locations."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Enter a valid folder name."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Enter a valid public HTTPS URL."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Example"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Exit"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Exit and resume later"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Exit setup wizard"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Features"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "File formats"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden prepares and protects the folder. Recommended for shared hosting."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden setup"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden test"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Files containing macros or active content can put recipients at risk."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Folder name"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Folder path"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Folder verified"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "How would you like to use FileWarden?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Individual exceptions can be configured under Roles and access."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Installation"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Library"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Managed by FileWarden"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "My hosting space"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "New documents will be readable on disk. A warning will remain visible in Settings."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "New files received"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "New folder"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Next"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "No custom folder is configured."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "No roles"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Notifications"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Observation window (min)"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Organize site documents into folders and choose who can read them."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Path configured in wp-config.php."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Permissions"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Previous"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Private storage is unavailable. Check the path and permissions."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Progress"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "After repeated failed attempts from the same IP address, FileWarden temporarily blocks further attempts from that address. This protects documents, Send links and Receive deposits."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Protection"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Protection against repeated attempts"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Protection disabled"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Publication"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Display a library folder on a WordPress page. Visitors see the documents they can access."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Recommended"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Recommended protection"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Relaunch setup wizard"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Return to summary"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Review configuration"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Review storage"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Send me a test email"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Setup wizard"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Share a file or text using a temporary link. You can add a password and limit the number of visits."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Share a personal file or text"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Share an accessible library document"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden WordPress"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Step"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Storage"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Storage configuration"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Summary"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Test email submitted to WordPress"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Test recipient ·"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The current folder must be accessible before changing locations."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The operation could not be completed."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The path is fixed in wp-config.php."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "These choices control the menu for the whole site. You can change them later in Settings."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "This folder is unavailable."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Unencrypted storage"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Unencrypted storage is enabled for new files in the private folder."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Unknown action."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Verify path"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Where would you like to store your documents?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Which events should trigger notifications?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Which features should appear on this site?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Which file types should be accepted?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Who can use Send and Receive?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "WordPress could not send the message."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Your FileWarden settings have been saved for this site."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden runs independently on your WordPress site. Your library, Send links and Receive deposits are hosted on this site."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "failures in"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "file(s) remaining."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "min, access is blocked for"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "of"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "unencrypted file(s)."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Some existing files still need encryption."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose the installation mode."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose where to store files."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Enable site features."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Assign permissions by role."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose accepted files."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Limit repeated attempts."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose events to report."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Review and apply your choices."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "How would you like to receive notifications?"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Email notifications"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Receive an email when a selected event occurs."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Send selected events to an external service."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Events to report by email"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Events to send to the webhook"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Optional channel"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Channel disabled"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "No events selected"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Completed step"
+msgstr ""

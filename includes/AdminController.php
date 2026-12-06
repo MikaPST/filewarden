@@ -41,6 +41,9 @@ final class AdminController {
 	 * @return mixed Operation result.
 	 */
 	public function menu() {
+		$visible      = get_option( 'filewarden_visible_features', SetupWizard::FEATURES );
+		$library_menu = in_array( 'library', $visible, true ) && ( Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) );
+		$send_menu    = in_array( 'send', $visible, true ) && Delegations::allows( 'send' );
 		add_menu_page( 'FileWarden', 'FileWarden', 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ), 'none' );
 		add_action( 'admin_head', array( AdminBrand::class, 'menu_style' ) );
 		add_submenu_page( 'filewarden', __( 'Library', 'filewarden' ), __( 'Library', 'filewarden' ), 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ) );
@@ -48,7 +51,7 @@ final class AdminController {
 			add_submenu_page( 'filewarden', 'Send', 'Send', 'filewarden_manage_settings', 'filewarden-send', fn() => Send::page( $this->service ) );
 			add_submenu_page( 'filewarden', 'Receive', 'Receive', 'filewarden_manage_settings', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ) );
 		} elseif ( Delegations::allows( 'send' ) ) {
-			if ( current_user_can( 'filewarden_manage_settings' ) || Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) ) {
+			if ( current_user_can( 'filewarden_manage_settings' ) || $library_menu ) {
 				$parent = current_user_can( 'filewarden_manage_settings' ) ? 'filewarden' : 'filewarden-library';
 				add_submenu_page( $parent, 'Send', 'Send', 'read', 'filewarden-send', fn() => Send::page( $this->service ) );
 			} else {
@@ -56,8 +59,8 @@ final class AdminController {
 			}
 		}
 		if ( ! Delegations::admin() && Delegations::allows( 'receive' ) ) {
-			$parent = current_user_can( 'filewarden_manage_settings' ) ? 'filewarden' : ( Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) ? 'filewarden-library' : 'filewarden-send' );
-			if ( 'filewarden-send' === $parent && ! Delegations::allows( 'send' ) ) {
+			$parent = current_user_can( 'filewarden_manage_settings' ) ? 'filewarden' : ( $library_menu ? 'filewarden-library' : 'filewarden-send' );
+			if ( 'filewarden-send' === $parent && ! $send_menu ) {
 				add_menu_page( 'FileWarden Receive', 'FileWarden Receive', 'read', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ), plugins_url( 'assets/icons/inbox.svg', FILEWARDEN_PATH . 'filewarden.php' ) );
 			} else {
 				add_submenu_page( $parent, 'Receive', 'Receive', 'read', 'filewarden-receive', fn() => ReceiveConsole::page( $this->service ) );

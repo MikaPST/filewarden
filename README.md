@@ -62,7 +62,7 @@ Les liens logiques des documents sont conservés lors d’un déplacement ou d�
 - **Mutations et audit coordonnés.** Transactions et points de sauvegarde SQL protègent l’annulation des modifications lorsque le journal obligatoire échoue. Les réglages exigent aussi la table options en InnoDB.
 - **Sauvegardes authentifiées.** Argon2id et Sodium secretstream, validation du paquet avant activation, sans export des comptes/mots de passe WordPress ni de la clé du stockage source.
 
-Le mode avancé configuré explicitement hors racine Web conserve son format historique ; être hors du Web ne signifie pas que les octets sont chiffrés au repos. Les sauvegardes portables sont chiffrées dans les deux modes.
+Le dossier privé personnalisé est chiffré par défaut avec Sodium. Les fichiers RC4 en clair restent lisibles et peuvent être convertis depuis « Examiner le stockage ». Seule une double confirmation de l’administrateur autorise les nouvelles écritures en clair dans ce dossier. Les sauvegardes portables sont chiffrées dans les deux modes.
 
 Un utilisateur autorisé peut récupérer les octets d’un fichier : l’aperçu n’est pas un DRM. Une source déjà publique dans la médiathèque ne devient pas privée parce qu’une copie a été importée. Les logos publics et les descriptions privées ont des périmètres distincts. [Modèle de sécurité et limites](docs/security.md) · [Règles d’accès](docs/permissions.md).
 

@@ -47,7 +47,7 @@ Logical links survive rename and move. Copies receive independent identities and
 
 Access checks run on the server for content, metadata and mutations. A public file policy never bypasses a restricted ancestor. Global reading and modification capabilities are separate.
 
-Managed storage uses Sodium authenticated encryption, a key kept separately from document files, and verified anonymous HTTPS denial. An explicitly configured outside-webroot backend keeps its existing format: being outside the web root does not itself encrypt stored bytes. Portable backups are encrypted in both modes using Argon2id and Sodium secretstream.
+Managed storage uses Sodium authenticated encryption, a key kept separately from document files, and verified anonymous HTTPS denial. Custom storage outside the web root encrypts new files by default. Existing plaintext files can be reviewed and converted in Settings. Portable backups are encrypted in both modes using Argon2id and Sodium secretstream.
 
 Imports check extension, MIME, size, provenance and content. ZIP/Office inspections are bounded; macros and active content remain restricted. Validated static SVG and structurally bounded WDP images are permitted only inside Office media paths. Transactional mutations coordinate required audit writes; settings require a transactional WordPress options table. No automatic table conversion is performed.
 

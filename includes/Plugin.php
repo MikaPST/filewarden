@@ -55,12 +55,12 @@ final class Plugin {
 		if ( defined( 'FILEWARDEN_PUBLIC_ROOTS' ) && is_array( FILEWARDEN_PUBLIC_ROOTS ) ) {
 			$roots = array_merge( $roots, FILEWARDEN_PUBLIC_ROOTS );
 		}
-		$storage = new StorageService(
-			defined( 'FILEWARDEN_STORAGE_DIR' ) ? FILEWARDEN_STORAGE_DIR : '',
-			array_unique( $roots ),
-			defined( 'FILEWARDEN_STORAGE_VERIFIED' ) && true === FILEWARDEN_STORAGE_VERIFIED,
-			defined( 'FILEWARDEN_STORAGE_DIR' ) ? null : new ManagedStorage()
-		);
+		$roots    = array_unique( $roots );
+		$path     = defined( 'FILEWARDEN_STORAGE_DIR' ) ? FILEWARDEN_STORAGE_DIR : get_option( 'filewarden_private_path', '' );
+		$verified = defined( 'FILEWARDEN_STORAGE_DIR' ) ? defined( 'FILEWARDEN_STORAGE_VERIFIED' ) && true === FILEWARDEN_STORAGE_VERIFIED : true;
+		$custom   = defined( 'FILEWARDEN_STORAGE_DIR' ) || '' !== $path;
+		$storage  = $custom ? new PrivateStorage( $path, $roots, $verified ) : new StorageService( '', $roots, false, new ManagedStorage() );
+		SetupWizard::register( $roots, $storage );
 		$audit   = new AuditService();
 		$service = new DocumentService( $repository, $permissions, $storage, $audit );
 		$rest    = new RestController( $service );

@@ -31,6 +31,8 @@ foreach ( glob( $root . '/assets/icons/*.svg' ) as $file ) {
 $files[] = 'assets/icons/' . basename( $file );
 }
 $files[] = 'assets/icons/LICENSE-lucide.txt';
+$files[] = 'assets/setup.js';
+$files[] = 'assets/setup.css';
 $files[] = 'assets/send.js';
 $files[] = 'assets/receive.js';
 $files[] = 'assets/recipient.js';
@@ -49,7 +51,10 @@ foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/GOVERNANCE.md', 'docs/C
     $files[] = $guide;
 }
 $files[] = 'docs/releases/v' . $version . '.md';
-if ( '1.0.0-rc.4' === $version ) {
+if ( '1.0.0-rc.5' === $version ) {
+	$files[] = 'docs/releases/v1.0.0-rc.4.md';
+}
+if ( in_array( $version, array( '1.0.0-rc.5', '1.0.0-rc.4' ), true ) ) {
 	$files[] = 'docs/releases/v1.0.0-rc.3.md';
 }
 if ( '1.0.0-rc.2' !== $version ) {

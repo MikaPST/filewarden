@@ -3,7 +3,7 @@ Contributors: mikapst
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.1
-Stable tag: 1.0.0-rc.4
+Stable tag: 1.0.0-rc.5
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,8 +12,9 @@ Private document management, inherited access rules and encrypted library migrat
 
 == Description ==
 
-FileWarden provides a private document library and shortcode folder publication for single-site WordPress. This 1.0.0-rc.4 Release Candidate is a prerelease for preproduction acceptance, not a stable release or a WordPress.org submission. The Stable tag field identifies this package for validation; directory submission is a separate step.
+FileWarden provides a private document library and shortcode folder publication for single-site WordPress. This 1.0.0-rc.5 Release Candidate is a prerelease for preproduction acceptance, not a stable release or a WordPress.org submission. The Stable tag field identifies this package for validation; directory submission is a separate step.
 
+* First-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
 * Document details, optional private descriptions (400 characters), exact-content duplicate review and independent copies.
 * File and ancestor access rules applied together; public file rules never override a restricted folder. Administrator global reading does not grant modification rights.
@@ -37,7 +38,7 @@ PHP 8.2+, Fileinfo and a single-site WordPress 6.8+ installation are required. P
 == Frequently Asked Questions ==
 
 = Are all storage modes encrypted at rest? =
-Managed storage encrypts documents and requires verified anonymous HTTPS denial. The advanced outside-webroot backend preserves its own storage format and does not automatically provide the same at-rest encryption. Portable backup packages are encrypted in both modes. A public Media Library source remains public after FileWarden imports a private copy.
+Managed storage encrypts documents and requires verified anonymous HTTPS denial. Custom storage outside the web root encrypts new files by default. Existing unencrypted files can be reviewed and converted in Settings. Portable backup packages are encrypted in both modes. A public Media Library source remains public after FileWarden imports a private copy.
 
 = Can preview prevent saving a document? =
 No. Viewing and downloading share the read permission. Preview is not DRM.
