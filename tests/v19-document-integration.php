@@ -1,7 +1,7 @@
 <?php
 /** Real WordPress/database/storage acceptance on explicitly disposable fixtures only. */
 require __DIR__.'/acceptance-path.php';
-use FileWarden\{Repository,PermissionService,StorageService,DocumentService,AuditService,DocumentDescription,ContentDuplicates,DuplicateContent,LibraryQuery,BackupManifest,BackupService,BackupJobs,BackupRestore,BackupComponents,Installer};
+use FileWarden\{Repository,PermissionService,PrivateStorage,DocumentService,AuditService,DocumentDescription,ContentDuplicates,DuplicateContent,LibraryQuery,BackupManifest,BackupService,BackupJobs,BackupRestore,BackupComponents,Installer};
 function fwd_assert($v,$why){if(!$v)throw new RuntimeException($why);}
 function fwd_refuse($fn,$why){try{$fn();}catch(Throwable $e){return $e;}throw new RuntimeException($why);}
 global $wpdb;wp_set_current_user(1);$root=dirname(__DIR__);$evidence=fw_acceptance_path('document-result.json');$stage=getenv('FW_DOCUMENT_STAGE');
@@ -11,7 +11,7 @@ if($stage==='before'){
  file_put_contents($root.'/.tools/v19-dev/document-migration-before.json',wp_json_encode($data));WP_CLI::success('Schema8 original rows captured privately.');return;
 }
 fwd_assert(get_option('filewarden_schema')==='9','Schema9 not installed');
-$repo=new Repository();$storage=new StorageService(FILEWARDEN_STORAGE_DIR,[ABSPATH],true);$service=new DocumentService($repo,new PermissionService([$repo,'folder']),$storage,new AuditService());
+$repo=new Repository();$storage=new PrivateStorage(FILEWARDEN_STORAGE_DIR,[ABSPATH],true);$service=new DocumentService($repo,new PermissionService([$repo,'folder']),$storage,new AuditService());
 if($stage==='restore'){
  $oldArchive=$root.'/.tools/v19-dev/v19-full.fwbackup';
  if(is_file($oldArchive)){

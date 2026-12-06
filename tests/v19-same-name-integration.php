@@ -1,10 +1,10 @@
 <?php
 /** Original-name collisions on explicitly disposable storage and database only. */
 require __DIR__.'/acceptance-path.php';
-use FileWarden\{Repository,PermissionService,StorageService,DocumentService,AuditService,DuplicateContent,ImportNames};
+use FileWarden\{Repository,PermissionService,PrivateStorage,DocumentService,AuditService,DuplicateContent,ImportNames};
 function fwsn_assert($v,$why){if(!$v)throw new RuntimeException($why);}
 function fwsn_refuse($fn,$why){try{$fn();}catch(Throwable $e){return$e;}throw new RuntimeException($why);}
-global$wpdb;wp_set_current_user(1);$repo=new Repository();$storage=new StorageService(FILEWARDEN_STORAGE_DIR,[ABSPATH],true);$service=new DocumentService($repo,new PermissionService([$repo,'folder']),$storage,new AuditService());
+global$wpdb;wp_set_current_user(1);$repo=new Repository();$storage=new PrivateStorage(FILEWARDEN_STORAGE_DIR,[ABSPATH],true);$service=new DocumentService($repo,new PermissionService([$repo,'folder']),$storage,new AuditService());
 if(getenv('FW_SAME_NAME_VERIFY')==='1'){
  $path=fw_acceptance_path('same-name-fixture.json');$fixture=json_decode(file_get_contents($path),true);$original=$repo->document($fixture['original']);fwsn_assert($original===$fixture['baseline'],'Browser actions changed original metadata');$seen=[];$copies=0;
  foreach($repo->documents((int)$fixture['folder'])as$row){fwsn_assert(!isset($seen[$row['name']]),'An existing filename was reused');$seen[$row['name']]=true;if(str_starts_with($row['name'],pathinfo($fixture['name'],PATHINFO_FILENAME))){$stream=$storage->open($row['storage_key'],(int)$row['size']);fwsn_assert(hash('sha256',stream_get_contents($stream))===$original['sha256'],'Original or copy bytes changed');fclose($stream);++$copies;}}
