@@ -3,16 +3,16 @@ Contributors: mikapst
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.1
-Stable tag: 1.0.0-rc.5
+Stable tag: 1.0.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Private document management, inherited access rules and encrypted library migration. Release candidate for preproduction testing.
+Private document management, inherited access rules and encrypted library migration.
 
 == Description ==
 
-FileWarden provides a private document library and shortcode folder publication for single-site WordPress. This 1.0.0-rc.5 Release Candidate is a prerelease for preproduction acceptance, not a stable release or a WordPress.org submission. The Stable tag field identifies this package for validation; directory submission is a separate step.
+FileWarden provides a private document library and shortcode folder publication for single-site WordPress. Version 1.0.0 is the first stable GitHub release.
 
 * First-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
@@ -54,6 +54,9 @@ Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewar
 
 == Changelog ==
 
+= 1.0.0 =
+* First stable release based on RC5, with guided setup and encryption by default in custom private storage.
+
 = 1.0.0-rc.4 =
 * Receive document transfer and deletion controls, clearer receipts and consistent management dialogs.
 
@@ -72,6 +75,9 @@ Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewar
 * First public Alpha of the document library, publication, audit and encrypted migration features.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+Back up the WordPress database and storage together. Existing RC5 settings and stored documents are retained.
 
 = 1.0.0-rc.2 =
 Preproduction candidate. Preserve storage and keys, back up independently and follow the included validation checklist. No document deletion on deactivation or uninstall.

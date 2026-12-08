@@ -10,8 +10,8 @@
   <img src="https://img.shields.io/badge/WordPress-6.8%2B-21759b" alt="WordPress 6.8 minimum" />
 </p>
 
-<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/v1.0.0-rc.3/README.en.md">English</a><br />
-<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.3">Télécharger la RC3</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
+<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/v1.0.0/README.en.md">English</a><br />
+<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Télécharger la version stable</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
 
 ## Le projet
 
@@ -19,7 +19,7 @@ FileWarden permet d’organiser une bibliothèque de documents dans WordPress et
 
 Le projet est **gratuit, open source et sous GPL-2.0-or-later**. Il fonctionne sur une installation WordPress monosite et utilise un stockage local privé ; les aperçus ne sont pas envoyés à un service de visualisation tiers.
 
-**Candidate en recette : 1.0.0-rc.3.** Cette version ajoute Send, Receive, les délégations par rôle et par utilisateur, ainsi que deux corrections de navigation. [Notes de la RC3](docs/releases/v1.0.0-rc.3.md). Cette préversion est destinée à la recette en préproduction. Le passage à la première stable dépend de la [liste de validation](docs/checklist-stable.md). Un numéro RC, des tests automatisés ou une publication GitHub ne constituent pas une certification de sécurité.
+**Version stable 1.0.0.** Cette première version stable reprend la RC5 validée en préproduction. [Notes de version](docs/releases/v1.0.0.md).
 
 ## En images
 
@@ -82,7 +82,7 @@ Imagick n’est pas nécessaire. Les exigences complètes et les causes de bloca
 ## Installation en quelques étapes
 
 1. Préparer un site de préproduction et une sauvegarde indépendante de sa base, de son stockage et de sa configuration.
-2. Télécharger **le ZIP installable joint à la release** depuis [GitHub Releases](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0-rc.3). Les archives automatiques *Source code* ne remplacent pas ce paquet préparé.
+2. Télécharger **le ZIP installable joint à la release** depuis [GitHub Releases](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0). Les archives automatiques *Source code* ne remplacent pas ce paquet préparé.
 3. Dans WordPress : **Extensions → Ajouter → Téléverser une extension**, puis activer FileWarden.
 4. Ouvrir **Réglages → Diagnostic** et vérifier les prérequis ainsi que le stockage.
 5. Créer un dossier, importer un document synthétique et tester l’accès avec un compte autorisé puis un visiteur ou un compte non autorisé.

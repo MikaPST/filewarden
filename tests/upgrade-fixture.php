@@ -6,7 +6,9 @@ if ( ! $upgrade_file ) { throw new RuntimeException( 'Explicit upgrade fixture p
 wp_set_current_user( 1 );
 $repo = new FileWarden\Repository();
 $permissions = new FileWarden\PermissionService( array( $repo, 'folder' ) );
-$storage = new FileWarden\StorageService( FILEWARDEN_STORAGE_DIR, array( ABSPATH ), true );
+$storage = class_exists( FileWarden\PrivateStorage::class )
+    ? new FileWarden\PrivateStorage( FILEWARDEN_STORAGE_DIR, array( ABSPATH ), true )
+    : new FileWarden\StorageService( FILEWARDEN_STORAGE_DIR, array( ABSPATH ), true );
 $service = new FileWarden\DocumentService( $repo, $permissions, $storage, new FileWarden\AuditService() );
 if ( 'before' === getenv( 'FILEWARDEN_UPGRADE_STAGE' ) ) {
     if ( getenv('FILEWARDEN_PREVIOUS_SCHEMA') !== get_option( 'filewarden_schema' ) || getenv('FILEWARDEN_PREVIOUS_VERSION') !== FILEWARDEN_VERSION ) { throw new RuntimeException( 'Previous ZIP did not activate the expected version and schema.' ); }
@@ -22,6 +24,10 @@ if ( 'before' === getenv( 'FILEWARDEN_UPGRADE_STAGE' ) ) {
     $temp = tempnam( sys_get_temp_dir(), 'fw-upgrade-' ); file_put_contents( $temp, $bytes );
     $uuid = wp_generate_uuid4();
     $repo->insert( 'documents', array( 'uuid' => $uuid, 'folder_id' => $folder, 'name' => 'upgrade-fixture.pdf', 'storage_key' => $storage->put( $temp, strlen( $bytes ) ), 'mime' => 'application/pdf', 'size' => strlen( $bytes ), 'sha256' => hash( 'sha256', $bytes ), 'policy' => array( 'type' => 'inherit' ) ) );
+    if ( '1.0.0-rc.5' === FILEWARDEN_VERSION ) {
+        $row = $repo->document( $uuid );
+        if ( ! str_ends_with( $storage->path( $row['storage_key'] ), '.bin' ) ) { throw new RuntimeException( 'RC5 upgrade fixture must use encrypted custom storage.' ); }
+    }
     unlink( $temp );
     $service->audit->record('upgrade_history_fixture');
     global $wpdb;

@@ -51,14 +51,10 @@ foreach ( array( 'SECURITY.md', 'CONTRIBUTING.md', 'docs/GOVERNANCE.md', 'docs/C
     $files[] = $guide;
 }
 $files[] = 'docs/releases/v' . $version . '.md';
-if ( '1.0.0-rc.5' === $version ) {
-	$files[] = 'docs/releases/v1.0.0-rc.4.md';
-}
-if ( in_array( $version, array( '1.0.0-rc.5', '1.0.0-rc.4' ), true ) ) {
-	$files[] = 'docs/releases/v1.0.0-rc.3.md';
-}
-if ( '1.0.0-rc.2' !== $version ) {
-	$files[] = 'docs/releases/v1.0.0-rc.2.md';
+foreach ( array( '1.0.0-rc.2', '1.0.0-rc.3', '1.0.0-rc.4', '1.0.0-rc.5' ) as $previous_version ) {
+	if ( $previous_version !== $version ) {
+		$files[] = 'docs/releases/v' . $previous_version . '.md';
+	}
 }
 $files[] = 'assets/illustrations/folder-welcome.png';
 $files[] = 'assets/branding/filewarden-menu-bouclier-cadenas.svg';
