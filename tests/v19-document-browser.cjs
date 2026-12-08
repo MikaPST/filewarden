@@ -57,7 +57,8 @@ const out=process.env.FILEWARDEN_DOCUMENT_SCREENSHOTS;assert.ok(out?.includes('.
  assert.deepEqual(errors,[]);console.log('PASS '+name+': native sheet/read chain/edit/cancel/Unicode counter, per-file duplicate review, other-file completion, independent copy, description search, desktop/mobile, no public description');
  const limited=await browser.newContext();await limited.request.get(base+'/wp-login.php');await limited.request.post(base+'/wp-login.php',{form:{log:fixture.limited_user,pwd:'disposable-test-password',testcookie:'1'}});
  const allowedLibrary=await limited.request.get(folder);assert.ok((await allowedLibrary.text()).includes('fw-document-details'),'Limited account did not reach its authorized library');
- const denied=await limited.request.get(base+'/wp-admin/admin.php?page=filewarden&panel=details&document='+fixture.hidden);const deniedHTML=await denied.text();assert.equal(deniedHTML.includes('fw-document-sheet'),false);assert.equal(deniedHTML.includes('Hidden '),false);
+ const denied=await limited.request.get(base+'/wp-admin/admin.php?page=filewarden&panel=details&document='+fixture.hidden);const deniedHTML=await denied.text();assert.equal(deniedHTML.includes('fw-document-sheet'),false);assert.ok(fixture.hidden_name.startsWith('Hidden '));
+ assert.equal(deniedHTML.includes(fixture.hidden_name),false,'Private document name leaked');
  await limited.close();await context.close();
  }finally{await browser.close();}
 }})().catch(e=>{console.error(e);process.exitCode=1;});
