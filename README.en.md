@@ -19,7 +19,11 @@ FileWarden is an open-source WordPress plugin for organizing private documents, 
 | Share a file or text | **Send** creates a temporary link with an expiry date, an access limit and an optional password. Share a file from your computer, text or, with the additional permission, a document from your library. |
 | Collect files from a partner | **Receive** creates a private upload link. Set a storage capacity, file count and expiry date. The file count is cumulative over the lifetime of the deposit, even after you move files into the library. |
 
-![A published FileWarden folder in grid view](docs/images/filewarden-frontend.png)
+## FileWarden in action
+
+![Slideshow — Document library, Published folder, Download with Send, Upload with Receive](docs/images/tour/filewarden-en.gif)
+
+Open a full-size screenshot · [Document library](docs/images/tour/library-en.png) · [Published folder](docs/images/tour/publication-en.png) · [Download with Send](docs/images/tour/send-en.png) · [Upload with Receive](docs/images/tour/receive-en.png)
 
 ## Install and configure
 

@@ -26,7 +26,11 @@ FileWarden est une extension WordPress libre qui permet de classer des documents
 | Transmettre un fichier ou un texte | **Send** crée un lien temporaire avec une échéance, une limite d’accès et un mot de passe facultatif. Partagez un fichier de votre ordinateur, du texte ou, avec la permission supplémentaire, un document de votre bibliothèque. |
 | Demander des pièces à un partenaire | **Receive** crée un lien de dépôt privé. Fixez la capacité, le nombre de fichiers et l’échéance. Le nombre de fichiers est cumulé sur la durée du dépôt, même si vous transférez ensuite les pièces vers la bibliothèque. |
 
-![Dossier publié en grille dans FileWarden](docs/images/filewarden-frontend.png)
+## FileWarden en images
+
+![Diaporama — Bibliothèque, Dossier publié, Télécharger avec Send, Déposer avec Receive](docs/images/tour/filewarden-fr.gif)
+
+Voir les captures en grand · [Bibliothèque](docs/images/tour/library-fr.png) · [Dossier publié](docs/images/tour/publication-fr.png) · [Télécharger avec Send](docs/images/tour/send-fr.png) · [Déposer avec Receive](docs/images/tour/receive-fr.png)
 
 ## Installer et configurer
 
