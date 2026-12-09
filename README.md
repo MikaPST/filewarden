@@ -1,8 +1,17 @@
-<p align="center"><img src="assets/branding/filewarden-logo-512.png" alt="FileWarden" width="100" /></p>
+<p align="center"><img src="assets/branding/filewarden-logo-512.png" alt="Logo FileWarden" width="128" /></p>
 
-# FileWarden pour WordPress
+<h1 align="center">FileWarden</h1>
+<p align="center"><strong>Your files. Your control.</strong><br />Bibliothèque documentaire privée et publication contrôlée pour WordPress.</p>
 
-**Français** · [English](README.en.md)
+<p align="center">
+  <a href="https://github.com/MikaPST/filewarden/actions/workflows/ci.yml"><img src="https://github.com/MikaPST/filewarden/actions/workflows/ci.yml/badge.svg?branch=main" alt="Contrôles qualité et sécurité GitHub Actions" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-1c2942" alt="Licence GPL-2.0-or-later" /></a>
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777bb4" alt="PHP 8.2 minimum" />
+  <img src="https://img.shields.io/badge/WordPress-6.8%2B-21759b" alt="WordPress 6.8 minimum" />
+</p>
+
+<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/v1.0.0/README.en.md">English</a><br />
+<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Télécharger la version stable</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
 
 FileWarden est une extension WordPress libre qui permet de classer des documents privés, de publier un dossier sur une page, d’envoyer un fichier par lien temporaire ou d’en recevoir d’un partenaire. Les fichiers sont hébergés sur votre serveur. Vous choisissez qui peut les consulter.
 
