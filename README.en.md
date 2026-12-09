@@ -21,9 +21,9 @@ FileWarden is an open-source WordPress plugin for organizing private documents, 
 
 ## FileWarden in action
 
-![Slideshow — Document library, Published folder, Download with Send, Upload with Receive](docs/images/tour/filewarden-en.gif)
+![Slideshow — Document library, Published folder, Download with Send, Upload with Receive](https://raw.githubusercontent.com/MikaPST/filewarden/main/docs/images/tour/filewarden-en.gif)
 
-Open a full-size screenshot · [Document library](docs/images/tour/library-en.png) · [Published folder](docs/images/tour/publication-en.png) · [Download with Send](docs/images/tour/send-en.png) · [Upload with Receive](docs/images/tour/receive-en.png)
+Open a full-size screenshot · [Document library](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/library-en.png) · [Published folder](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/publication-en.png) · [Download with Send](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/send-en.png) · [Upload with Receive](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/receive-en.png)
 
 ## Install and configure
 

@@ -28,9 +28,9 @@ FileWarden est une extension WordPress libre qui permet de classer des documents
 
 ## FileWarden en images
 
-![Diaporama — Bibliothèque, Dossier publié, Télécharger avec Send, Déposer avec Receive](docs/images/tour/filewarden-fr.gif)
+![Diaporama — Bibliothèque, Dossier publié, Télécharger avec Send, Déposer avec Receive](https://raw.githubusercontent.com/MikaPST/filewarden/main/docs/images/tour/filewarden-fr.gif)
 
-Voir les captures en grand · [Bibliothèque](docs/images/tour/library-fr.png) · [Dossier publié](docs/images/tour/publication-fr.png) · [Télécharger avec Send](docs/images/tour/send-fr.png) · [Déposer avec Receive](docs/images/tour/receive-fr.png)
+Voir les captures en grand · [Bibliothèque](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/library-fr.png) · [Dossier publié](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/publication-fr.png) · [Télécharger avec Send](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/send-fr.png) · [Déposer avec Receive](https://github.com/MikaPST/filewarden/blob/main/docs/images/tour/receive-fr.png)
 
 ## Installer et configurer
 
