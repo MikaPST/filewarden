@@ -1,107 +1,42 @@
-<p align="center"><img src="assets/branding/filewarden-logo-512.png" alt="FileWarden logo" width="128" /></p>
+<p align="center"><img src="assets/branding/filewarden-logo-512.png" alt="FileWarden" width="100" /></p>
 
-<h1 align="center">FileWarden</h1>
-<p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
+# FileWarden for WordPress
 
-<p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Download the stable release</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Validation report</a></p>
+[Français](README.md) · **English**
 
-## About the project
+FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-FileWarden is a **free, open-source, GPL-2.0-or-later** WordPress plugin for organising private document libraries and publishing folders according to visitor permissions. It uses local private storage and a bundled viewer, without sending documents to a third-party preview service.
+**[Download the installable 1.0.0 ZIP](https://github.com/MikaPST/filewarden/releases/download/v1.0.0/filewarden-1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0) · [Project guides](docs/README.md)
 
-**Stable version 1.0.0.** This first stable release promotes the RC5 validated in preproduction. [Release notes](docs/releases/v1.0.0.md).
+## What you can do
 
-## Screenshots
-
-**Public interface — document grid, navigation and controlled access**
-
-![FileWarden public interface with three demonstration documents](docs/images/filewarden-frontend.png)
-
-| Library in WordPress | Publication and public appearance |
+| Task | Where to go in FileWarden |
 |---|---|
-| ![FileWarden library administration](docs/images/filewarden-library.png) | ![FileWarden palettes and live preview](docs/images/filewarden-publication.png) |
+| Organize and find documents | **Library** stores files in folders and subfolders. Search for a document, preview a PDF, JPEG or PNG, or recover an item from the trash. |
+| Display a folder on a WordPress page | **Publication** generates a shortcode. Paste it into the **Shortcode** block in Gutenberg or the **Shortcode** widget in Elementor. The list or grid shows the documents each visitor can read. |
+| Share a file or text | **Send** creates a temporary link with an expiry date, an access limit and an optional password. Share a file from your computer, text or, with the additional permission, a document from your library. |
+| Collect files from a partner | **Receive** creates a private upload link. Set a storage capacity, file count and expiry date. The file count is cumulative over the lifetime of the deposit, even after you move files into the library. |
 
-Actual RC2 screenshots from a local WordPress installation using demonstration documents. Click an image to enlarge it.
+![A published FileWarden folder in grid view](docs/images/filewarden-frontend.png)
 
-## Available features
+## Install and configure
 
-| Area | Included functionality |
-|---|---|
-| Library | Nested folders, local uploads and Media Library copies, direct rename, type icons and reviewed bulk actions. |
-| Search | Authorised name/description search, filters and column sorting. |
-| Document details | Private optional descriptions up to 400 Unicode characters, metadata, preview and protected download. |
-| Duplicates | Exact-content detection among readable documents, followed by confirmation of an independent copy; no replacement of the original. |
-| Permissions | Public, signed-in or selected-role policies; intersection of file, ancestor and retained restrictions, with effective-access explanations. |
-| Trash | Retention, search, restore and reviewed permanent deletion. |
-| Publication | Shortcodes in existing WordPress/Elementor shortcode blocks/widgets, list/grid views, breadcrumbs and denied-access layouts. |
-| Public appearance | Five preset palettes including dark and Terracotta, custom colours, public name and PNG/JPEG logo, desktop/mobile preview. |
-| Sign-in | Native WordPress login, a custom HTTP(S) URL or an identified Elementor popup with WordPress fallback. |
-| Audit and diagnostics | Event filters/exports, optional expiring IP collection, storage/crypto/database checks and voluntary table conversion assistance. |
-| Backup | Authenticated encrypted full/custom exports, cross-installation restore, selected components and controlled identity/access mappings. |
-| Languages | French and English interfaces with an independent plugin language setting. |
+1. Use a **single-site WordPress installation running 6.8 or later**, with **PHP 8.2 or later** and HTTPS. Download the installable ZIP above.
+2. In **Plugins → Add Plugin → Upload Plugin**, select the ZIP, install it and activate FileWarden.
+3. In the setup wizard, select managed storage or a private directory outside the web root. Choose the features, permissions and notifications for your site. You can reopen the wizard under **FileWarden → Settings → Storage and security**.
+4. Check storage in **Diagnostics**. Upload a first document and open its page as an authorized user and then as a visitor to check the effective permissions.
 
-Logical links survive rename and move. Copies receive independent identities and storage. File icon availability does not expand the strict import allowlist.
+To **update** an installation, back up the database, storage directory and WordPress configuration together. Upload the official ZIP and confirm replacement of the installed plugin. [Installation guide](docs/setup.md) · [Deployment guide](docs/deployment.md)
 
-## Security model
+## Storage, permissions and backups
 
-Access checks run on the server for content, metadata and mutations. A public file policy never bypasses a restricted ancestor. Global reading and modification capabilities are separate.
+- **Encryption.** Both storage modes encrypt new files by default. Managed storage checks its isolation over HTTPS. Administrators can explicitly allow unencrypted writes in a custom private directory. Back up the database containing the key along with the files.
+- **Permissions.** Ordinary access to a document depends on its rules and those of every parent folder. A file marked public inside a restricted folder inherits that restriction. Send and Receive permissions can be delegated by role or by member. [Permissions guide](docs/permissions.md)
+- **Notifications and audit.** Choose events independently for email and signed HTTPS webhooks. Use the audit log to review recorded operations. [Project security](docs/security.md)
+- **Restore.** A portable backup containing library data requires an empty destination library, including the trash. An archive containing only settings or appearance can be restored to an existing library. Portable backups exclude Send links and Receive deposits. [Backup and restore guide](docs/backup.md)
 
-Managed storage uses Sodium authenticated encryption, a key kept separately from document files, and verified anonymous HTTPS denial. Custom storage outside the web root encrypts new files by default. Existing plaintext files can be reviewed and converted in Settings. Portable backups are encrypted in both modes using Argon2id and Sodium secretstream.
+## Contribute and get help
 
-Imports check extension, MIME, size, provenance and content. ZIP/Office inspections are bounded; macros and active content remain restricted. Validated static SVG and structurally bounded WDP images are permitted only inside Office media paths. Transactional mutations coordinate required audit writes; settings require a transactional WordPress options table. No automatic table conversion is performed.
+Read the [contribution guidelines](CONTRIBUTING.md), [testing guide](docs/testing.md) and [continuous integration results](https://github.com/MikaPST/filewarden/actions/workflows/ci.yml). For a reproducible problem, [open an issue](https://github.com/MikaPST/filewarden/issues). For a vulnerability, use [private reporting](https://github.com/MikaPST/filewarden/security/advisories/new). [Security policy](SECURITY.md)
 
-Preview is not DRM. An authorised reader can save bytes. Public Media Library originals remain public after a private copy is imported. Read the [security model](docs/security.md), [permissions guide](docs/permissions.md) and [security policy](SECURITY.md).
-
-## Requirements and installation
-
-- Single-site WordPress **6.8+**, PHP **8.2+** and Fileinfo.
-- Native PHP Sodium for managed encrypted storage and portable backups; ZIP/DOM/XML for relevant archive formats. Imagick is not required.
-- MySQL 8 / MariaDB 10.11 targets; InnoDB for FileWarden tables and the WordPress options table when changing settings. Restore checks additional required tables.
-- HTTPS, protected storage and temporary files, actual hosting/cache/alias verification.
-- Elementor is optional; Elementor Pro must be available on the containing page for popup sign-in.
-
-1. Back up your preproduction site, database, configuration and storage keys independently.
-2. Download the installable **filewarden ZIP attached to the release**, rather than GitHub's automatic source-code archive.
-3. Install through WordPress **Plugins → Add New → Upload Plugin** and activate.
-4. Run **Settings → Diagnostics**, create a folder and import a synthetic test document.
-5. Verify access with authorised and unauthorised accounts, then copy the generated shortcode from **Publication** into an existing WordPress/Elementor shortcode block or widget.
-
-For upgrades, replace the plugin through WordPress without uninstalling it. Code and persistent documents are separate. A code downgrade alone is not a complete rollback strategy. [Setup](docs/setup.md) · [Deployment](docs/deployment.md) · [Backup and recovery](docs/backup.md). The detailed guides are currently primarily in French.
-
-## Formats and limits
-
-Strict imports support PDF, JPEG/JPG, PNG, TXT, CSV, inspected ZIPs and DOCX/XLSX/PPTX/ODT/ODS/ODP. Integrated previews support PDF/JPEG/PNG. Other documents are protected attachments. The advanced all-format exception is off by default and requires audited confirmation; refused content becomes an opaque attachment without active preview.
-
-Defaults: 50 MB per import, 30-day trash retention, 365-day audit retention and IP collection disabled. If enabled, IP retention defaults to 30 days. Upload limits also depend on PHP/hosting. Portable backups have separate bounds: 10,000 rows per table, a 4 MiB manifest, 256 MiB per document and one-hour jobs. Library restoration requires an empty destination, including trash; configuration-only restore is separate.
-
-## Validation and project structure
-
-The [GitHub workflow](https://github.com/MikaPST/filewarden/actions/workflows/ci.yml) defines PHP 8.2/8.3/8.4, WordPress minimum/current, MySQL, unit/JS, installed-ZIP, browser and migration checks. Inspect the actual run and revision; a defined matrix is not proof it has passed.
-
-Local RC2 results include **153 PHP tests / 631 assertions**, **8 JavaScript tests**, **97 offensive HTTP checks**, and **13 integrity/fault scenarios** on WordPress 6.8 and 7.1.5 for the latter. Encrypted cross-installation restoration verified descriptions and document bytes. Local Plugin Check CLI reported zero errors/warnings.
-
-The [validation report](docs/security-review-rc2.md) records scope, environments, fixes and limitations. These are development tests, not an independent pentest. The remote PCP Performance GUI interruption remains indeterminate, separately from CLI results. Hosting acceptance, independent review and remaining [stable gates](docs/checklist-stable.md) still apply.
-
-| Directory | Purpose |
-|---|---|
-| `includes/` | WordPress services, permissions, storage, audit, publication and migration. |
-| `assets/` | Administration/public UI, approved artwork and bundled PDF.js. |
-| `tests/` | Unit, disposable integration, HTTP, browser and adversarial regressions. |
-| `tools/` | Package, translation and documentation verification tools. |
-| `docs/` | User/developer guides, release notes and version-specific evidence. |
-| `.github/` | Quality/release workflows and contribution templates. |
-
-## Roadmap and contributions
-
-The RC freezes delivered functionality for validation. File versions/history, dedicated native blocks/widgets, delegated public uploads, tags/categories, bulk ZIP downloads, S3/MinIO and multisite are future work without committed dates. See the [roadmap](docs/roadmap.md) and [scope](docs/specifications/requirements.md).
-
-Use [GitHub Issues](https://github.com/MikaPST/filewarden/issues) for ordinary bugs and proposals, and read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a patch. Suspected vulnerabilities must use [private GitHub reporting](https://github.com/MikaPST/filewarden/security/advisories/new); never attach real private documents, credentials or exploit details to a public issue.
-
-Created and maintained by **[Michaël PASTOR](https://michael-pastor.fr)**. Project website: **[filewarden.org](https://filewarden.org)**. [GPL-2.0-or-later](LICENSE); third-party notices are retained with their resources.
-
-## Governance and support
-
-Michaël PASTOR maintains FileWarden. All features, including security features, remain free to self-host. Donations are optional. The project is exploring professional services. RC3 introduces temporary Send links, Receive deposits and delegated access.
-
-[Governance](docs/GOVERNANCE.md) · [Licensing and credits](docs/LICENSING.md) · [Project identity](docs/TRADEMARKS.md) · [GitHub Sponsors](https://github.com/sponsors/MikaPST) · [Ko-fi](https://ko-fi.com/filewarden)
+FileWarden is free, maintained by **Michaël PASTOR** and distributed under [GPL-2.0-or-later](LICENSE). [Project website](https://filewarden.org) · [Governance](docs/GOVERNANCE.md) · [Credits and third-party licenses](docs/LICENSING.md) · [Support the project](https://github.com/sponsors/MikaPST)
