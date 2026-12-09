@@ -4,11 +4,11 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Download the stable release</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/security-review-rc2.md">Validation report</a></p>
+<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.0.0.md">Validation report</a></p>
 
 FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-**[Download the installable 1.0.0 ZIP](https://github.com/MikaPST/filewarden/releases/download/v1.0.0/filewarden-1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0) · [Project guides](docs/README.md)
+**[Download the installable 1.0.0 ZIP](https://github.com/MikaPST/filewarden/releases/download/v1.0.0/filewarden-1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0) · [Project guides](https://filewarden.org/docs/index.en.html)
 
 ## What you can do
 

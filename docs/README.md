@@ -1,6 +1,6 @@
 # Documentation FileWarden
 
-Documentation de la version candidate **1.0.0-rc.2**, revue le 29 novembre 2026. La RC reste une préversion ; les résultats de chaque campagne et de chaque publication sont identifiés séparément.
+Pour utiliser l’extension, consultez la documentation officielle en [français](https://filewarden.org/docs/index.html) ou en [anglais](https://filewarden.org/docs/index.en.html). Cet index rassemble les références techniques du dépôt et le [rapport de validation de la version stable 1.0.0](validation/v1.0.0.md).
 
 ## Utiliser FileWarden
 
