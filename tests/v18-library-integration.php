@@ -28,6 +28,9 @@ $editor=wp_insert_user(['user_login'=>'fw18_editor_'.$suffix,'user_pass'=>'dispo
 wp_set_current_user($editor);$filters=LibraryQuery::filters(['scope'=>'all','search'=>$suffix,'sort'=>'size_desc']);$rows=LibraryQuery::rows($service,null,$filters);
 fw18_assert(!in_array($hidden['id'],array_column($rows,'uuid'),true),'global search leaked forbidden document');fw18_assert(count($rows)>=3,'global search missed authorized files');
 foreach($rows as$row)fw18_assert(!str_contains($row['location'],'Hidden'),'global search leaked parent path');
+$local=LibraryQuery::rows($service,$a,$filters);
+fw18_assert($local!==[]&&array_column($local,'uuid')===array_column(array_values(array_filter($rows,static fn($row)=>(int)$row['folder_id']===$a)),'uuid'),'folder-scoped search differs from the authorized global results');
+fw18_assert(LibraryQuery::rows($service,$private,$filters)===[],'folder-scoped search disclosed documents in a restricted folder');
 fw18_reject(fn()=>LibraryActions::rename($service,'document',$hidden['id'],'leak.txt'),'rename bypassed ACL');
 fw18_reject(fn()=>BackupService::start($service,'backup','disposable backup phrase'),'settings or edit granted full backup');
 wp_set_current_user(1);$life=new Lifecycle($service);foreach($ids as$id)$life->trash($id);
@@ -42,4 +45,32 @@ try{update_option('timezone_string','Europe/Paris');$wpdb->update($wpdb->prefix.
  fw18_assert(count(LibraryQuery::rows($service,null,$dated))===1,'local date boundary or size filter differs from WordPress');
  $dated['before']='2026-11-22';fw18_assert(count(LibraryQuery::rows($service,null,$dated))===0,'inconsistent date interval returned files');
 }finally{update_option('timezone_string',$oldTimezone);$wpdb->update($wpdb->prefix.'filewarden_documents',['folder_added_at'=>$originalDate],['uuid'=>$alpha['id']]);}
+$readable_child = $service->create_folder( 'Readable child', $a, array( 'type' => 'inherit' ) );
+$service->create_folder( 'Hidden child', $a, array( 'type' => 'roles', 'roles' => array( 'administrator' ) ) );
+$service->create_folder( 'Readable grandchild', $readable_child, array( 'type' => 'inherit' ) );
+$render_workspace = static function ( array $query ) use ( $service ) {
+    $previous_query = $_GET;
+    $_GET = array( 'page' => 'filewarden' ) + $query;
+    ob_start();
+    try {
+        ( new FileWarden\AdminWorkspace( $service, new FileWarden\AdminController( $service ) ) )->render();
+        return ob_get_contents();
+    } finally {
+        ob_end_clean();
+        $_GET = $previous_query;
+    }
+};
+wp_set_current_user( $editor );
+$parent_view = $render_workspace( array( 'folder_id' => (string) $a ) );
+fw18_assert( 1 === preg_match( '~<section class="fw-subfolders".*?</section>~s', $parent_view, $cards ), 'Folder cards missing.' );
+fw18_assert( 1 === substr_count( $cards[0], 'class="fw-subfolder-card"' ) && str_contains( $cards[0], '>Readable child<' ), 'Cards must show authorized direct children only.' );
+fw18_assert( ! str_contains( $parent_view, 'Hidden child' ), 'Restricted folder name leaked in workspace.' );
+$child_view = $render_workspace( array( 'folder_id' => (string) $readable_child ) );
+fw18_assert( 1 === preg_match( '~<div class="fw-folder-return"><a[^>]+href="([^"]+)"~', $child_view, $return_link ), 'Child folder has no return link.' );
+parse_str( wp_parse_url( html_entity_decode( $return_link[1] ), PHP_URL_QUERY ), $return_query );
+fw18_assert( (string) $a === $return_query['folder_id'] && 'documents' === $return_query['tab'], 'Return link does not target the immediate parent.' );
+fw18_assert( str_contains( $child_view, 'class="fw-folder-empty"' ), 'The empty documents section is missing.' );
+$global_view = $render_workspace( array( 'folder_id' => (string) $a, 'scope' => 'all', 'search' => $suffix ) );
+fw18_assert( ! str_contains( $global_view, 'class="fw-folder-panel"' ) && str_contains( $global_view, 'filewarden-documents' ), 'Global results were presented as the current folder.' );
+wp_set_current_user( 1 );
 WP_CLI::success('v18: rename identity, extension/duplicates, authorized global search, combined sorting/filters, atomic selection rollback, stale reviews and distinct capabilities passed.');

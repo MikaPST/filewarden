@@ -276,9 +276,6 @@ msgstr "Les droits du dossier parent seront hérités selon les règles FileWard
 msgid "Documents can inherit this folder’s access rules. Creating a folder does not publish its content."
 msgstr "Les documents peuvent hériter des droits de ce dossier. La création d’un dossier ne publie pas son contenu."
 
-msgid "Development version. Validate deployment security before sharing confidential documents."
-msgstr "Version de développement. Validez la sécurité du déploiement avant de partager des documents confidentiels."
-
 msgid "This folder or action is unavailable. Return to Documents and check your permissions."
 msgstr "Ce dossier ou cette action est indisponible. Revenez dans Documents et vérifiez vos droits."
 
@@ -1832,6 +1829,15 @@ msgstr "Navigation dans les dossiers"
 
 msgid "Subfolders"
 msgstr "Sous-dossiers"
+
+msgid "Go up to %s"
+msgstr "Remonter vers %s"
+
+msgid "Go up to the library"
+msgstr "Remonter vers la bibliothèque"
+
+msgid "No documents at this level."
+msgstr "Aucun document à ce niveau."
 
 msgid "Search documents…"
 msgstr "Rechercher des documents…"

@@ -94,7 +94,7 @@ function pdfFixture() {
             await viewer.locator('#fw-image').waitFor({ state: 'visible' });
             assert.ok(await viewer.locator('#fw-image').evaluate(img => img.naturalWidth > 0));
             await viewer.locator('#fw-zoom').selectOption('2');
-            await page.getByRole('button', { name: 'Close preview' }).click();
+            await viewer.getByRole('button', { name: 'Close preview' }).click();
             await modal.waitFor({ state: 'hidden' });
             await page.goto(base + '/wp-admin/admin.php?page=filewarden-publication&folder_id=' + fixture.folder_id);
             await page.locator('[data-publication-tab=integration]').click();

@@ -45,6 +45,7 @@ $files[] = 'assets/wordpress-tables.js';
 $files[] = 'assets/audit-filters.js';
 $files[] = 'docs/backup.md';
 $files[] = 'docs/validation/v1.0.0.md';
+$files[] = 'docs/validation/v1.0.1.md';
 foreach ( array( 'frontend', 'library', 'publication' ) as $screen ) {
     $files[] = 'docs/images/filewarden-' . $screen . '.png';
 }

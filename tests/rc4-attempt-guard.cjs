@@ -32,6 +32,23 @@ const {chromium} = require('playwright');
         const offsets=await page.locator('.fw-attempt-fields input').evaluateAll(items=>items.map(el=>el.getBoundingClientRect().x));
         assert.ok(offsets[1]-offsets[0] <= 180);
         assert.ok(Math.abs((offsets[2]-offsets[1])-(offsets[1]-offsets[0]))<=1);
+        const separators = await page.locator('.fw-attempt-fields .fw-interval').evaluateAll(intervals =>
+            intervals.map((interval, index) => {
+                const style = getComputedStyle(interval, '::after');
+                const end = interval.lastElementChild.getBoundingClientRect().right;
+                const next = intervals[index + 1]?.firstElementChild.getBoundingClientRect().left;
+                return { content: style.content, width: parseFloat(style.width), distance: next - end };
+            }));
+        for (const separator of separators.slice(0, 2)) {
+            assert.equal(separator.content, '""');
+            assert.ok(Math.abs(separator.width - separator.distance) <= 1, 'Separator must be centered after the input or its unit');
+        }
+        assert.equal(separators[2].content, 'none');
+        await page.setViewportSize({width:390,height:844});
+        const mobile = await page.locator('.fw-attempt-fields .fw-interval').evaluateAll(intervals =>
+            intervals.map(interval => ({ top: interval.getBoundingClientRect().top, separator: getComputedStyle(interval, '::after').content })));
+        assert.ok(mobile.every((item, index) => item.separator === 'none' && (index === 0 || item.top > mobile[index - 1].top)), 'Mobile fields must stack without separators');
+        await page.setViewportSize({width:1600,height:960});
         async function gap(note, button) {
             const info = await page.locator(note).boundingBox();
             const action = await page.locator(button).boundingBox();

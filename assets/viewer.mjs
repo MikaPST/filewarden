@@ -8,7 +8,8 @@ const pageInput = document.getElementById('fw-page');
 const previous = document.getElementById('fw-previous');
 const next = document.getElementById('fw-next');
 let currentScale = 1;
-let pdf, pageNumber = 1, generation = 0, rendering, loadingTask;
+let pdf, pageNumber = 1, generation = 0, rendering, loadingTask, resizeTimer;
+let disposed = false;
 
 function fail() {
     status.classList.remove('fw-status-complete');
@@ -83,9 +84,21 @@ function stepZoom(direction) {
 document.getElementById('fw-zoom-in').addEventListener('click', () => stepZoom(1));
 document.getElementById('fw-zoom-out').addEventListener('click', () => stepZoom(-1));
 
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('filewarden:close-preview', location.origin);
+});
+window.addEventListener('pagehide', () => {
+    disposed = true;
+    generation++;
+    clearTimeout(resizeTimer);
+    rendering?.cancel();
+    loadingTask?.destroy().catch(() => {});
+});
+
 try {
     if (root.dataset.kind === 'pdf') {
         const library = await import('./pdfjs/pdf.min.mjs');
+        if (disposed) throw new DOMException('Viewer closed', 'AbortError');
         library.GlobalWorkerOptions.workerSrc = new URL('./pdfjs/pdf.worker.min.mjs', import.meta.url).href;
         loadingTask = library.getDocument({
             url: root.dataset.url, withCredentials: true,
@@ -97,6 +110,7 @@ try {
             disableRange: true, disableStream: true
         });
         pdf = await loadingTask.promise;
+        if (disposed) throw new DOMException('Viewer closed', 'AbortError');
         document.getElementById('fw-total').textContent = pdf.numPages;
         pageInput.max = pdf.numPages;
         pageInput.disabled = false;
@@ -123,17 +137,15 @@ try {
     } else {
         fail();
     }
-} catch { fail(); }
-let resizeTimer;
+} catch {
+    if (!disposed) fail();
+}
 window.addEventListener('resize', () => {
+    if (disposed) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
         if (!['fit', 'page'].includes(zoom.value)) return;
         if (pdf) render();
         else if (image.naturalWidth) resizeImage();
     }, 150);
-});
-window.addEventListener('pagehide', () => { loadingTask?.destroy(); });
-window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && window.parent !== window) window.parent.postMessage('filewarden:close-preview', location.origin);
 });

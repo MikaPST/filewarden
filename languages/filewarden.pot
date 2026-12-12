@@ -439,10 +439,6 @@ msgstr ""
 msgid "Documents can inherit this folder’s access rules. Creating a folder does not publish its content."
 msgstr ""
 
-#: includes/AdminWorkspace.php:245
-msgid "Development version. Validate deployment security before sharing confidential documents."
-msgstr ""
-
 #: includes/AdminWorkspace.php:250
 msgid "This folder or action is unavailable. Return to Documents and check your permissions."
 msgstr ""
@@ -2626,6 +2622,20 @@ msgstr ""
 
 #: includes/Publication.php:129
 msgid "Subfolders"
+msgstr ""
+
+#. translators: %s: name of the parent folder.
+#: includes/AdminWorkspace.php
+#, php-format
+msgid "Go up to %s"
+msgstr ""
+
+#: includes/AdminWorkspace.php
+msgid "Go up to the library"
+msgstr ""
+
+#: includes/AdminWorkspace.php
+msgid "No documents at this level."
 msgstr ""
 
 #: includes/Publication.php:135

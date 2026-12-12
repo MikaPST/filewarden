@@ -6,7 +6,7 @@
     const config = window.filewardenNotices;
     if (!config) return;
     function ensureClose(dialog) {
-        if (dialog.querySelector('.fw-modal-close, .fw-drawer-close, .fw-panel-close')) return;
+        if (dialog.matches('.filewarden-preview-dialog') || dialog.querySelector('.fw-modal-close, .fw-drawer-close, .fw-panel-close')) return;
         const close = document.createElement('button');
         close.type = 'button';
         close.className = 'button fw-modal-close fw-corner-close';
@@ -76,8 +76,13 @@
             const next = cards.find(item => !item.element.hidden);
             if (next) next.close.focus();
             else {
-                const heading = document.querySelector('dialog.filewarden-preview-dialog[open] button') || scope.querySelector('.fw-workspace h1, h1');
-                if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+                const preview = document.querySelector('dialog.filewarden-preview-dialog[open]');
+                const close = preview?.querySelector('.fw-viewer-close') || preview?.querySelector('iframe')?.contentDocument?.querySelector('.fw-viewer-close');
+                if (close) close.focus({ preventScroll: true });
+                else {
+                    const heading = scope.querySelector('.fw-workspace h1, h1');
+                    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+                }
             }
         }
     };

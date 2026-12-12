@@ -43,7 +43,7 @@ final class AttemptSettings {
 			'duration' => __( 'Block duration', 'filewarden' ),
 		);
 		foreach ( $labels as $key => $label ) {
-			echo '<label>' . esc_html( $label ) . '<span class="fw-interval"><input form="fw-attempt-rule" type="number" required min="1" max="' . esc_attr( 'limit' === $key ? 100 : 1440 ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $rule[ $key ] ) . '">' . ( 'limit' === $key ? '' : esc_html__( 'min', 'filewarden' ) ) . '</span></label>';
+			echo '<label>' . esc_html( $label ) . '<span class="fw-interval"><input form="fw-attempt-rule" type="number" required min="1" max="' . esc_attr( 'limit' === $key ? 100 : 1440 ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $rule[ $key ] ) . '">' . ( 'limit' === $key ? '' : '<span class="fw-attempt-unit">' . esc_html__( 'min', 'filewarden' ) . '</span>' ) . '</span></label>';
 		}
 		echo '</div><p data-attempt-summary data-template="' . esc_attr__( 'After {limit} failed attempts in {window} min, access is suspended for {duration} min.', 'filewarden' ) . '">' . esc_html__( 'Protects access to documents, Send links and Receive deposits.', 'filewarden' ) . '</p><button class="button button-primary" form="fw-attempt-rule">' . esc_html__( 'Save settings', 'filewarden' ) . '</button>';
 		echo '<hr><h4><span class="fw-action-icon fw-attempt-list" aria-hidden="true"></span> ' . esc_html__( 'Active blocks', 'filewarden' ) . '</h4>';

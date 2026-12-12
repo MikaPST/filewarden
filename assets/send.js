@@ -58,6 +58,13 @@
         const trail = [{id:0, name:picker.dataset.root}];
         const confirmFile = picker.querySelector('[data-confirm-file]');
         let selected = null, sequence = 0, cursor = 0, timer;
+        let pendingRead;
+        function stopReading() {
+            clearTimeout(timer);
+            ++sequence;
+            pendingRead?.abort();
+            pendingRead = undefined;
+        }
         function group(key) {
             let group = results.querySelector('[data-group="'+key+'"]');
             if (!group) {
@@ -88,9 +95,14 @@
             panel.hidden = !open;
             choose.setAttribute('aria-expanded', String(open));
             if (open) { search.focus(); load(); }
+            else stopReading();
         }
         async function load(append = false) {
-            const current = ++sequence;
+            stopReading();
+            const current = sequence;
+            const controller = new AbortController();
+            pendingRead = controller;
+            const query = search.value.trim();
             more.hidden = true;
             if (!append) {
                 results.replaceChildren();
@@ -98,7 +110,7 @@
                 confirmFile.disabled = true;
             }
             path.replaceChildren();
-            if (!search.value.trim()) trail.forEach((folder, i) => {
+            if (!query) trail.forEach((folder, i) => {
                 if (i) path.append(' › ');
                 if (i === trail.length - 1) {
                     const currentFolder = document.createElement('strong');
@@ -112,13 +124,14 @@
                 }
             });
             try {
-                const response = await fetch(window.ajaxurl, {method:'POST', body:new URLSearchParams({
+                const response = await fetch(window.ajaxurl, {method:'POST', signal:controller.signal, body:new URLSearchParams({
                     action:'filewarden_send_picker', nonce:picker.dataset.nonce, folder:trail.at(-1).id,
-                    query:search.value.trim(), cursor:append ? cursor : 0
+                    query, cursor:append ? cursor : 0
                 })});
+                if (!response.ok) throw Error();
                 const payload = await response.json();
                 if (current !== sequence) return;
-                if (!response.ok || !payload.success) throw Error();
+                if (!payload.success) throw Error();
                 for (const folder of payload.data.folders) {
                     const entry = button(folder.name, () => { trail.push(folder); load(); });
                     const icon = document.createElement('span');
@@ -135,7 +148,7 @@
                     });
                     option.setAttribute('aria-pressed','false');
                     const info = document.createElement('small');
-                    info.textContent = [doc.size, search.value.trim() ? doc.path : ''].filter(Boolean).join(' · ');
+                    info.textContent = [doc.size, query ? doc.path : ''].filter(Boolean).join(' · ');
                     option.append(info);
                     const icon = document.createElement('img');
                     icon.src = doc.icon; icon.alt = ''; icon.width = 22;
@@ -147,13 +160,22 @@
                 more.hidden = !cursor;
             } catch {
                 if (current === sequence) results.textContent = picker.dataset.error;
+            } finally {
+                if (current === sequence) pendingRead = undefined;
             }
         }
         choose.onclick = () => show(panel.hidden);
         more.onclick = () => load(true);
-        search.oninput = () => { selected = null; confirmFile.disabled = true; results.replaceChildren(); more.hidden = true; ++sequence; clearTimeout(timer); timer = setTimeout(load, 200); };
+        search.oninput = () => {
+            stopReading();
+            selected = null;
+            confirmFile.disabled = true;
+            results.replaceChildren();
+            more.hidden = true;
+            timer = setTimeout(load, 200);
+        };
         search.onkeydown = event => {
-            if (event.key === 'Enter') { event.preventDefault(); clearTimeout(timer); load(); }
+            if (event.key === 'Enter') { event.preventDefault(); load(); }
         };
         picker.closest('form').addEventListener('submit', event => {
             if (kind.value === 'file' && !picker.querySelector('[name=document]').value) {

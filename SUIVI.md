@@ -1,3 +1,53 @@
+# FileWarden 1.0.1 — préparation GitHub
+
+Le lot cumulatif validé devient la 1.0.1. Les métadonnées WordPress, les README français et anglais, les notes et le rapport de validation sont alignés. La matrice GitHub ajoute la mise à jour depuis la stable 1.0.0. Le passage du ZIP officiel 1.0.0 au ZIP 1.0.1 a été vérifié sur WordPress 7.2 isolé.
+
+Préparation sur `release/1.0.1`. Le workflow GitHub publie automatiquement sur un envoi de tag. Le tag `v1.0.1` est préparé pour le brouillon de release, avec publication après le GO du mainteneur.
+
+# Visionneuse — lot cumulatif de préproduction
+
+Retouche du contour de focus de la croix. Après une ouverture à la souris, il apparaît dès que la navigation au clavier le requiert. L’ouverture au clavier affiche le contour dès le départ. Les parcours souris, Entrée, Tab et Échap passent dans Chromium et Firefox. ZIP local `build/filewarden-1.0.0-preprod-visionneuse-focus.zip`, SHA-256 `37045bfb351f0818e2c0c15e441113eb5e6ffbddb7e63611cc72459994f483dd`.
+
+L’aperçu en administration affiche la barre de la visionneuse publique, avec une seule croix en haut à droite. Échap ferme l’aperçu pendant le chargement et rend le focus au lien qui l’a ouvert. Le cadre est créé à l’ouverture puis retiré à la fermeture. Le module PDF.js commence à charger en parallèle du script du lecteur. La mention « Version de développement » a été retirée de la Bibliothèque et des catalogues de traduction.
+
+WordPress 7.2, PHP 8.2.35 et Chromium 158. Sur huit ouvertures par PDF et version, à cache navigateur froid, médiane entre le clic et le rendu de la première page. PDF fictif de 886 octets, 702,5 → 686,5 ms. PDF fictif de 18 Mo, 832 → 773,5 ms. L’affichage gagne 90 px de hauteur à 1 440 × 900. Chaque ouverture utilise une seule requête pour le PDF. Mesures et banc isolé dans `.tools/viewer-qa/`.
+
+Les 158 tests PHPUnit (670 assertions), les 8 tests JavaScript, les contrôles PHPCS et les catalogues FR/EN passent. La recette Chromium/Firefox couvre la croix, Échap pendant le chargement, l’échec de chargement, la réouverture, le zoom, le changement de page, l’aperçu PNG, le téléchargement et le refus d’accès anonyme à un PDF privé.
+
+ZIP `build/filewarden-1.0.0-preprod-visionneuse.zip`, SHA-256 `3f239d5ebf8c126ffc25e383c54b489973250506a55879406cf5d9a8b642e7bf`. Les 433 fichiers ont été comparés aux sources et à l’installation locale. Le contrôle avant/après confirme la conservation des 21 dossiers, des 82 documents et des rôles. L’aperçu en français et le retrait du pied de page ont été vérifiés sur le WordPress local. Le lot est destiné à la future version 1.0.1.
+
+# Navigation dans la Bibliothèque — lot cumulatif de préproduction
+
+Maquette « Panneau commun » validée. La Bibliothèque d’administration affiche le retour secondaire avec flèche coudée, les cartes des sous-dossiers directs accessibles et les documents du dossier. Les cartes réutilisent le résultat de l’arborescence et le lien parent réutilise le fil d’Ariane validé côté serveur. Les liens fonctionnent avec JavaScript désactivé. Les optimisations Publication, Send et Bibliothèque ainsi que les séparateurs IP des lots précédents sont inclus.
+
+WordPress 7.2 isolé : test d’installation vierge, création, navigation, recherche, droits, dossiers vides, mobile et français. Les 158 tests PHPUnit, les 8 tests JavaScript et les vérifications Publication/Send dans Chromium et Firefox passent. Le parcours de navigation dans Firefox à 375 px passe au clavier avec JavaScript désactivé.
+
+ZIP `build/filewarden-1.0.0-preprod-navigation-bibliotheque.zip`, SHA-256 `51976978707feecfb24913cabdb9e15c653cc8de65f1509dc5b5a7eb0cd0bada`. Les 433 fichiers ont été comparés aux sources. Installé sur le WordPress local selon la demande du mainteneur. L’installation a conservé les métadonnées des 21 dossiers et 82 documents ainsi que les droits des deux rôles de Copropriété.
+
+# Optimisation de la Bibliothèque — Lot 2
+
+Lot autorisé pour la préproduction locale. L’accueil réutilise le résultat de l’arborescence affichée. Les listes et recherches par dossier utilisent l’index du dossier et une pagination interne par identifiant. Les droits restent évalués pour chaque document avant de produire un résultat, un compteur ou un chemin. Les séparateurs approuvés pour le blocage IP sont centrés entre les contrôles, unité « min » comprise, et masqués avec les champs empilés sur mobile.
+
+WordPress 7.2, PHP 8.2, MariaDB 10.11. Sur 2 400 documents fictifs répartis dans 25 dossiers, médiane de cinq mesures de la requête serveur avec un compte administrateur. Dossier de 155 résultats : 706 → 40 ms et 4 964 → 314 requêtes SQL. Recherche dans le dossier : 561 → 32 ms. Recherche globale : 568 → 473 ms. Résultats, ordre et droits identiques sur les scénarios vérifiés, y compris avec un compte aux droits limités. Le banc local est conservé dans `.tools/js-lot2/`.
+
+Recette du ZIP installé sur un WordPress isolé. Installation vierge, filtres, tris et droits de la Bibliothèque passent. Les 158 tests PHPUnit, les 8 tests JavaScript et les scénarios Chromium/Firefox passent pour l’accueil, les dossiers, la recherche, la fiche document, les séparateurs ordinateur/mobile, Publication et le sélecteur Send.
+
+ZIP cumulatif de préproduction `build/filewarden-1.0.0-preprod-js-lot-2.zip`, SHA-256 `a963385d3070c4a48b1c837374ed6c425780d9fe8bcb0b7666588c688fad15a6`. Les 432 entrées ont été comparées aux sources. La 1.0.1 reste la version prévue pour la publication.
+
+# Optimisation JavaScript — Lot 1
+
+Lot Publication et sélecteur Send autorisé pour la préproduction. Base locale `7359483`, version du plugin 1.0.0. Publication examine les éléments ajoutés et libère les observateurs des cadres retirés. Send interrompt côté navigateur les lectures remplacées ou abandonnées.
+
+Le mainteneur a retenu la version **1.0.1** pour la future release d’optimisation JavaScript. Il teste Publication et Send dans le WordPress local et transmettra ses retours avant la préparation de la release.
+
+Maquette validée pour les réglages de blocage. Deux séparateurs bleu-gris de 1 px à hauteur des champs, chacun à mi-distance des contrôles voisins, unité « min » comprise. La présentation mobile empile les champs.
+
+Sur le scénario isolé Chromium/Firefox, 100 changements hors Publication donnent 100 recherches dans toute la page avant et 0 après. Les lectures Send devenues inutiles passent de 0 à 2 annulations sur 2. `tests/publication-send-browser.cjs` reproduit les mesures avec la référence Git en argument. Le workflow de recette intègre ce scénario.
+
+Recette locale du ZIP. Les 8 tests JavaScript et les 158 tests PHPUnit (670 assertions) passent. Les parcours Send et Receive, les délégations et les droits hérités passent sous WordPress 6.8. Sous WordPress 7.2, Gutenberg et Elementor affichent les dossiers publics et refusent les dossiers réservés dans Chromium et Firefox. Le scénario Send historique attend un HTTP 403 pour l’écran interdit. La comparaison ciblée avec le ZIP stable officiel confirme un HTTP 404 dans les deux cas sous WordPress 7.2.
+
+ZIP de préproduction `build/filewarden-1.0.0-preprod-js-lot-1.zip`, SHA-256 `17f586e7d4be6b2402576d9eb82fe897c465ebf527387aa0c573a9fee03fcfcd`. L’archive a été comparée aux sources et les liens internes ont été vérifiés. Le champ `Tested up to` vaut 7.2 dans ce ZIP et dans la stable téléchargée depuis GitHub.
+
 # RC5 — préproduction locale
 
 Assistant, lot visuel 4 : fermeture et confirmation du stockage en clair, chevrons de Publication et bouton de relance avec flèche circulaire dans les réglages.

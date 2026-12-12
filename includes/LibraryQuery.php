@@ -41,27 +41,38 @@ final class LibraryQuery {
 	public static function rows( DocumentService $service, $folder, array $filters, $trash = false ) {
 		global $wpdb;
 		$service->require_capability( $trash ? 'filewarden_delete_files' : 'filewarden_manage_permissions' );
-		$after  = $filters['after'] ? get_gmt_from_date( $filters['after'] . ' 00:00:00' ) : '';
-		$before = $filters['before'] ? get_gmt_from_date( $filters['before'] . ' 23:59:59' ) : '';
-		$rows   = array();
-		for ( $offset = 0; ; $offset += 100 ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- Only two constant NULL clauses; constant clauses and prepared identifiers/pagination; no user SQL fragments.
-			$batch = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE purging = 0 AND trashed_at IS ' . ( $trash ? 'NOT NULL' : 'NULL' ) . ' ORDER BY id LIMIT 100 OFFSET %d', $wpdb->prefix . 'filewarden_documents', $offset ), ARRAY_A );
+		$after   = $filters['after'] ? get_gmt_from_date( $filters['after'] . ' 00:00:00' ) : '';
+		$before  = $filters['before'] ? get_gmt_from_date( $filters['before'] . ' 23:59:59' ) : '';
+		$search  = remove_accents( $filters['search'] );
+		$user    = wp_get_current_user();
+		$table   = $wpdb->prefix . 'filewarden_documents';
+		$last_id = 0;
+		$rows    = array();
+		$paths   = array();
+		$trashed = $trash ? 'NOT NULL' : 'NULL';
+		do {
+			// The folder and cursor narrow the SQL scan. Authorization still runs on every candidate.
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only the literal NULL clauses are interpolated; all values are prepared.
+			$query = null === $folder
+				? $wpdb->prepare( "SELECT * FROM %i WHERE purging = 0 AND trashed_at IS $trashed AND id > %d ORDER BY id LIMIT 100", $table, $last_id )
+				: $wpdb->prepare( "SELECT * FROM %i WHERE purging = 0 AND trashed_at IS $trashed AND folder_id = %d AND id > %d ORDER BY id LIMIT 100", $table, $folder, $last_id );
+			$batch = $wpdb->get_results( $query, ARRAY_A );
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			if ( $wpdb->last_error ) {
 				throw new \RuntimeException( 'Library unavailable.' );
 			}
+			$batch_size = count( $batch );
 			foreach ( $batch as $row ) {
+				$last_id               = (int) $row['id'];
 				$row['policy']         = json_decode( $row['policy'], true );
 				$row['retained_rules'] = empty( $row['retained_rules'] ) ? array() : json_decode( $row['retained_rules'], true );
 				$visible               = $row;
 				unset( $visible['trashed_at'] );
-				if ( ! $service->permissions->can_read( $visible, wp_get_current_user() ) ) {
+				if ( ! $service->permissions->can_read( $visible, $user ) ) {
 					continue;
 				}
-				if ( null !== $folder && (int) $row['folder_id'] !== $folder ) {
-					continue;
-				}
-				if ( '' !== $filters['search'] && false === stripos( remove_accents( $row['name'] ), remove_accents( $filters['search'] ) ) && false === stripos( remove_accents( $row['description'] ?? '' ), remove_accents( $filters['search'] ) ) ) {
+				$name_matches = '' === $search || false !== stripos( remove_accents( $row['name'] ), $search );
+				if ( ! $name_matches && false === stripos( remove_accents( $row['description'] ?? '' ), $search ) ) {
 					continue;
 				}
 				if ( '' !== $filters['type'] && strtolower( pathinfo( $row['name'], PATHINFO_EXTENSION ) ) !== $filters['type'] ) {
@@ -73,14 +84,15 @@ final class LibraryQuery {
 				if ( ( '' !== $filters['min_size'] && (int) $row['size'] < (int) $filters['min_size'] * 1024 ) || ( '' !== $filters['max_size'] && (int) $row['size'] > (int) $filters['max_size'] * 1024 ) ) {
 					continue;
 				}
-				$row['description_match'] = '' !== $filters['search'] && false === stripos( remove_accents( $row['name'] ), remove_accents( $filters['search'] ) );
-				$row['location']          = DocumentCollection::path( $service->repository, (int) $row['folder_id'] );
+				$location = (int) $row['folder_id'];
+				if ( ! array_key_exists( $location, $paths ) ) {
+					$paths[ $location ] = DocumentCollection::path( $service->repository, $location );
+				}
+				$row['description_match'] = ! $name_matches;
+				$row['location']          = $paths[ $location ];
 				$rows[]                   = $row;
 			}
-			if ( count( $batch ) < 100 ) {
-				break;
-			}
-		}
+		} while ( 100 === $batch_size );
 		list( $key, $direction ) = explode( '_', $filters['sort'] );
 		usort(
 			$rows,

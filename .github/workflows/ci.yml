@@ -85,6 +85,7 @@ jobs:
         run: |
           npm install --prefix /tmp/fw-browser --ignore-scripts --no-audit --no-fund playwright@1.65.0
           node /tmp/fw-browser/node_modules/playwright/cli.js install --with-deps chromium
+          NODE_PATH=/tmp/fw-browser/node_modules node tests/publication-send-browser.cjs
           php -S 127.0.0.1:8080 -t /tmp/fw-fresh > /tmp/fw-fresh-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
@@ -140,6 +141,7 @@ jobs:
           - {version: '1.0.0-rc.3', schema: '9'}
           - {version: '1.0.0-rc.4', schema: '9'}
           - {version: '1.0.0-rc.5', schema: '9'}
+          - {version: '1.0.0', schema: '9'}
     services:
       mysql:
         image: mysql:8.0
@@ -239,7 +241,7 @@ jobs:
           FILEWARDEN_SECURITY_FIXTURE="$FILEWARDEN_ACCEPTANCE_DIR/security-http-fixture.json" python3 tests/security-http.py
       - name: Preserve the exact ZIP installed and tested
         uses: actions/upload-artifact@v4
-        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.0-rc.5'
+        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.0'
         with:
           name: filewarden-tested-candidate
           path: build/filewarden-*.zip

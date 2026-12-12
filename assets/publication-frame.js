@@ -1,16 +1,19 @@
 /* Resize only FileWarden's same-origin frames, without sending document metadata. */
 (() => {
+    const selector = 'iframe.filewarden-publication-frame';
+    const frames = new WeakMap();
     const attach = frame => {
-        if (frame.dataset.fwResize) return;
+        if (frames.has(frame)) return;
         frame.dataset.fwResize = '1';
         frame.style.border = '0';
         frame.style.display = 'block';
         frame.style.width = '100%';
         let observer;
         const resize = () => {
-            if (observer) observer.disconnect();
+            observer?.disconnect();
+            observer = undefined;
             try {
-                const main = frame.contentDocument.querySelector('main');
+                const main = frame.contentDocument?.querySelector('main');
                 if (!main) return;
                 const source = new URL(frame.contentWindow.location.href);
                 if (source.origin === location.origin && source.searchParams.get('action') === 'filewarden_folder' && !main.dataset.fwPopupBound) {
@@ -29,16 +32,40 @@
                         } catch (_) { /* Keep the native WordPress sign-in link as fallback. */ }
                     });
                 }
-                const update = () => { frame.height = String(Math.ceil(main.getBoundingClientRect().height) + 4); };
+                const update = () => {
+                    const height = String(Math.ceil(main.getBoundingClientRect().height) + 4);
+                    if (frame.height !== height) frame.height = height;
+                };
                 update();
                 if (typeof ResizeObserver !== 'undefined') { observer = new ResizeObserver(update); observer.observe(main); }
             } catch (_) { /* A redirected login page may be cross-origin. Keep the fallback height. */ }
         };
+        frames.set(frame, () => {
+            observer?.disconnect();
+            frame.removeEventListener('load', resize);
+            delete frame.dataset.fwResize;
+            frames.delete(frame);
+        });
         frame.addEventListener('load', resize);
         resize();
     };
-    const scan = () => document.querySelectorAll('iframe.filewarden-publication-frame').forEach(attach);
-    scan();
+    const visit = (nodes, match, callback) => {
+        for (const node of nodes) {
+            if (node.nodeType !== Node.ELEMENT_NODE) continue;
+            if (node.matches(match)) callback(node);
+            if (node.firstElementChild) node.querySelectorAll(match).forEach(callback);
+        }
+    };
+    document.querySelectorAll(selector).forEach(attach);
     // Elementor can insert shortcode frames after the initial page load.
-    new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(changes => {
+        for (const change of changes) {
+            visit(change.addedNodes, selector, frame => {
+                if (document.contains(frame)) attach(frame);
+            });
+            visit(change.removedNodes, 'iframe', frame => {
+                if (!document.contains(frame)) frames.get(frame)?.();
+            });
+        }
+    }).observe(document.documentElement, { childList: true, subtree: true });
 })();

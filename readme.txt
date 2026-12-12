@@ -3,7 +3,7 @@ Contributors: mikapst
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Private document management, inherited access rules and encrypted library migrat
 
 == Description ==
 
-FileWarden provides a private document library and shortcode folder publication for single-site WordPress. Version 1.0.0 is the first stable GitHub release.
+FileWarden provides a private document library and shortcode folder publication for single-site WordPress.
 
 * First-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
@@ -54,6 +54,12 @@ Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewar
 
 == Changelog ==
 
+= 1.0.1 =
+* Library: accessible subfolder cards, a parent folder link, and faster folder listings and searches.
+* Viewer: shared toolbar for admin previews and standalone views, a single close button, and faster PDF startup.
+* Publication and Send: less background browser work and cancellation of obsolete document-picker requests.
+* Settings: clearer layout for temporary IP blocking. Removed the development notice from the Library.
+
 = 1.0.0 =
 * First stable release based on RC5, with guided setup and encryption by default in custom private storage.
 
@@ -75,6 +81,9 @@ Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewar
 * First public Alpha of the document library, publication, audit and encrypted migration features.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Back up the WordPress database and storage together before updating. This release improves Library navigation, previews and performance.
 
 = 1.0.0 =
 Back up the WordPress database and storage together. Existing RC5 settings and stored documents are retained.

@@ -93,6 +93,67 @@
 .fw-workspace .fw-breadcrumbs a:hover{text-decoration:underline}
 .fw-workspace .fw-breadcrumbs [aria-current]{font-weight:600;color:var(--fw-brand-navy)}
 .fw-workspace .fw-creation-actions{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 24px}
+.fw-workspace .fw-folder-panel {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+    padding:15px;
+    border:1px solid var(--fw-line);
+    border-radius:11px;
+}
+.fw-workspace .fw-folder-panel h3 {margin:0 0 9px;font-size:15px;color:var(--fw-brand-navy)}
+.fw-workspace .fw-folder-return .button {justify-content:flex-start;overflow-wrap:anywhere}
+.fw-workspace .fw-folder-return .fw-action-icon {flex:none}
+.fw-icon-folder-up {--fw-action-icon:url('icons/folder-up.svg')}
+.fw-workspace .fw-subfolders ul {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+.fw-workspace .fw-subfolders li {display:flex;min-width:0;margin:0}
+.fw-workspace .fw-subfolder-card {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    min-height:53px;
+    padding:8px 12px;
+    color:var(--fw-brand-navy);
+    background:var(--fw-control-soft);
+    border:1px solid var(--fw-line);
+    border-inline-start:3px solid var(--fw-brand-slate);
+    border-radius:7px;
+    font-weight:600;
+    text-decoration:none;
+}
+.fw-workspace .fw-subfolder-card:hover {background:var(--fw-control-hover)}
+.fw-workspace .fw-subfolder-card .fw-action-icon {flex:none;width:20px;height:20px;color:var(--fw-brand-slate)}
+.fw-workspace .fw-subfolder-name {flex:1;min-width:0;overflow-wrap:anywhere}
+.fw-workspace .fw-subfolder-chevron {
+    flex:none;
+    width:6px;
+    height:6px;
+    color:var(--fw-brand-slate);
+    border-block-start:1px solid currentColor;
+    border-inline-end:1px solid currentColor;
+    rotate:45deg;
+}
+.fw-workspace .fw-subfolder-chevron:dir(rtl) {rotate:-45deg}
+.fw-workspace .fw-folder-documents {min-width:0}
+.fw-workspace .fw-subfolders + .fw-folder-documents {border-top:1px solid var(--fw-line);padding-top:12px}
+.fw-workspace .fw-folder-documents .fw-library-count {margin:0 0 10px}
+.fw-workspace .fw-folder-empty {margin:0;padding:12px;background:var(--fw-control-soft);color:var(--fw-brand-slate);border-radius:7px}
+@media(max-width:782px) {
+    .fw-workspace .fw-folder-panel {padding:12px}
+    .fw-workspace .fw-subfolders ul {grid-template-columns:minmax(0,1fr)}
+    .wp-core-ui .fw-workspace .fw-folder-return .button {min-height:44px}
+}
+@media(pointer:coarse) {
+    .wp-core-ui .fw-workspace .fw-folder-return .button {min-height:44px}
+}
 .fw-workspace .fw-task{border-top:1px solid var(--fw-line);padding-top:18px}
 .fw-workspace .fw-task-cancel{display:inline-block;color:var(--fw-brand-slate);margin-top:12px}
 .fw-workspace .fw-root-location{padding:12px 14px;background:var(--fw-control-soft);color:var(--fw-brand-slate);border-radius:8px}
@@ -662,8 +723,6 @@ body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,se
 .wp-core-ui .fw-workspace .fw-send-actions .button.fw-close-deposit,.wp-core-ui .fw-workspace .button.fw-close-deposit {background:var(--fw-control-soft);border:1px solid var(--fw-action-danger);color:var(--fw-action-danger)}
 .fw-workspace .fw-attempt-panel {padding:18px;border:1px solid var(--fw-line);border-radius:12px;margin:16px 0;background:var(--fw-brand-white)}
 .fw-attempt-switch {display:flex;align-items:center;gap:8px;font-weight:600}
-.fw-attempt-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:16px}
-.fw-attempt-fields label,.fw-attempt-fields input {display:block;width:100%;box-sizing:border-box}
 .fw-attempt-panel [data-attempt-summary] {padding:10px 12px;border-left:3px solid var(--fw-brand-slate);background:var(--fw-control-soft);border-radius:5px}
 .fw-attempt-scroll {overflow:auto}
 .fw-attempt-scroll td {vertical-align:middle}
@@ -700,11 +759,8 @@ body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,se
 
 .fw-workspace .fw-global-trash > h2:first-child {margin-top:0}
 .fw-workspace .fw-attempt-panel {background:transparent;border:0;border-top:1px solid var(--fw-line);border-radius:0;padding:20px 0 0;margin-top:24px}
-.fw-workspace .fw-attempt-fields {display:flex;flex-wrap:wrap;gap:12px 24px}
-.fw-workspace .fw-attempt-fields input[type=number] {width:8ch}
 .fw-workspace .fw-settings-panel > h2 {display:flex;align-items:center;gap:10px}
 .fw-workspace .fw-settings-panel > h2 :is(.fw-settings-icon,.fw-action-icon) {width:1em;height:1em;margin:0;color:inherit;background-color:currentColor}
-@media(max-width:600px){.fw-workspace .fw-attempt-fields{flex-direction:column}}
 
 .fw-workspace .fw-trash-table .fw-header-selection {margin-inline-end:8px}
 .fw-send-picker [data-group=folders] {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px}
@@ -719,11 +775,33 @@ body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,se
 .fw-icon-users {--fw-action-icon:url('icons/users.svg')}
 .fw-icon-bell {--fw-action-icon:url('icons/bell.svg')}
 .fw-attempt-panel > h4 {display:flex;align-items:center;gap:8px;font-size:15px;margin:15px 0 6px}
-.fw-workspace .fw-attempt-fields .fw-interval {display:flex;align-items:center;gap:6px}
+.fw-workspace .fw-attempt-fields {
+    --fw-attempt-column-gap:16px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:12px var(--fw-attempt-column-gap);
+    max-width:500px;
+    margin-top:16px;
+}
+.fw-attempt-fields > label {display:flex;flex-direction:column;justify-content:space-between}
+.fw-attempt-fields .fw-interval {display:flex;align-items:center}
+.fw-workspace .fw-attempt-fields input[type=number] {flex:none;width:8ch;margin-inline:0}
+.fw-attempt-unit {margin-inline-start:6px}
+.fw-attempt-fields > label:not(:last-child) .fw-interval::after {
+    content:"";
+    flex:1;
+    height:28px;
+    margin-inline-end:calc(-1 * var(--fw-attempt-column-gap));
+    background:linear-gradient(var(--fw-line),var(--fw-line)) center / 1px 100% no-repeat;
+    pointer-events:none;
+}
+@media(max-width:560px) {
+    .fw-workspace .fw-attempt-fields {grid-template-columns:1fr}
+    .fw-attempt-fields > label:not(:last-child) .fw-interval::after {content:none}
+}
 
 /* Give the security table the available panel width. */
 .fw-settings form:has(#fw-settings-storage:not([hidden])), .fw-settings #fw-settings-storage {max-width:none;min-width:0}
-.fw-workspace .fw-attempt-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:500px}
 .fw-settings .fw-attempt-scroll table {width:100%;min-width:610px;table-layout:auto}
 .fw-attempt-scroll :is(td,th) {white-space:nowrap}
 .fw-attempt-scroll th:first-child {min-width:145px}
@@ -738,7 +816,6 @@ body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,se
 .fw-send-upload {text-align:center;border:1px dashed var(--fw-brand-slate)}
 .fw-send-upload input {display:block;max-width:100%;margin:8px auto}
 .fw-notify-recipient[hidden],.fw-notify-recipient label[hidden],.fw-send-upload[hidden] {display:none}
-@media(max-width:560px){.fw-workspace .fw-attempt-fields{grid-template-columns:1fr}}
 
 .fw-receive dialog.fw-deposit-editor {
     width:min(600px,calc(100vw - 32px));

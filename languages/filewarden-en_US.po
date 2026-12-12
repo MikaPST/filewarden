@@ -276,9 +276,6 @@ msgstr "The parent folder rules will be inherited according to FileWarden permis
 msgid "Documents can inherit this folder’s access rules. Creating a folder does not publish its content."
 msgstr "Documents can inherit this folder’s access rules. Creating a folder does not publish its content."
 
-msgid "Development version. Validate deployment security before sharing confidential documents."
-msgstr "Development version. Validate deployment security before sharing confidential documents."
-
 msgid "This folder or action is unavailable. Return to Documents and check your permissions."
 msgstr "This folder or action is unavailable. Return to Documents and check your permissions."
 
@@ -1832,6 +1829,15 @@ msgstr "Folder navigation"
 
 msgid "Subfolders"
 msgstr "Subfolders"
+
+msgid "Go up to %s"
+msgstr "Go up to %s"
+
+msgid "Go up to the library"
+msgstr "Go up to the library"
+
+msgid "No documents at this level."
+msgstr "No documents at this level."
 
 msgid "Search documents…"
 msgstr "Search documents…"

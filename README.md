@@ -10,12 +10,12 @@
   <img src="https://img.shields.io/badge/WordPress-6.8%2B-21759b" alt="WordPress 6.8 minimum" />
 </p>
 
-<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/v1.0.0/README.en.md">English</a><br />
-<a href="https://github.com/MikaPST/filewarden/releases/tag/v1.0.0">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.0.0.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
+<p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/main/README.en.md">English</a><br />
+<a href="https://github.com/MikaPST/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.0.1.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
 
 FileWarden est une extension WordPress libre qui permet de classer des documents privés, de publier un dossier sur une page, d’envoyer un fichier par lien temporaire ou d’en recevoir d’un partenaire. Les fichiers sont hébergés sur votre serveur. Vous choisissez qui peut les consulter.
 
-**[Télécharger le ZIP installable 1.0.0](https://github.com/MikaPST/filewarden/releases/download/v1.0.0/filewarden-1.0.0.zip)** · [Notes de version et empreinte SHA-256](https://github.com/MikaPST/filewarden/releases/tag/v1.0.0) · [Guides du projet](https://filewarden.org/docs/index.html)
+**[Télécharger le ZIP installable](https://github.com/MikaPST/filewarden/releases/latest)** · [Évolutions de la 1.0.1](docs/releases/v1.0.1.md) · [Guides du projet](https://filewarden.org/docs/index.html)
 
 ## Quatre usages
 

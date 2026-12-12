@@ -15,11 +15,20 @@
 .filewarden-sources label:has(input:checked) { border-color: #2271b1; background: #f0f6fc; }
 .filewarden-admin [data-filewarden-source] { padding: 16px; background: #f6f7f7; border-radius: 4px; }
 .filewarden-admin [data-filewarden-source][hidden] { display: none; }
-.filewarden-preview-dialog { width: 96vw; max-width: 1600px; height: 94vh; max-height: 94vh; padding: 8px; border: 0; border-radius: 8px; background: #15161a; }
+.filewarden-preview-dialog { width: 96vw; max-width: 1600px; height: 94dvh; max-height: 94dvh; padding: 0; border: 0; border-radius: 8px; background: #eef2f6; overflow: hidden; }
 .filewarden-preview-dialog::backdrop { background: #000b; }
-.filewarden-preview-dialog[open] { display: flex; flex-direction: column; gap: 8px; }
-.filewarden-preview-dialog > button { align-self: flex-end; }
-.filewarden-preview-dialog iframe { width: 100%; flex: 1; min-height: 0; border: 0; }
+.filewarden-preview-dialog[open] { display: block; }
+.filewarden-preview-dialog > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.filewarden-preview-dialog > .fw-viewer-close {
+    position:absolute; inset-block-start:9px; inset-inline-end:10px; z-index:1;
+    display:grid; place-items:center; width:36px; height:36px; padding:0;
+    border:1px solid #dce4ee; border-radius:6px; background:#fff; color:#1c2942; font-size:23px; cursor:pointer;
+}
+.filewarden-preview-dialog > .fw-viewer-close:focus-visible:not(.fw-viewer-close-pointer-entry) { outline:2px solid #3b556d; outline-offset:2px; }
+.filewarden-preview-dialog > .fw-viewer-close-pointer-entry:focus-visible { outline:none; }
+@media(pointer:coarse) {
+    .filewarden-preview-dialog > .fw-viewer-close { width:44px; height:44px; }
+}
 
 .filewarden-access{background:#fff;border:1px solid #c3c4c7;border-left:4px solid #2271b1;border-radius:6px;padding:12px 18px;margin:16px 0}.filewarden-access h3{margin-top:0}.filewarden-policy{display:inline-block;background:#edf3f8;color:#23415d;border:1px solid #ccdbea;border-radius:6px;padding:4px 9px;font-weight:600}.filewarden-rules{min-width:180px;max-width:360px}.filewarden-rules details,.filewarden-access details{margin-top:8px}.filewarden-rules summary,.filewarden-access summary{cursor:pointer;color:#385b7d}.filewarden-type{width:54px;text-align:center}.filewarden-documents td,.filewarden-documents th{vertical-align:middle}.filewarden-folders .filewarden-policy{margin-left:12px}#fw-shortcode{width:min(100%,620px)}
 

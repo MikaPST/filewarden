@@ -40,6 +40,12 @@ final class AdminWorkspace {
 	 */
 	private $ancestors = array();
 
+	/** Readable direct children collected while rendering the tree.
+	 *
+	 * @var array<int, string>
+	 */
+	private $folder_children = array();
+
 	/**
 	 * Initialize the workspace.
 	 *
@@ -84,6 +90,21 @@ final class AdminWorkspace {
 		);
 	}
 
+	/** Open a folder in its default documents view.
+	 *
+	 * @param int $folder Folder ID or zero for the library root.
+	 * @return string Folder URL.
+	 */
+	private function folder_url( $folder ) {
+		return $this->url(
+			array(
+				'folder_id'  => $folder,
+				'tab'        => 'documents',
+				'collection' => false,
+			)
+		);
+	}
+
 	/**
 	 * Render the selected task and an optional action inspector.
 	 *
@@ -92,6 +113,8 @@ final class AdminWorkspace {
 	public function render() {
 		ob_start();
 		try {
+			$this->folder_children = array();
+
 			$this->folder = RestController::integer( $this->input( 'folder_id', '0' ) );
 			$this->tab    = $this->input( 'tab', 'documents' );
 			if ( 'trash' === $this->tab ) {
@@ -162,7 +185,7 @@ final class AdminWorkspace {
 					)
 				)
 			) . '"><span class="dashicons dashicons-archive" aria-hidden="true"></span><span>' . esc_html__( 'Documents to classify', 'filewarden' ) . ( $recovery_count > 0 ? ' <span class="fw-recovery-count" aria-label="' . esc_attr( $recovery_label ) . '">' . esc_html( number_format_i18n( $recovery_count ) ) . '</span>' : '' ) . '</span><small class="fw-unfiled-badge">' . esc_html__( 'Not published', 'filewarden' ) . '</small></a>';
-			$this->tree( 0, array() );
+			$has_folders = $this->tree( 0, array() );
 			if ( isset( $tasks['folder'] ) ) {
 				echo '<a class="fw-tree-create" href="' . esc_url(
 					$this->url(
@@ -175,8 +198,9 @@ final class AdminWorkspace {
 				) . '"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create folder', 'filewarden' ) . '</a>';
 			}
 			echo '</aside><section class="fw-content">';
+			$parent = null;
 			if ( ! $overview ) {
-				$this->breadcrumbs();
+				$parent = $this->breadcrumbs();
 				echo '<div class="fw-folder-heading"><div class="fw-folder-title"><h2>' . esc_html( $current['name'] ) . '</h2>';
 				if ( $this->folder ) {
 					LibraryConsole::rename_button( 'folder', $this->folder, $current['name'] );
@@ -194,7 +218,7 @@ final class AdminWorkspace {
 			if ( 'documents' === $this->tab || 'trash' === $this->tab ) {
 				if ( ! $this->folder && 'unfiled' !== $this->input( 'collection' ) && 'documents' === $this->tab && 'all' !== $this->input( 'scope' ) ) {
 					$this->search_form();
-					echo '<div class="fw-folder-welcome"><span class="fw-welcome-icon" aria-hidden="true"></span><h2>' . esc_html( count( $this->service->folder_choices() ) > 1 ? __( 'Open a folder', 'filewarden' ) : __( 'Create your first folder', 'filewarden' ) ) . '</h2><p>' . esc_html__( 'Select a folder in the sidebar to view its documents or create a new folder.', 'filewarden' ) . '</p>';
+					echo '<div class="fw-folder-welcome"><span class="fw-welcome-icon" aria-hidden="true"></span><h2>' . esc_html( $has_folders ? __( 'Open a folder', 'filewarden' ) : __( 'Create your first folder', 'filewarden' ) ) . '</h2><p>' . esc_html__( 'Select a folder in the sidebar to view its documents or create a new folder.', 'filewarden' ) . '</p>';
 					if ( isset( $tasks['folder'] ) ) {
 						echo '<a class="button button-primary" href="' . esc_url( $this->url( array( 'tab' => 'folder' ) ) ) . '"><span class="fw-action-icon fw-icon-folder-plus" aria-hidden="true"></span>' . esc_html__( 'Create folder', 'filewarden' ) . '</a>'; }
 					if ( isset( $tasks['add'] ) ) {
@@ -211,7 +235,18 @@ final class AdminWorkspace {
 				} else {
 					if ( ! $this->folder && 'unfiled' !== $this->input( 'collection' ) && 'all' === $this->input( 'scope' ) ) {
 						$this->search_form(); }
-					$this->listing(); }
+					$folder_view = $this->folder > 0 && 'all' !== $this->input( 'scope' );
+					if ( $folder_view ) {
+						echo '<div class="fw-folder-panel">';
+						$this->folder_navigation( $parent );
+						echo '<section class="fw-folder-documents" aria-labelledby="fw-folder-documents-title"><h3 id="fw-folder-documents-title">' . esc_html__( 'Documents', 'filewarden' ) . '</h3>';
+					}
+					$this->listing( $folder_view );
+					if ( $folder_view ) {
+						echo '</section></div>';
+					}
+					$this->listing_footer();
+				}
 			} elseif ( 'add' === $this->tab ) {
 				echo '<section class="fw-task"><h2>' . esc_html__( 'Add documents', 'filewarden' ) . '</h2><p>' . esc_html__( 'Choose a source, then check the destination and access rules.', 'filewarden' ) . '</p>';
 				try {
@@ -223,7 +258,7 @@ final class AdminWorkspace {
 				$this->cancel_task();
 				echo '</section>';
 			} else {
-				echo '<section class="fw-task"><h2>' . esc_html( ! $this->folder && count( $this->service->folder_choices() ) < 2 ? __( 'Create your first folder', 'filewarden' ) : __( 'Create folder', 'filewarden' ) ) . '</h2>';
+				echo '<section class="fw-task"><h2>' . esc_html( ! $this->folder && ! $has_folders ? __( 'Create your first folder', 'filewarden' ) : __( 'Create folder', 'filewarden' ) ) . '</h2>';
 				$this->ui->form_start( 'folder' );
 				echo '<p><label for="fw-name">' . esc_html__( 'Folder name', 'filewarden' ) . '</label><input id="fw-name" name="name" maxlength="255" required></p>';
 				if ( $this->folder ) {
@@ -242,7 +277,7 @@ final class AdminWorkspace {
 			if ( $panel ) {
 				$this->panel( $panel, $current );
 			}
-			echo '</div><p class="fw-footnote">' . esc_html__( 'Development version. Validate deployment security before sharing confidential documents.', 'filewarden' ) . '</p></div>';
+			echo '</div></div>';
 			ob_end_flush();
 		} catch ( \Throwable $error ) {
 			ob_end_clean();
@@ -310,7 +345,10 @@ final class AdminWorkspace {
 		) . '">' . esc_html__( 'Cancel', 'filewarden' ) . '</a>';
 	}
 
-	/** Resolve only authorized ancestors; never expose an unreadable parent. */
+	/** Resolve only authorized ancestors; never expose an unreadable parent.
+	 *
+	 * @return array|null Immediate authorized parent, virtual root, or null on incomplete ancestry.
+	 */
 	private function breadcrumbs() {
 		$path  = array();
 		$next  = $this->folder;
@@ -320,13 +358,13 @@ final class AdminWorkspace {
 			$seen[ $next ] = true;
 			$row           = $this->service->repository->folder( $next );
 			if ( ! $row || ! $this->service->permissions->can_read( $row, wp_get_current_user() ) ) {
-				return;
+				return null;
 			}
 			$path[] = $row;
 			$next   = (int) $row['parent_id'];
 		}
 		if ( $next || count( $path ) < 1 ) {
-			return;
+			return null;
 		}
 		echo '<nav class="fw-breadcrumbs" aria-label="' . esc_attr__( 'Folder path', 'filewarden' ) . '"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span><ol>';
 		foreach ( array_reverse( $path ) as $row ) {
@@ -334,19 +372,32 @@ final class AdminWorkspace {
 			if ( (int) $row['id'] === $this->folder ) {
 				echo '<span aria-current="page">' . esc_html( $row['name'] ) . '</span>';
 			} else {
-				echo '<a href="' . esc_url(
-					$this->url(
-						array(
-							'folder_id' => $row['id'],
-							'tab'       => 'documents',
-							'panel'     => false,
-						)
-					)
-				) . '">' . esc_html( $row['name'] ) . '</a>';
+				echo '<a href="' . esc_url( $this->folder_url( (int) $row['id'] ) ) . '">' . esc_html( $row['name'] ) . '</a>';
 			}
 			echo '</li>';
 		}
 		echo '</ol></nav>';
+		return $path[1] ?? array( 'id' => 0 );
+	}
+
+	/** Render the one-level navigation using the same readable folders as the tree.
+	 *
+	 * @param array|null $parent_folder Authorized parent or the virtual library root.
+	 */
+	private function folder_navigation( ?array $parent_folder ) {
+		if ( null !== $parent_folder ) {
+			/* translators: %s: name of the parent folder. */
+			$label = $parent_folder['id'] ? sprintf( __( 'Go up to %s', 'filewarden' ), $parent_folder['name'] ) : __( 'Go up to the library', 'filewarden' );
+			echo '<div class="fw-folder-return"><a class="button fw-button-accent" href="' . esc_url( $this->folder_url( (int) $parent_folder['id'] ) ) . '"><span class="fw-action-icon fw-icon-folder-up" aria-hidden="true"></span>' . esc_html( $label ) . '</a></div>';
+		}
+		if ( ! $this->folder_children ) {
+			return;
+		}
+		echo '<section class="fw-subfolders" aria-labelledby="fw-subfolders-title"><h3 id="fw-subfolders-title">' . esc_html__( 'Subfolders', 'filewarden' ) . '</h3><ul>';
+		foreach ( $this->folder_children as $id => $name ) {
+			echo '<li><a class="fw-subfolder-card" href="' . esc_url( $this->folder_url( $id ) ) . '"><span class="fw-action-icon fw-icon-folder-open" aria-hidden="true"></span><span class="fw-subfolder-name">' . esc_html( $name ) . '</span><span class="fw-subfolder-chevron" aria-hidden="true"></span></a></li>';
+		}
+		echo '</ul></section>';
 	}
 
 	/** Render safe post-operation feedback. */
@@ -439,12 +490,14 @@ final class AdminWorkspace {
 	 *
 	 * @param int   $parent_id Parent ID.
 	 * @param array $seen Ancestry guard.
+	 * @return bool Whether a readable child was displayed.
 	 */
 	private function tree( $parent_id, array $seen ) {
 		if ( count( $seen ) >= 100 || isset( $seen[ $parent_id ] ) ) {
-			return;
+			return false;
 		}
 		$seen[ $parent_id ] = true;
+		$has_folders        = false;
 		echo '<ul>';
 		for ( $offset = 0; ; $offset += 100 ) {
 			$rows = $this->service->repository->folders( $parent_id, $offset );
@@ -452,18 +505,15 @@ final class AdminWorkspace {
 				if ( ! $this->service->permissions->can_read( $row, wp_get_current_user() ) ) {
 					continue;
 				}
+				$has_folders = true;
+				$id          = (int) $row['id'];
+				if ( $parent_id && $this->folder === $parent_id ) {
+					$this->folder_children[ $id ] = $row['name'];
+				}
 				/* translators: %s: authorized folder name. */
 				$toggle_label = sprintf( __( 'Toggle subfolders: %s', 'filewarden' ), $row['name'] );
-				echo '<li class="fw-tree-node' . ( isset( $this->ancestors[ (int) $row['id'] ] ) ? ' fw-tree-ancestor' : '' ) . '"><a class="fw-tree-folder" href="' . esc_url(
-					$this->url(
-						array(
-							'folder_id' => (int) $row['id'],
-							'tab'       => 'documents',
-							'panel'     => false,
-						)
-					)
-				) . '"' . ( $this->folder === (int) $row['id'] ? ' aria-current="location"' : '' ) . '><span class="fw-folder-icon" aria-hidden="true"></span><span>' . esc_html( $row['name'] ) . '</span></a><details open><summary aria-label="' . esc_attr( $toggle_label ) . '"></summary>';
-				$this->tree( (int) $row['id'], $seen );
+				echo '<li class="fw-tree-node' . ( isset( $this->ancestors[ $id ] ) ? ' fw-tree-ancestor' : '' ) . '"><a class="fw-tree-folder" href="' . esc_url( $this->folder_url( $id ) ) . '"' . ( $this->folder === $id ? ' aria-current="location"' : '' ) . '><span class="fw-folder-icon" aria-hidden="true"></span><span>' . esc_html( $row['name'] ) . '</span></a><details open><summary aria-label="' . esc_attr( $toggle_label ) . '"></summary>';
+				$this->tree( $id, $seen );
 				echo '</details></li>';
 			}
 			if ( count( $rows ) < 100 ) {
@@ -471,10 +521,14 @@ final class AdminWorkspace {
 			}
 		}
 		echo '</ul>';
+		return $has_folders;
 	}
 
-	/** Render authorized file rows and contextual actions. */
-	private function listing() {
+	/** Render authorized file rows and contextual actions.
+	 *
+	 * @param bool $folder_view Whether the list is inside the current folder's panel.
+	 */
+	private function listing( $folder_view ) {
 		$trash  = 'trash' === $this->tab;
 		$offset = RestController::integer( $this->input( 'offset', '0' ) );
 		$search = substr( $this->input( 'search' ), 0, 200 );
@@ -488,6 +542,10 @@ final class AdminWorkspace {
 			$filters = LibraryQuery::filters( $_GET );
 			$all     = LibraryQuery::rows( $this->service, 'all' === $filters['scope'] ? null : $this->folder, $filters );
 			$rows    = array_slice( $all, $offset, 13 );
+			if ( $folder_view && ! $all && ! $offset && LibraryQuery::filters( array() ) === $filters ) {
+				echo '<p class="fw-folder-empty">' . esc_html__( 'No documents at this level.', 'filewarden' ) . '</p>';
+				return;
+			}
 			echo '<p class="fw-library-count">' . esc_html( number_format_i18n( count( $all ) ) ) . ' ' . esc_html__( 'authorized documents match this view', 'filewarden' ) . '</p>';
 			LibraryConsole::selection( $this->service, false, 'all' === $filters['scope'] ? null : $this->folder );
 		}
@@ -611,8 +669,13 @@ final class AdminWorkspace {
 				) . '">' . esc_html( $label ) . '</a>';
 			}
 		}
-		echo '</nav><p class="fw-explanation">' . esc_html__( 'A file can restrict access, never broaden the access allowed by its folder. Global-read administrators remain an explicit exception.', 'filewarden' ) . '</p>';
-		if ( ! $trash && $this->folder ) {
+		echo '</nav>';
+	}
+
+	/** Keep the permission explanation and publication action outside the folder panel. */
+	private function listing_footer() {
+		echo '<p class="fw-explanation">' . esc_html__( 'A file can restrict access, never broaden the access allowed by its folder. Global-read administrators remain an explicit exception.', 'filewarden' ) . '</p>';
+		if ( 'trash' !== $this->tab && $this->folder ) {
 			echo '<a class="button button-primary" href="' . esc_url(
 				add_query_arg(
 					array(
