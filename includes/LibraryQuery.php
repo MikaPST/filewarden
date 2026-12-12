@@ -49,15 +49,13 @@ final class LibraryQuery {
 		$last_id = 0;
 		$rows    = array();
 		$paths   = array();
-		$trashed = $trash ? 'NOT NULL' : 'NULL';
 		do {
 			// The folder and cursor narrow the SQL scan. Authorization still runs on every candidate.
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only the literal NULL clauses are interpolated; all values are prepared.
-			$query = null === $folder
-				? $wpdb->prepare( "SELECT * FROM %i WHERE purging = 0 AND trashed_at IS $trashed AND id > %d ORDER BY id LIMIT 100", $table, $last_id )
-				: $wpdb->prepare( "SELECT * FROM %i WHERE purging = 0 AND trashed_at IS $trashed AND folder_id = %d AND id > %d ORDER BY id LIMIT 100", $table, $folder, $last_id );
-			$batch = $wpdb->get_results( $query, ARRAY_A );
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- Only literal NULL clauses are concatenated; database identifiers and values are prepared.
+			$batch = null === $folder
+				? $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE purging = 0 AND trashed_at IS ' . ( $trash ? 'NOT NULL' : 'NULL' ) . ' AND id > %d ORDER BY id LIMIT 100', $table, $last_id ), ARRAY_A )
+				: $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE purging = 0 AND trashed_at IS ' . ( $trash ? 'NOT NULL' : 'NULL' ) . ' AND folder_id = %d AND id > %d ORDER BY id LIMIT 100', $table, $folder, $last_id ), ARRAY_A );
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
 			if ( $wpdb->last_error ) {
 				throw new \RuntimeException( 'Library unavailable.' );
 			}
