@@ -1,13 +1,26 @@
 """Read-only final-ZIP checks for the changed public renderers and same-version cache keys."""
 import hashlib
-import html
+from html.parser import HTMLParser
 import http.cookiejar
 import json
 import os
-import re
 import urllib.error
 import urllib.parse
 import urllib.request
+
+
+class Stylesheets(HTMLParser):
+    """WordPress may change attribute order and quoting between releases."""
+
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'link':
+            link = dict(attrs)
+            if 'stylesheet' in (link.get('rel') or '').lower().split():
+                self.links.append(link)
 
 
 def run(request, admin, reader, anon, fixtures):
@@ -23,9 +36,12 @@ def run(request, admin, reader, anon, fixtures):
         assert status == (404 if '11111111' in route else 200)
         assert 'no-store' in headers['Cache-Control']
         assert 'unsafe-inline' not in headers['Content-Security-Policy']
-        match = re.search(rb'<link rel="stylesheet" href="([^"]+)"', body)
-        assert match, 'Public renderer failed to emit its stylesheet'
-        address = urllib.parse.urlsplit(html.unescape(match[1].decode()))
+        styles = Stylesheets()
+        styles.feed(body.decode('utf-8'))
+        styles.close()
+        assert len(styles.links) == 1, 'Expected one stylesheet on the isolated public response'
+        assert styles.links[0].get('id') == 'filewarden-public-' + stylesheet + '-css'
+        address = urllib.parse.urlsplit(styles.links[0]['href'])
         assert address.path.endswith('/assets/' + stylesheet + '.css')
         status, _, css, _ = request(anon, address.path + '?' + address.query)
         assert status == 200
