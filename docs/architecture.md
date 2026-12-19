@@ -12,11 +12,11 @@ Référence de préparation 1.0.0-rc.2 ; la logique fonctionnelle reste celle de
 | Documents | DocumentService, Lifecycle, LibraryActions, FolderLifecycle | Imports, copies indépendantes, déplacement, corbeille, actions revues |
 | Stockage | StorageService, ManagedStorage, FileIO | Octets privés, chiffrement du mode géré, flux temporaires bornés et nettoyage |
 | Métadonnées | DocumentDescription, ContentDuplicates | Texte privé validé, comparaison exacte des octets et confirmation de doublon |
-| Publication | Publication, Publisher, Viewer, FrontendAppearance | Cadres autorisés, code court, thème partagé et lecteur local PDF.js |
+| Publication | Publication, Publisher, Viewer, FrontendAppearance, PublicAssets | Cadres autorisés, code court, thème partagé et lecteur local PDF.js |
 | Audit | AuditService, AuditHistory, AuditEvents, AuditIp | Traces, filtres, exports/purge revus et réseau facultatif expirant |
 | Migration | BackupManifest, BackupArchive, BackupJobs, BackupService, BackupRestore | Export authentifié, graphe validé, staging privé et activation coordonnée |
 | Santé | Diagnostics, WordPressTables | Observations bornées ; réparation distincte volontaire des trois tables WordPress |
-| Langues | Language et catalogues embarqués | Domaine FileWarden seulement, choix FR/EN indépendant |
+| Langues | Language, paquets de traduction WordPress et repli autonome | Domaine FileWarden seulement, choix FR/EN indépendant |
 
 ## Invariants
 
@@ -33,3 +33,9 @@ Le JS améliore les formulaires et interfaces existants ; le serveur reste autor
 ## Maintenir cette référence
 
 Ne pas transformer une préparation documentaire en refactorisation des droits, du stockage ou de la migration. Toute évolution fonctionnelle suit un lot approuvé et sa recette. [Périmètre](specifications/requirements.md) · [Permissions](permissions.md) · [Sécurité](security.md) · [Tests](testing.md).
+
+### Ressources des pages autonomes
+
+Sur les pages du site, le code court charge une seule fois le script de redimensionnement, même avec plusieurs publications. Les documents autonomes utilisent les files WordPress et limitent le rendu aux ressources de leur écran. Le thème et les autres extensions ne doivent pas fournir le contenu d’un cadre privé. Le style d’apparence conserve le nonce de la politique de sécurité du contenu. Chaque aperçu administratif isolé reçoit sa propre copie des styles, sans script interactif.
+
+Send distingue la console d’administration, le texte à copier et le téléchargement sans script. Receive charge le sélecteur uniquement si le visiteur peut choisir des fichiers. Les écrans de mot de passe et de blocage temporaire conservent leurs contrôles dédiés. La visionneuse charge un module local et réserve le préchargement de PDF.js aux PDF. Les URL des scripts et styles du module public incluent une empreinte de contenu pour les remplacements de ZIP à version identique.

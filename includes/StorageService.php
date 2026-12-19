@@ -1,6 +1,6 @@
 <?php
 /**
- * Private local storage. Never falls back to uploads or a public directory.
+ * Private local storage. Never fall back to an unverified directory.
  *
  * @package FileWarden
  */
@@ -36,6 +36,31 @@ class StorageService {
 	 * @var ManagedStorage|null
 	 */
 	private $managed;
+
+	/** Protected uploads workspace for jobs on sites using custom document storage.
+	 *
+	 * @var ManagedStorage|null
+	 */
+	private $workspace;
+
+	/** Resolve protected uploads independently of a private document override.
+	 *
+	 * @return string Canonical directory.
+	 */
+	public function workspace() {
+		if ( $this->managed ) {
+			$root = $this->root();
+			$this->managed->verify_backups( $root );
+			return $root;
+		}
+		$custom            = $this->root();
+		$this->workspace ??= new ManagedStorage();
+		$root              = $this->workspace->destination();
+		StorageMigration::ready( $root, $custom );
+		$this->workspace->verify_backups( $root );
+		return $root;
+	}
+
 
 	/**
 	 * Initialize service dependencies.
@@ -88,7 +113,17 @@ class StorageService {
 		if ( false === $root || ! FileIO::attempt( fn() => is_dir( $root ) ) || ! FileIO::attempt( fn() => is_readable( $root ) ) || ! FileIO::attempt( fn() => is_writable( $root ) ) || FileIO::attempt( fn() => is_link( $this->configured_path ) ) ) {
 			throw new \RuntimeException( 'Private storage is unavailable.' );
 		}
-		foreach ( $this->public_roots as $public_root ) {
+		$public_roots = $this->public_roots;
+		if ( function_exists( 'wp_upload_dir' ) ) {
+			list( $workspace ) = ManagedStorage::location();
+			$uploads           = dirname( $workspace );
+			if ( file_exists( $uploads ) ) {
+				$public_roots[] = $uploads;
+			} elseif ( self::within( $uploads, $root ) ) {
+				throw new \RuntimeException( 'Private storage overlaps uploads.' );
+			}
+		}
+		foreach ( $public_roots as $public_root ) {
 			if ( ! is_string( $public_root ) || '' === $public_root ) {
 				throw new \RuntimeException( 'Public roots must be known.' );
 			}
@@ -289,8 +324,9 @@ class StorageService {
 	 */
 	public function receive_chunks( $id, $size, callable $produce ) {
 		$state  = null;
+		$path   = $this->path( $id );
 		$key    = $this->managed ? $this->managed->key( $id, true ) : null;
-		$output = FileIO::attempt( fn() => fopen( $this->path( $id ), 'x+b' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$output = FileIO::attempt( fn() => fopen( $path, 'x+b' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( ! $output ) {
 			throw new \RuntimeException( 'Storage write failed.' );
 		}

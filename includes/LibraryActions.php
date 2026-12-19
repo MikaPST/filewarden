@@ -223,6 +223,24 @@ final class LibraryActions {
 		}
 	}
 
+	/** Verify that WordPress options can participate in rollback.
+	 *
+	 * @throws OptionsTableUnavailable If the table cannot support rollback.
+	 */
+	public static function require_options_table() {
+		global $wpdb;
+		$previous = $wpdb->suppress_errors( true );
+		try {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Exact current-site table metadata, never a wildcard or a request identifier.
+			$rows = $wpdb->get_results( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $wpdb->options ), ARRAY_A );
+			if ( $wpdb->last_error || 1 !== count( $rows ?? array() ) || $rows[0]['Name'] !== $wpdb->options || 'innodb' !== strtolower( (string) $rows[0]['Engine'] ) ) {
+				throw new OptionsTableUnavailable( 'Transactional WordPress options required.' );
+			}
+		} finally {
+			$wpdb->suppress_errors( $previous );
+		}
+	}
+
 	/** Atomically save plugin options and audit, then invalidate transaction caches.
 	 *
 	 * @param array    $names Fixed plugin option names touched by the action.
@@ -230,13 +248,8 @@ final class LibraryActions {
 	 * @throws \RuntimeException If the options table cannot support rollback.
 	 */
 	public static function options_transaction( array $names, callable $action ) {
-		global $wpdb;
 		Repository::require_transactions();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Exact current-site table metadata, never a wildcard or a request identifier.
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $wpdb->options ), ARRAY_A );
-		if ( $wpdb->last_error || 1 !== count( $rows ?? array() ) || $rows[0]['Name'] !== $wpdb->options || 'innodb' !== strtolower( (string) $rows[0]['Engine'] ) ) {
-			throw new \RuntimeException( 'Transactional WordPress options required.' );
-		}
+		self::require_options_table();
 		try {
 			self::transaction( $action );
 		} finally {

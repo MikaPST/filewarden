@@ -55,7 +55,11 @@ final class Publication {
 			),
 			admin_url( 'admin-post.php' )
 		);
-		wp_enqueue_script( 'filewarden-publication-frame', plugins_url( 'assets/publication-frame.js', FILEWARDEN_PATH . 'filewarden.php' ), array(), FILEWARDEN_VERSION . '-' . substr( hash_file( 'sha256', FILEWARDEN_PATH . 'assets/publication-frame.js' ), 0, 12 ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- Same-version local candidates must not retain old behavior in browser caches.
+		if ( ! wp_script_is( 'filewarden-publication-frame', 'enqueued' ) ) {
+			$hash    = hash_file( 'sha256', FILEWARDEN_PATH . 'assets/publication-frame.js' );
+			$version = FILEWARDEN_VERSION . '-' . substr( $hash ? $hash : 'unavailable', 0, 12 );
+			wp_enqueue_script( 'filewarden-publication-frame', plugins_url( 'assets/publication-frame.js', FILEWARDEN_PATH . 'filewarden.php' ), array(), $version, true );
+		}
 		return '<iframe class="filewarden-publication-frame" title="' . esc_attr__( 'FileWarden documents', 'filewarden' ) . '" src="' . esc_url( $url ) . '" width="100%" height="760" loading="lazy"></iframe>';
 	}
 
@@ -103,9 +107,10 @@ final class Publication {
 			exit;
 		}
 		$assets = plugins_url( 'assets/', FILEWARDEN_PATH . 'filewarden.php' );
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone private frame independent of theme hooks.
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone frame; appearance helpers validate CSS tokens and escape every public identity field.
-		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( $title ) . '</title><link rel="stylesheet" href="' . esc_url( FrontendAppearance::stylesheet_url( 'publication' ) ) . '">' . FrontendAppearance::style() . '</head><body class="fw-public-theme"><main><header>' . FrontendAppearance::brand() . '<h1>' . esc_html( $title ) . '</h1></header>';
+		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( $title ) . '</title>';
+		PublicAssets::styles( 'publication' );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- FrontendAppearance::brand escapes each public identity field.
+		echo '</head><body class="fw-public-theme"><main><header>' . FrontendAppearance::brand() . '<h1>' . esc_html( $title ) . '</h1></header>';
 		$context = array(
 			'action' => 'filewarden_folder',
 			'root'   => $root_reference,
@@ -223,9 +228,10 @@ final class Publication {
 		$logged_in = is_user_logged_in() && ! $anonymous_preview;
 		$title     = $technical ? __( 'Temporarily unavailable', 'filewarden' ) : ( $logged_in ? __( 'Access not authorized', 'filewarden' ) : __( 'A reserved space', 'filewarden' ) );
 		$message   = $technical ? __( 'Please try again later.', 'filewarden' ) : ( $logged_in ? __( 'Your account cannot access this space, or it is no longer available.', 'filewarden' ) : __( 'Sign in to view the documents you are allowed to access.', 'filewarden' ) );
-        // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone protected frame.
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped,WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone frame; appearance helpers validate CSS tokens and escape every public identity field.
-		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( $title ) . '</title><link rel="stylesheet" href="' . esc_url( FrontendAppearance::stylesheet_url( 'publication' ) ) . '">' . FrontendAppearance::style() . '</head><body class="fw-public-theme"><main class="fw-denied-wrap">' . FrontendAppearance::brand() . '<section class="fw-denied fw-denied-' . esc_attr( self::denied_style( $style ) ) . '"><div class="fw-denied-symbol" aria-hidden="true">&#128274;</div><div class="fw-denied-copy"><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $message ) . '</p>';
+		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( $title ) . '</title>';
+		PublicAssets::styles( 'publication' );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- FrontendAppearance::brand escapes each public identity field.
+		echo '</head><body class="fw-public-theme"><main class="fw-denied-wrap">' . FrontendAppearance::brand() . '<section class="fw-denied fw-denied-' . esc_attr( self::denied_style( $style ) ) . '"><div class="fw-denied-symbol" aria-hidden="true">&#128274;</div><div class="fw-denied-copy"><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $message ) . '</p>';
 		if ( ! $technical && ! $logged_in ) {
 			self::login_link( $return_url ); }
 		echo '</div></section></main></body></html>';

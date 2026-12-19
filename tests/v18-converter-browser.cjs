@@ -6,10 +6,9 @@ assert.equal(process.env.FILEWARDEN_TESTING,'1');const base=process.env.FILEWARD
  await page.goto(base+'/wp-admin/admin.php?page=filewarden-settings#fw-settings-diagnostic');await page.waitForLoadState('networkidle');
  await page.locator('[data-diagnostic-run]').click();await page.waitForFunction(()=>!document.querySelector('[data-diagnostic-run]').disabled);
  const report=await page.locator('.fw-diagnostic-report pre').textContent();const initial=JSON.parse(report);assert.equal(initial.checks.find(row=>row.id==='wp_tables').action,'wordpress_tables');
- const link=page.locator('a[data-fw-repair-target=fw-wp-table-conversion]');assert.equal(await link.count(),1);
- // Re-render on navigation if an earlier page did not yet contain the repair helper.
- await page.locator('#fw-wp-table-conversion').evaluate(el=>el.remove());await Promise.all([page.waitForNavigation({waitUntil:'networkidle'}),link.click()]);
- const root=page.locator('#fw-wp-table-conversion');assert.ok(await root.isVisible());assert.ok(await root.evaluate(el=>el.classList.contains('fw-helper-highlight')));
+ assert.equal(initial.wordpress_tables.tables.options.state,'eligible');
+ await page.locator('[data-settings-section=storage]').click();
+ const root=page.locator('#fw-wp-table-conversion');assert.ok(await root.isVisible());
  assert.ok(await root.locator('[data-wp-table-convert]').isDisabled());assert.ok((await root.textContent()).includes('myisam'));
  const config=await page.evaluate(()=>({endpoint:filewardenWordPressTables.endpoint,nonce:filewardenWordPressTables.nonce}));
  const bad=await context.request.post(config.endpoint,{form:{action:'filewarden_wp_tables',operation:'preflight',_ajax_nonce:'invalid'}});assert.equal(bad.status(),403);
@@ -20,5 +19,5 @@ assert.equal(process.env.FILEWARDEN_TESTING,'1');const base=process.env.FILEWARD
  assert.ok(await root.locator('[data-wp-table-convert]').isEnabled());await root.locator('[data-wp-table-convert]').click();await root.locator('[data-wp-table-recheck]').waitFor({state:'visible'});
  await root.locator('[data-wp-table-recheck]').click();await page.waitForFunction(()=>document.querySelector('[data-settings-section=diagnostic]').getAttribute('aria-selected')==='true');await page.waitForFunction(()=>!document.querySelector('[data-diagnostic-run]').disabled);
  const final=JSON.parse(await page.locator('.fw-diagnostic-report pre').textContent());assert.equal(final.checks.find(row=>row.id==='wp_tables').state,'good');assert.equal(final.checks.find(row=>row.id==='jobs').state,'good');
- assert.deepEqual(errors,[]);console.log('PASS converter browser: actionable diagnostic reload/link, no automatic conversion, nonce/confirmation gates, actual three-table conversion, 320px layout and diagnostic recheck.');
+ assert.deepEqual(errors,[]);console.log('PASS converter browser: per-table Diagnostic eligibility, no automatic conversion, nonce/confirmation gates, actual three-table conversion, 320px layout and diagnostic recheck.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

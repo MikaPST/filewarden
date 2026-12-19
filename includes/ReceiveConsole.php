@@ -63,7 +63,7 @@ final class ReceiveConsole {
 		echo '<div class="wrap filewarden-admin fw-workspace fw-send-console fw-receive">';
 		AdminBrand::heading( 'Receive', 'inbox' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- One-time receipt scoped to the current account after a nonce-verified POST.
-		$flash     = 'fw_flash_receive_' . get_current_user_id() . '_' . sanitize_key( wp_unslash( $_GET['fw_result'] ?? '' ) );
+		$flash     = 'filewarden_flash_receive_' . get_current_user_id() . '_' . sanitize_key( wp_unslash( $_GET['fw_result'] ?? '' ) );
 		$operation = get_transient( $flash );
 		$created   = is_array( $operation ) ? ( $operation['created'] ?? '' ) : '';
 		if ( $operation ) {
@@ -122,7 +122,7 @@ final class ReceiveConsole {
 					$attrs['data-auto-copy'] = '1';
 				}
 				AdminBrand::row_action( __( 'Copy link', 'filewarden' ), 'fw-action-icon fw-icon-chain', $attrs );
-				echo '<input type="url" hidden readonly aria-label="' . esc_attr__( 'Deposit link', 'filewarden' ) . '" value="' . esc_attr( Receive::link( $id ) ) . '"></div>';
+				echo '<input type="url" hidden readonly aria-label="' . esc_attr__( 'Deposit link', 'filewarden' ) . '" value="' . esc_attr( Receive::link( $id, $box ) ) . '"></div>';
 			}
 			if ( empty( $box['deleting'] ) ) {
 				self::editor( $id, $box, 'save', $free );
@@ -223,7 +223,7 @@ final class ReceiveConsole {
 				}
 				echo '</ul></div>';
 				if ( $slots ) {
-					echo '<a class="fw-login" href="' . esc_url( Receive::link( $id ) ) . '">' . esc_html__( 'Make another deposit', 'filewarden' ) . '</a>';
+					echo '<a class="fw-login" href="' . esc_url( Receive::link( $id, $box ) ) . '">' . esc_html__( 'Make another deposit', 'filewarden' ) . '</a>';
 				}
 			}
 			/* translators: 1: lifetime file count, 2: deposit limit. */
@@ -232,16 +232,15 @@ final class ReceiveConsole {
 			echo esc_html( $slots ? sprintf( _n( 'You can submit %s more file.', 'You can submit %s more files.', $slots, 'filewarden' ), $slots ) : __( 'This deposit has reached its file limit.', 'filewarden' ) ) . '</p>';
 			if ( ! $names && $slots ) {
 				$remaining = min( $free, $box['cap'] * MB_IN_BYTES - $box['used'] );
-				echo '<form data-max="' . esc_attr( $slots ) . '" data-remaining="' . esc_attr( $remaining ) . '" data-icons="' . esc_url( plugins_url( 'assets/icons/', FILEWARDEN_PATH . 'filewarden.php' ) ) . '" method="post" enctype="multipart/form-data" action="' . esc_url( $preview ? '' : Receive::link( $id ) ) . '">';
+				echo '<form data-max="' . esc_attr( $slots ) . '" data-remaining="' . esc_attr( $remaining ) . '" data-icons="' . esc_url( plugins_url( 'assets/icons/', FILEWARDEN_PATH . 'filewarden.php' ) ) . '" method="post" enctype="multipart/form-data" action="' . esc_url( $preview ? '' : Receive::link( $id, $box ) ) . '">';
 				if ( ! $preview ) {
 					wp_nonce_field( 'fw-deposit-' . $id, '_wpnonce', false );
 				}
 				echo '<label class="fw-receive-zone">' . esc_html__( 'Choose files or drop them here', 'filewarden' ) . '<input required type="file" multiple name="documents[]" accept=".' . esc_attr( implode( ',.', Receive::formats( $box ) ) ) . '"></label><p>' . esc_html( strtoupper( implode( ', ', Receive::formats( $box ) ) ) ) . '</p><p>' . esc_html__( 'Available space', 'filewarden' ) . ' · ' . esc_html( size_format( $remaining, 1 ) ) . '</p><div class="fw-selection" hidden data-labels="' . esc_attr( wp_json_encode( array( __( 'Your selection', 'filewarden' ), __( 'Remove', 'filewarden' ), __( 'Total selected', 'filewarden' ), __( 'Files', 'filewarden' ), __( 'File limit reached.', 'filewarden' ), __( 'Unsupported format or insufficient space.', 'filewarden' ), __( 'Submit files', 'filewarden' ) ) ) ) . '"></div><button class="fw-login" ' . disabled( $preview, true, false ) . '>' . esc_html__( 'Submit files', 'filewarden' ) . '</button></form><p>' . esc_html__( 'This link expires on', 'filewarden' ) . ' ' . esc_html( wp_date( __( 'd/m/Y H:i T', 'filewarden' ), $box['until'] ) ) . '</p>';
+				if ( ! $preview ) {
+					PublicAssets::script( 'receive' );
+				}
 			}
-		}
-		if ( ! $preview ) {
-			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone recipient page.
-			echo '<script defer src="' . esc_url( plugins_url( 'assets/receive.js', FILEWARDEN_PATH . 'filewarden.php' ) ) . '"></script>';
 		}
 		echo '</div></section></main></body></html>';
 	}

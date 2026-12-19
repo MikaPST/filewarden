@@ -79,6 +79,8 @@ final class AuditEvents {
 		'database_repair_requested'        => array( 'database', 'requested' ),
 		'database_repaired'                => array( 'database', 'success' ),
 		'wordpress_tables_converted'       => array( 'database', 'success' ),
+		'wordpress_table_converted'        => array( 'database', 'success' ),
+		'wordpress_options_converted'      => array( 'database', 'success' ),
 		'audit_export_requested'           => array( 'audit', 'requested' ),
 		'audit_purged'                     => array( 'audit', 'success' ),
 		'backup_requested'                 => array( 'backup', 'requested' ),

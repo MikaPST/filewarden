@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FileWarden
- * Description: Private document management for WordPress (release candidate).
- * Version: 1.0.1
+ * Description: Private document management for WordPress.
+ * Version: 1.1.0
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Author: Michaël PASTOR
@@ -11,14 +11,13 @@
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: filewarden
- * Domain Path: /languages
  *
  * @package FileWarden
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FILEWARDEN_VERSION', '1.0.1' );
+define( 'FILEWARDEN_VERSION', '1.1.0' );
 define( 'FILEWARDEN_PATH', plugin_dir_path( __FILE__ ) );
 
 spl_autoload_register(

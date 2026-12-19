@@ -11,6 +11,17 @@ final class SetupLabels {
 	/** Frontend labels, indexed by source text. */
 	public static function all() {
 		return array(
+			'Check again'                                  => _x( 'Check again', 'Setup wizard', 'filewarden' ),
+			'Check the highlighted section below. Your choices are still available.' => _x( 'Check the highlighted section below. Your choices are still available.', 'Setup wizard', 'filewarden' ),
+			'Checking database prerequisites…'             => _x( 'Checking database prerequisites…', 'Setup wizard', 'filewarden' ),
+			'Configuration could not be applied'           => _x( 'Configuration could not be applied', 'Setup wizard', 'filewarden' ),
+			'Could not verify the database prerequisites. Check your connection and try again.' => _x( 'Could not verify the database prerequisites. Check your connection and try again.', 'Setup wizard', 'filewarden' ),
+			'Database prerequisites'                       => _x( 'Database prerequisites', 'Setup wizard', 'filewarden' ),
+			'Database prerequisites verified'              => _x( 'Database prerequisites verified', 'Setup wizard', 'filewarden' ),
+			'Needs attention'                              => _x( 'Needs attention', 'Setup wizard', 'filewarden' ),
+			'Open Diagnostics'                             => _x( 'Open Diagnostics', 'Setup wizard', 'filewarden' ),
+			'Prepare conversion to InnoDB'                 => __( 'Prepare conversion to InnoDB', 'filewarden' ),
+			'The server response could not be verified. Your choices are still available.' => _x( 'The server response could not be verified. Your choices are still available.', 'Setup wizard', 'filewarden' ),
 			'Additional formats allowed'                   => _x( 'Additional formats allowed', 'Setup wizard', 'filewarden' ),
 			'Additional formats are enabled. Files may contain scripts or macros.' => _x( 'Additional formats are enabled. Files may contain scripts or macros.', 'Setup wizard', 'filewarden' ),
 			'Advanced options'                             => _x( 'Advanced options', 'Setup wizard', 'filewarden' ),

@@ -27,7 +27,7 @@ final class BackupErrors {
 			'Sodium password derivation failed.' => 'FWB_SODIUM_DERIVATION',
 			'Another library backup is active.', 'Library backup in progress.', 'Document is busy.', 'Database repair pending.' => 'FWB_BUSY',
 			'Transactional storage required.', 'Table metadata unavailable.', 'Plugin table missing.', 'Restoration requires transactional WordPress metadata tables.' => 'FWB_DATABASE',
-			'HTTP verification failed. The public witness must be readable and the protected witness denied.', 'Managed storage requires a same-host HTTPS content URL.' => 'FWB_STORAGE_VERIFICATION',
+			'HTTP verification failed. The public witness must be readable and the protected witness denied.', 'Managed storage requires a configured HTTPS uploads URL.' => 'FWB_STORAGE_VERIFICATION',
 			'Private backup storage unavailable.', 'Private storage is unavailable.', 'Backup write unavailable.', 'Backup checkpoint write failed.', 'Private backup upload failed.' => 'FWB_STORAGE_WRITE',
 			'Backup free space unavailable.' => 'FWB_SPACE_UNKNOWN',
 			'Insufficient backup storage.' => 'FWB_SPACE_LOW',

@@ -45,7 +45,7 @@ final class AdminController {
 		$library_menu = in_array( 'library', $visible, true ) && ( Delegations::allows( 'library' ) || Delegations::allows( 'deposit' ) );
 		$send_menu    = in_array( 'send', $visible, true ) && Delegations::allows( 'send' );
 		add_menu_page( 'FileWarden', 'FileWarden', 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ), 'none' );
-		add_action( 'admin_head', array( AdminBrand::class, 'menu_style' ) );
+		add_action( 'admin_enqueue_scripts', array( AdminBrand::class, 'menu_style' ) );
 		add_submenu_page( 'filewarden', __( 'Library', 'filewarden' ), __( 'Library', 'filewarden' ), 'filewarden_manage_settings', 'filewarden', array( $this, 'page' ) );
 		if ( Delegations::admin() ) {
 			add_submenu_page( 'filewarden', 'Send', 'Send', 'filewarden_manage_settings', 'filewarden-send', fn() => Send::page( $this->service ) );
@@ -88,7 +88,7 @@ final class AdminController {
 	 * @param string $hook Administration screen hook.
 	 */
 	public function media_assets( $hook ) {
-		if ( false === strpos( $hook, 'filewarden' ) ) {
+		if ( ! preg_match( '/_page_filewarden(?:-(?:library|send|receive|publication|settings|audit|setup))?$/D', $hook ) ) {
 			return;
 		}
 		wp_enqueue_style( 'filewarden-admin', plugins_url( 'assets/admin.css', FILEWARDEN_PATH . 'filewarden.php' ), array(), self::asset_version( 'assets/admin.css' ) );

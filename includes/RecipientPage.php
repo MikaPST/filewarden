@@ -19,15 +19,18 @@ final class RecipientPage {
 		if ( ! $favicon ) {
 			$favicon = plugins_url( 'assets/branding/filewarden-logo-512.png', FILEWARDEN_PATH . 'filewarden.php' );
 		}
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet,WordPress.Security.EscapeOutput.OutputNotEscaped -- Standalone response with validated appearance and escaped brand markup.
-		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $title . ' · ' . get_option( 'blogname' ) ) . '</title><link rel="icon" href="' . esc_url( $favicon ) . '"><link rel="stylesheet" href="' . esc_url( FrontendAppearance::stylesheet_url( 'publication' ) ) . '">' . FrontendAppearance::style() . '</head><body class="fw-public-theme"><main class="fw-denied-wrap fw-send-recipient">' . FrontendAppearance::brand() . '<section class="fw-denied fw-denied-centered fw-recipient-card"><div>';
+		echo '<!doctype html><html lang="' . esc_attr( Language::html() ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( $title . ' · ' . get_option( 'blogname' ) ) . '</title><link rel="icon" href="' . esc_url( $favicon ) . '">';
+		PublicAssets::styles( 'publication' );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- FrontendAppearance::brand escapes each public identity field.
+		echo '</head><body class="fw-public-theme"><main class="fw-denied-wrap fw-send-recipient">' . FrontendAppearance::brand() . '<section class="fw-denied fw-denied-centered fw-recipient-card"><div>';
 		echo '<div class="fw-recipient-mark" aria-hidden="true"><span class="fw-feature-mark fw-mark-' . esc_attr( $feature ) . '"></span>';
 		if ( $badge ) {
 			echo '<span class="fw-mark-badge fw-badge-' . esc_attr( $badge ) . '"></span>';
 		}
 		echo '</div>';
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone controls use local script only.
-		echo '<script defer src="' . esc_url( plugins_url( 'assets/recipient.js', FILEWARDEN_PATH . 'filewarden.php' ) ) . '"></script>';
+		if ( 'clock' === $badge ) {
+			PublicAssets::script( 'recipient' );
+		}
 	}
 
 	/** Display the protected share or deposit form.
@@ -49,19 +52,25 @@ final class RecipientPage {
 			echo '<p id="fw-pass-error" class="fw-receipt-error" role="alert">' . esc_html( $error ) . '</p>';
 		}
 		echo '<button class="fw-login" type="submit"' . disabled( ! $action, true, false ) . '>' . esc_html( 'send' === $feature ? __( 'Open share', 'filewarden' ) : __( 'Open deposit', 'filewarden' ) ) . '</button></form>';
+		if ( $action ) {
+			PublicAssets::script( 'recipient' );
+		}
 	}
 
 	/** Only valid for this link, its current password hash, and a short period.
 	 *
+	 * @param string $channel Resource type.
 	 * @param string $id Link UUID.
-	 * @param string $hash Password hash.
+	 * @param array  $record Verified resource.
 	 * @param bool   $issue Issue only after successful password verification.
 	 */
-	public static function grant( $id, $hash, $issue = false ) {
-		$name = 'fw_unlock_' . $id;
+	public static function grant( $channel, $id, array $record, $issue = false ) {
+		$name    = 'filewarden_unlock_' . $channel . '_' . $id;
+		$hash    = $record['password'];
+		$context = 'filewarden/unlock/' . $channel . '/' . $id . '|' . $hash . '|';
 		if ( $issue ) {
 			$until = time() + 15 * MINUTE_IN_SECONDS;
-			$value = $until . '.' . hash_hmac( 'sha256', $id . '|' . $hash . '|' . $until, wp_salt( 'auth' ) );
+			$value = $until . '.' . wp_hash( $context . $until, 'nonce', 'sha256' );
 			return setcookie(
 				$name,
 				$value,
@@ -74,10 +83,16 @@ final class RecipientPage {
 				)
 			);
 		}
+		// Read a pre-upgrade grant only for its original resource and remaining lifetime.
+		$legacy = ! isset( $_COOKIE[ $name ] ) && ! array_key_exists( 'link_seed', $record );
+		if ( $legacy ) {
+			$name    = 'fw_unlock_' . $id;
+			$context = $id . '|' . $hash . '|';
+		}
 		$value = sanitize_text_field( wp_unslash( $_COOKIE[ $name ] ?? '' ) );
 		if ( ! preg_match( '/^([0-9]{10})\.([a-f0-9]{64})$/D', $value, $parts ) || (int) $parts[1] <= time() ) {
 			return false;
 		}
-		return hash_equals( hash_hmac( 'sha256', $id . '|' . $hash . '|' . $parts[1], wp_salt( 'auth' ) ), $parts[2] );
+		return hash_equals( wp_hash( $context . $parts[1], $legacy ? 'auth' : 'nonce', 'sha256' ), $parts[2] );
 	}
 }

@@ -23,32 +23,20 @@ final class Send {
 		add_action( 'filewarden_audit_cleanup', static fn() => self::cleanup( $service ) );
 	}
 
-	/** Bind the public identifier to the site signing secret.
-	 *
-	 * @param string|int $id Share identifier, account or folder ID.
-	 */
-	private static function token( $id ) {
-		return hash_hmac( 'sha256', 'filewarden/send/link/' . $id, wp_salt( 'auth' ) );
-	}
-
 	/** Build the site-local recipient URL.
 	 *
-	 * @param string|int $id Share identifier, account or folder ID.
+	 * @param string $id Share identifier.
+	 * @param array  $row Current share.
 	 */
-	private static function link( $id ) {
+	private static function link( $id, array $row ) {
 		return add_query_arg(
 			array(
 				'action' => 'filewarden_send',
 				's'      => $id,
-				'k'      => self::token( $id ),
+				'k'      => RecipientKeys::token( 'send', $id, $row ),
 			),
 			admin_url( 'admin-post.php' )
 		);
-	}
-
-	/** Derive an independent key for stored text shares. */
-	private static function crypt_key() {
-		return hash_hmac( 'sha256', 'filewarden/send/text', wp_salt( 'secure_auth' ), true );
 	}
 
 	/** Load fresh share state while holding the writer lock.
@@ -135,7 +123,7 @@ final class Send {
 		echo '<div class="wrap filewarden-admin fw-workspace fw-send-console">';
 		AdminBrand::heading( 'Send', 'send' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- One-time receipt scoped to the current account after a nonce-verified POST.
-		$flash  = 'fw_flash_send_' . get_current_user_id() . '_' . sanitize_key( wp_unslash( $_GET['fw_result'] ?? '' ) );
+		$flash  = 'filewarden_flash_send_' . get_current_user_id() . '_' . sanitize_key( wp_unslash( $_GET['fw_result'] ?? '' ) );
 		$result = get_transient( $flash );
 		if ( $result ) {
 			delete_transient( $flash );
@@ -196,7 +184,7 @@ final class Send {
 					$attrs['data-auto-copy'] = '1';
 				}
 				AdminBrand::row_action( __( 'Copy link', 'filewarden' ), 'fw-action-icon fw-icon-chain', $attrs );
-				echo '<input type="url" hidden aria-label="' . esc_attr__( 'Share link', 'filewarden' ) . '" readonly value="' . esc_attr( self::link( $id ) ) . '"></div>';
+				echo '<input type="url" hidden aria-label="' . esc_attr__( 'Share link', 'filewarden' ) . '" readonly value="' . esc_attr( self::link( $id, $row ) ) . '"></div>';
 			}
 			if ( self::active( $row ) ) {
 				AdminBrand::row_action(
@@ -275,7 +263,7 @@ final class Send {
 	 */
 	public static function picker( $service ) {
 		check_ajax_referer( 'fw-send-picker', 'nonce' );
-		if ( ! self::library_allowed() ) {
+		if ( ! self::library_allowed() || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
 			wp_send_json_error( null, 403 );
 		}
 		global $wpdb;
@@ -383,6 +371,18 @@ final class Send {
 		return is_array( $row ) && $row['until'] > time() && $row['used'] < $row['limit'];
 	}
 
+	/** Text is literal, including markup, indentation, tabs and percent escapes.
+	 *
+	 * @param mixed $text Unslashed request field.
+	 * @throws \DomainException If the input is not bounded, printable UTF-8.
+	 */
+	public static function plain_text( $text ) {
+		if ( ! is_string( $text ) || '' === $text || strlen( $text ) > 32000 || 0 !== preg_match( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/u', $text ) ) {
+			throw new \DomainException();
+		}
+		return $text;
+	}
+
 	/** Create or revoke a share after checking administrator identity and intent.
 	 *
 	 * @param DocumentService $service FileWarden services.
@@ -390,7 +390,7 @@ final class Send {
 	 * @throws \RuntimeException If the operation cannot be committed.
 	 */
 	public static function manage( $service ) {
-		if ( ! self::allowed() ) {
+		if ( ! self::allowed() || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
 			wp_die( '', '', 403 );
 		}
 		$id = sanitize_text_field( wp_unslash( $_POST['share'] ?? '' ) );
@@ -466,14 +466,15 @@ final class Send {
 					throw new \DomainException();
 				}
 				$row = array(
-					'owner'    => get_current_user_id(),
-					'title'    => $title,
-					'until'    => time() + $hours * HOUR_IN_SECONDS,
-					'limit'    => $limit,
-					'used'     => 0,
-					'uuid'     => '',
-					'password' => isset( $_POST['protect'] ) || ! empty( $_POST['password'] ) ? self::submitted_password() : '',
-					'external' => false,
+					'link_seed' => RecipientKeys::generate(),
+					'owner'     => get_current_user_id(),
+					'title'     => $title,
+					'until'     => time() + $hours * HOUR_IN_SECONDS,
+					'limit'     => $limit,
+					'used'      => 0,
+					'uuid'      => '',
+					'password'  => isset( $_POST['protect'] ) || ! empty( $_POST['password'] ) ? self::submitted_password() : '',
+					'external'  => false,
 				);
 				if ( 'file' === sanitize_key( wp_unslash( $_POST['kind'] ?? '' ) ) ) {
 					if ( ! self::library_allowed() ) {
@@ -509,12 +510,9 @@ final class Send {
 					);
 				} elseif ( 'text' === sanitize_key( wp_unslash( $_POST['kind'] ?? '' ) ) ) {
 					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Preserve exact input; type and length are validated before use. Text is escaped at output.
-					$text = wp_unslash( $_POST['text'] ?? '' );
-					if ( ! is_string( $text ) || '' === $text || strlen( $text ) > 32000 || ! preg_match( '//u', $text ) || str_contains( $text, chr( 0 ) ) ) {
-						throw new \DomainException();
-					}
+					$text   = self::plain_text( wp_unslash( $_POST['text'] ?? '' ) );
 					$iv     = random_bytes( 12 );
-					$cipher = openssl_encrypt( $text, 'aes-256-gcm', self::crypt_key(), OPENSSL_RAW_DATA, $iv, $tag, $id );
+					$cipher = openssl_encrypt( $text, 'aes-256-gcm', RecipientKeys::text_key( $row ), OPENSSL_RAW_DATA, $iv, $tag, $id );
 					if ( false === $cipher ) {
 						throw new \RuntimeException();
 					}
@@ -549,7 +547,7 @@ final class Send {
 		}
 		$receipt = wp_generate_uuid4();
 		$url     = add_query_arg( 'fw_result', $receipt, admin_url( 'admin.php?page=filewarden-send' ) );
-		set_transient( 'fw_flash_send_' . get_current_user_id() . '_' . $receipt, isset( $created ) ? array( 'created' => $id ) : ( isset( $_POST['revoke'] ) ? array( 'revoked' => $existing['title'] ) : array( 'saved' => true ) ), MINUTE_IN_SECONDS );
+		set_transient( 'filewarden_flash_send_' . get_current_user_id() . '_' . $receipt, isset( $created ) ? array( 'created' => $id ) : ( isset( $_POST['revoke'] ) ? array( 'revoked' => $existing['title'] ) : array( 'saved' => true ) ), MINUTE_IN_SECONDS );
 		if ( isset( $_POST['fw_inline'] ) ) {
 			wp_send_json_success( array( 'url' => $url ) );
 		}
@@ -572,22 +570,20 @@ final class Send {
 		header( 'X-Robots-Tag: noindex, nofollow, noarchive' );
 		header( 'X-Content-Type-Options: nosniff' );
 		$id           = sanitize_text_field( wp_unslash( $_GET['s'] ?? '' ) );
-		$key          = sanitize_text_field( wp_unslash( $_GET['k'] ?? '' ) );
 		$login_needed = false;
 		$pass_error   = '';
 		$expired      = false;
 		$message      = __( 'Check the link or ask the sender for a new one.', 'filewarden' );
 		try {
-			if ( wp_is_uuid( $id, 4 ) && '' !== $key && ! hash_equals( self::token( $id ), $key ) ) {
-				AttemptGuard::failure( 'send_key' );
+			if ( ! wp_is_uuid( $id, 4 ) || ! in_array( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ), array( 'GET', 'POST' ), true ) ) {
 				throw new \DomainException();
 			}
-			if ( ! wp_is_uuid( $id, 4 ) || ! hash_equals( self::token( $id ), $key ) || ! in_array( $_SERVER['REQUEST_METHOD'] ?? '', array( 'GET', 'POST' ), true ) ) {
-				throw new \DomainException();
-			}
+			$key  = RecipientKeys::submitted( 'send' );
 			$lock = $service->repository->lock( 'send' );
 			try {
-				$row = self::read( $id );
+				$record = self::read( $id );
+				RecipientKeys::verify( 'send', $id, $record, $key );
+				$row = $record;
 				if ( ! self::active( $row ) ) {
 					if ( $row && $row['until'] <= time() ) {
 						$expired = true;
@@ -622,15 +618,15 @@ final class Send {
 						throw new \DomainException();
 					}
 				}
-				$locked = $row['password'] && ! RecipientPage::grant( $id, $row['password'] );
+				$locked = $row['password'] && ! RecipientPage::grant( 'send', $id, $row );
 				$open   = 'POST' === $_SERVER['REQUEST_METHOD'];
 				if ( $open ) {
 					if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) ), 'fw-open-' . $id ) ) {
 						throw new \DomainException();
 					}
 					if ( $locked ) {
-						$throttle = 'fw_send_fail_' . $id;
-						$tries    = (int) get_transient( $throttle );
+						$throttle = 'filewarden_send_fail_' . $id;
+						$tries    = max( (int) get_transient( $throttle ), (int) get_transient( 'fw_send_fail_' . $id ) );
 						// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Preserve exact input; type and length are validated before use. Text is escaped at output.
 						$pass = wp_unslash( $_POST['password'] ?? '' );
 						if ( $tries >= 10 || ! is_string( $pass ) || strlen( $pass ) > 256 ) {
@@ -644,10 +640,11 @@ final class Send {
 							throw new \DomainException();
 						}
 						delete_transient( $throttle );
+						delete_transient( 'fw_send_fail_' . $id );
 						$locked = false;
 						if ( $doc && isset( $_POST['unlock'] ) ) {
-							RecipientPage::grant( $id, $row['password'], true );
-							wp_safe_redirect( self::link( $id ), 303 );
+							RecipientPage::grant( 'send', $id, $row, true );
+							wp_safe_redirect( self::link( $id, $row ), 303 );
 							return;
 						}
 					}
@@ -656,7 +653,7 @@ final class Send {
 					} else {
 						// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- Encode or decode the binary authenticated-encryption envelope for JSON storage.
 						$bytes = base64_decode( $row['cipher'], true );
-						$text  = openssl_decrypt( substr( $bytes, 28 ), 'aes-256-gcm', self::crypt_key(), OPENSSL_RAW_DATA, substr( $bytes, 0, 12 ), substr( $bytes, 12, 16 ), $id );
+						$text  = openssl_decrypt( substr( $bytes, 28 ), 'aes-256-gcm', RecipientKeys::text_key( $row ), OPENSSL_RAW_DATA, substr( $bytes, 0, 12 ), substr( $bytes, 12, 16 ), $id );
 						if ( false === $text ) {
 							throw new \DomainException();
 						}
@@ -682,7 +679,7 @@ final class Send {
 		} catch ( \Throwable $error ) {
 			if ( $pass_error ) {
 				status_header( 403 );
-				RecipientPage::gate( self::link( $id ), 'fw-open-' . $id, 'send', $pass_error );
+				RecipientPage::gate( self::link( $id, $row ), 'fw-open-' . $id, 'send', $pass_error );
 				self::end_page( $row['until'] );
 				exit;
 			}
@@ -691,7 +688,7 @@ final class Send {
 			echo '<h1>' . esc_html__( 'Share unavailable', 'filewarden' ) . '</h1>';
 			echo '<p>' . esc_html( $message ) . '</p>';
 			if ( $login_needed ) {
-				echo '<a href="' . esc_url( wp_login_url( self::link( $id ) ) ) . '">' . esc_html__( 'Sign in', 'filewarden' ) . '</a>';
+				echo '<a href="' . esc_url( wp_login_url( self::link( $id, $row ) ) ) . '">' . esc_html__( 'Sign in', 'filewarden' ) . '</a>';
 			}
 			echo '</div></section></main></body></html>';
 			exit;
@@ -706,7 +703,7 @@ final class Send {
 			exit;
 		}
 		if ( $locked ) {
-			RecipientPage::gate( self::link( $id ), 'fw-open-' . $id, 'send' );
+			RecipientPage::gate( self::link( $id, $row ), 'fw-open-' . $id, 'send' );
 			self::end_page( $row['until'] );
 			exit;
 		}
@@ -714,16 +711,18 @@ final class Send {
 		RecipientPage::start( $title, 'send' );
 		echo '<h1>' . esc_html( $title ) . '</h1>';
 		if ( $open ) {
-			// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone recipient page loads only the local copy control.
-			echo '<p>' . esc_html__( 'Shared text', 'filewarden' ) . '</p><textarea id="fw-send-text" readonly aria-label="' . esc_attr__( 'Shared text', 'filewarden' ) . '">' . esc_textarea( $text ) . '</textarea><button id="fw-copy-text">' . esc_html__( 'Copy text', 'filewarden' ) . '</button><script src="' . esc_url( plugins_url( 'assets/send.js', FILEWARDEN_PATH . 'filewarden.php' ) ) . '"></script>';
+			echo '<p>' . esc_html__( 'Shared text', 'filewarden' ) . '</p><textarea id="fw-send-text" readonly aria-label="' . esc_attr__( 'Shared text', 'filewarden' ) . '">' . esc_textarea( $text ) . '</textarea><button id="fw-copy-text">' . esc_html__( 'Copy text', 'filewarden' ) . '</button>';
 		} else {
-			echo '<form method="post"' . ( ! $doc ? ' data-open-text' : '' ) . ' action="' . esc_url( self::link( $id ) ) . '">';
+			echo '<form method="post"' . ( ! $doc ? ' data-open-text' : '' ) . ' action="' . esc_url( self::link( $id, $row ) ) . '">';
 			wp_nonce_field( 'fw-open-' . $id, '_wpnonce', false );
 			if ( $doc ) {
 				echo '<div class="fw-shared-document"><img class="fw-send-file-icon" width="56" height="64" alt="" src="' . esc_url( plugins_url( 'assets/icons/' . Publication::icon( $doc['name'] ) . '.svg', FILEWARDEN_PATH . 'filewarden.php' ) ) . '">';
 				echo '<div><strong>' . esc_html( $doc['name'] ) . '</strong><small>' . esc_html( size_format( $doc['size'] ) ) . '</small></div></div>';
 			}
 			echo '<button class="fw-login">' . esc_html( $doc ? __( 'Download document', 'filewarden' ) : __( 'Show text', 'filewarden' ) ) . '</button></form>';
+		}
+		if ( ! $doc ) {
+			PublicAssets::script( 'send-text' );
 		}
 		self::end_page( $row['until'] );
 		exit;

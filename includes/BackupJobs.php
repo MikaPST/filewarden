@@ -46,9 +46,9 @@ final class BackupJobs {
 	public static function path( DocumentService $service, $id, $suffix = 'state' ) {
 		if ( ! preg_match( '/^[a-f0-9]{32}$/D', $id ) || ! in_array( $suffix, array( 'state', 'tmp', 'fwbackup' ), true ) ) {
 			throw new \RuntimeException( 'Invalid backup job.' ); }
-		$root = $service->storage->root();
+		$root = $service->storage->workspace();
 		$dir  = $root . DIRECTORY_SEPARATOR . 'backups';
-		if ( is_link( $dir ) || ( ! is_dir( $dir ) && ! mkdir( $dir, 0700 ) ) || ! realpath( $dir ) || ! StorageService::within( realpath( $dir ), $root ) ) {
+		if ( is_link( $dir ) || ! is_dir( $dir ) || ! realpath( $dir ) || ! StorageService::within( realpath( $dir ), $root ) ) {
 			throw new \RuntimeException( 'Private backup storage unavailable.' ); }
 		$path = $dir . DIRECTORY_SEPARATOR . $id . '.' . $suffix;
 		if ( is_link( $path ) ) {
@@ -101,13 +101,27 @@ final class BackupJobs {
 	 * @throws \RuntimeException On invalid state.
 	 */
 	public static function load( DocumentService $service, $id ) {
-		$path = self::path( $service, $id );
+		return self::verify_checkpoint( self::path( $service, $id ), $id );
+	}
+
+	/** Read an existing checkpoint without ever creating a replacement key.
+	 *
+	 * @param string $path Validated checkpoint or private staging path.
+	 * @param string $id Job identifier.
+	 * @return array Authenticated state.
+	 * @throws \RuntimeException On invalid state.
+	 */
+	public static function verify_checkpoint( $path, $id ) {
+		$key = get_option( self::KEY );
+		if ( ! is_string( $key ) || ! preg_match( '/^[a-f0-9]{64}$/D', $key ) ) {
+			throw new \RuntimeException( 'Backup checkpoint key unavailable.' );
+		}
 		if ( ! is_file( $path ) || filesize( $path ) > 16777300 ) {
 			throw new \RuntimeException( 'Backup job unavailable.' ); }
 		$bytes = file_get_contents( $path );
 		if ( ! is_string( $bytes ) || strlen( $bytes ) < 40 ) {
 			throw new \RuntimeException( 'Backup checkpoint invalid.' ); }
-		$plain = sodium_crypto_secretbox_open( substr( $bytes, 24 ), substr( $bytes, 0, 24 ), self::wrapping_key( $service ) );
+		$plain = sodium_crypto_secretbox_open( substr( $bytes, 24 ), substr( $bytes, 0, 24 ), hex2bin( $key ) );
 		$job   = false === $plain ? null : json_decode( $plain, true, 256 );
 		if ( ! is_array( $job ) || ( $job['id'] ?? null ) !== $id ) {
 			throw new \RuntimeException( 'Backup checkpoint invalid.' ); }

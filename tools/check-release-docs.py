@@ -14,7 +14,7 @@ GUIDES = ['docs/GOVERNANCE.md', 'docs/LICENSING.md', 'docs/TRADEMARKS.md', 'docs
           'docs/languages.md', 'docs/specifications/requirements.md']
 
 
-def verify(read, exists, source_only=False):
+def verify(read, exists, source_only=False, wordpress_org=False):
     entry = read('filewarden.php')
     version = re.search(r'^ \* Version: (\S+)', entry, re.M)[1]
     assert f"define( 'FILEWARDEN_VERSION', '{version}' );" in entry
@@ -25,6 +25,12 @@ def verify(read, exists, source_only=False):
     # The English repository README stays online: PCP accepts only its standard
     # root Markdown filenames in an installable WordPress plugin.
     guides = [p for p in GUIDES if source_only or p != 'README.en.md'] + [f'docs/releases/v{version}.md']
+    if wordpress_org:
+        guides = ['docs/LICENSING.md', 'docs/COPYRIGHT.md', 'docs/TRADEMARKS.md']
+        assert not exists('README.md')
+        assert re.search(r'^Contributors: mikatchu\r?$', readme, re.M)
+        assert re.search(r'^ \* Text Domain: filewarden\r?$', entry, re.M)
+        assert not re.search(r'^ \* Domain Path:', entry, re.M)
     for guide in guides:
         contents = read(guide)
         for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', contents):
@@ -41,13 +47,16 @@ def verify(read, exists, source_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--archive', type=Path)
+    parser.add_argument('--wordpress-org', action='store_true')
     args = parser.parse_args()
+    if args.wordpress_org and not args.archive:
+        parser.error('--wordpress-org requires --archive')
     if args.archive:
         with zipfile.ZipFile(args.archive) as package:
             names = set(package.namelist())
             assert all(n.startswith('filewarden/') for n in names)
             assert not any('/site/' in n or '/.tools/' in n or '/docs/history/' in n for n in names)
-            version, count = verify(lambda p: package.read('filewarden/' + p).decode('utf-8-sig'), lambda p: 'filewarden/' + p in names)
+            version, count = verify(lambda p: package.read('filewarden/' + p).decode('utf-8-sig'), lambda p: 'filewarden/' + p in names, wordpress_org=args.wordpress_org)
     else:
         version, count = verify(lambda p: (ROOT / p).read_text(encoding='utf-8-sig'), lambda p: (ROOT / p).is_file(), source_only=True)
     print(f'{version}: metadata and local links verified in {count} current guides.')

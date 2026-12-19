@@ -285,36 +285,47 @@ final class FrontendAppearance {
 		return $nonce;
 	}
 
-	/** Emit only whitelisted CSS variables in a nonced standalone frame.
+	/** Build only validated colors and accessibility rules for the standalone frames.
 	 *
-	 * @return string Trusted style markup.
+	 * @return string CSS for wp_add_inline_style().
 	 */
-	public static function style() {
-		$css = 'body.fw-public-theme{color-scheme:' . ( self::luminance( self::current()['colors']['background'] ) < 0.18 ? 'dark' : 'light' ) . ';';
-		foreach ( self::current()['colors'] as $key => $value ) {
+	public static function css() {
+		$colors = self::current()['colors'];
+		$css    = 'body.fw-public-theme{color-scheme:' . ( self::luminance( $colors['background'] ) < 0.18 ? 'dark' : 'light' ) . ';';
+		foreach ( $colors as $key => $value ) {
 			$css .= '--fw-public-' . str_replace( '_', '-', $key ) . ':' . $value . ';';
 		}
 		$css .= '}' . Accessibility::styles();
 		if ( get_option( 'filewarden_enhanced_focus', 0 ) ) {
 			$css .= '.fw-public-theme :focus{outline:3px solid currentColor!important;outline-offset:3px}';
 		}
-		return '<style id="fw-public-appearance" nonce="' . esc_attr( self::nonce() ) . '">' . $css . '</style>';
+		return $css;
 	}
 
 	/** Identify public stylesheet contents when replacing a same-version ZIP.
 	 *
 	 * @param string $name Allowlisted public stylesheet name.
-	 * @return string Plugin-owned URL with a content digest.
+	 * @return array Plugin-owned URL and content version for WordPress.
 	 * @throws \InvalidArgumentException For an unknown stylesheet.
 	 */
-	public static function stylesheet_url( $name ) {
+	public static function stylesheet( $name ) {
 		if ( ! in_array( $name, array( 'publication', 'viewer' ), true ) ) {
 			throw new \InvalidArgumentException( 'Invalid public stylesheet.' );
 		}
 		$file    = 'assets/' . $name . '.css';
 		$hash    = hash_file( 'sha256', FILEWARDEN_PATH . $file );
 		$version = FILEWARDEN_VERSION . '-' . substr( $hash ? $hash : 'unavailable', 0, 12 );
-		return add_query_arg( 'ver', $version, plugins_url( $file, FILEWARDEN_PATH . 'filewarden.php' ) );
+		return array( plugins_url( $file, FILEWARDEN_PATH . 'filewarden.php' ), $version );
+	}
+
+	/** Get the same versioned URL for callers outside the WordPress styles queue.
+	 *
+	 * @param string $name Public stylesheet name.
+	 * @return string Versioned stylesheet URL.
+	 */
+	public static function stylesheet_url( $name ) {
+		list( $url, $version ) = self::stylesheet( $name );
+		return add_query_arg( 'ver', $version, $url );
 	}
 
 	/** Public identity has no document metadata or authorization side effects.

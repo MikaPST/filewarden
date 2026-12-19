@@ -130,6 +130,56 @@
 #fwsetup .review > .setup-icon { align-self:flex-start }
 #fwsetup .review .route { display:flex; align-items:center; gap:6px; margin-top:4px }
 #fwsetup .route > span { width:16px; height:16px; font-size:16px }
+#fwsetup {
+	--setup-issue-ink:#8f2018;
+	--setup-issue-line:#d99890;
+	--setup-issue-surface:#fff4f2;
+}
+#fwsetup .setup-issue {
+	display:flex; align-items:flex-start; gap:9px; margin:0 0 12px; padding:10px 12px;
+	border:1px solid var(--setup-issue-line); border-inline-start:4px solid #b42318;
+	border-radius:8px; background:var(--setup-issue-surface); color:var(--setup-issue-ink);
+	overflow-wrap:anywhere; scroll-margin-top:54px;
+}
+#fwsetup .setup-issue > .setup-icon { flex:none; margin-top:2px }
+#fwsetup .setup-issue p,#fwsetup .issue-reason p { margin:3px 0 0; color:#1c2942 }
+#fwsetup .setup-issue:focus-visible { outline:2px solid #3b556d; outline-offset:2px }
+#fwsetup .setup-prerequisites-ok { display:flex; align-items:center; gap:7px; color:#196448; margin:0 0 12px; font-size:13px }
+#fwsetup .review.review-issue { border-color:var(--setup-issue-line); background:var(--setup-issue-surface) }
+#fwsetup .review-issue .issue-reason { margin-top:6px; color:var(--setup-issue-ink) }
+#fwsetup .review-issue .issue-badge {
+	display:inline-block; margin-inline-start:6px; padding:0 6px; border:1px solid var(--setup-issue-line);
+	border-radius:20px; font-size:11px; font-weight:650; color:var(--setup-issue-ink);
+}
+#fwsetup nav .step-issue b { color:var(--setup-issue-ink); background:var(--setup-issue-surface); border-color:var(--setup-issue-line) }
+#fwsetup nav .step-issue,#fwsetup nav .step-issue small { color:var(--setup-issue-ink) }
+#fwsetup input[aria-invalid="true"] { border-color:#b42318; accent-color:#b42318 }
+#fwsetup .setup-issue-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px }
+#fwsetup .setup-diagnostic {
+	display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border-radius:8px;
+	color:#fff; background:#1c2942; font-weight:650; text-decoration:none;
+}
+#fwsetup .setup-issue > div > .setup-diagnostic { margin-top:8px }
+#fwsetup .setup-diagnostic:hover { background:#3b556d }
+#fwsetup .setup-diagnostic-secondary { display:inline-flex; align-items:center; gap:7px; padding:7px 4px; color:#1c2942; font-weight:650 }
+#fwsetup .fw-wp-conversion {
+	margin:0 0 16px; padding:clamp(12px,2vw,20px); border:1px solid #dce4ee; border-radius:9px;
+	background:#f4f7fb; overflow-wrap:anywhere; scroll-margin-top:54px;
+}
+#fwsetup .fw-wp-conversion h3 { margin:0 0 6px; color:#1c2942 }
+#fwsetup .fw-wp-conversion ul { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; list-style:none }
+#fwsetup .fw-wp-conversion li { padding:3px 8px; border:1px solid #dce4ee; border-radius:6px; background:#fff }
+#fwsetup .fw-wp-conversion label:not([hidden]) { display:flex; align-items:flex-start; gap:8px; margin:10px 0 }
+#fwsetup .fw-wp-conversion label input { flex:none; margin:3px 0 0 }
+#fwsetup .fw-wp-conversion [data-wp-table-review] { margin-top:12px }
+#fwsetup .fw-wp-conversion [data-wp-table-status]:empty { margin:0 }
+#fwsetup .fw-wp-conversion .button-primary { background:#1c2942; color:#fff; border-color:#1c2942 }
+#fwsetup .fw-table-error { margin:12px 0 0; padding:10px 12px; border-inline-start:4px solid #b42318; border-radius:7px; color:#8f2018; background:#fff4f2 }
+#fwsetup .fw-table-error :is(strong,span) { display:block }
+#fwsetup .fw-table-error code { display:inline-block; margin:6px 6px 0 0 }
+@media (max-width:720px),(pointer:coarse) {
+	#fwsetup .setup-diagnostic,#fwsetup .setup-diagnostic-secondary,#fwsetup .setup-issue-actions button,#fwsetup .fw-wp-conversion button { min-height:44px }
+}
 #fwsetup .success-mark { display:inline-grid; place-items:center; width:clamp(78px,11cqw,100px); aspect-ratio:1; border-radius:50%; background:#3b556d; color:white; font:700 clamp(46px,6cqw,60px)/1 system-ui,sans-serif }
 
 #fwsetup .storage-confirm {

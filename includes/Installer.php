@@ -14,6 +14,26 @@ final class Installer {
 	const SCHEMA       = '9';
 	const CAPABILITIES = array( 'filewarden_read_all_files', 'filewarden_upload_files', 'filewarden_edit_files', 'filewarden_delete_files', 'filewarden_manage_permissions', 'filewarden_manage_settings', 'filewarden_view_audit', 'filewarden_manage_audit', 'filewarden_export_library', 'filewarden_restore_library' );
 
+	/** Check the active database driver before any MySQL query or FileWarden write.
+	 *
+	 * @return string Untranslated reason, empty when the prerequisites are met.
+	 */
+	public static function requirement_issue() {
+		global $wpdb;
+		if ( PHP_VERSION_ID < 80200 || ! is_wp_version_compatible( '6.8' ) ) {
+			return 'version';
+		}
+		if ( ( defined( 'DB_ENGINE' ) && 'sqlite' === strtolower( (string) DB_ENGINE ) )
+			|| ( defined( 'DATABASE_TYPE' ) && 'sqlite' === strtolower( (string) DATABASE_TYPE ) )
+			|| $wpdb instanceof \WP_SQLite_DB || empty( $wpdb->is_mysql ) ) {
+			return 'database';
+		}
+		if ( ! extension_loaded( 'fileinfo' ) || ! class_exists( 'finfo', false ) ) {
+			return 'fileinfo';
+		}
+		return '';
+	}
+
 	/** Grant the new independent capabilities once; later administrator revocations persist. */
 	public static function backup_capabilities() {
 		if ( add_option( 'filewarden_backup_capabilities', '1', '', false ) ) {
@@ -32,17 +52,28 @@ final class Installer {
 	 * @return mixed Operation result.
 	 */
 	public static function activate( $network_wide = false ) {
+		global $wpdb;
 		if ( is_multisite() || $network_wide ) {
 			wp_die( esc_html__( 'FileWarden currently supports single-site WordPress only.', 'filewarden' ) );
 		}
-		if ( get_option( WordPressTables::CHECKPOINT ) ) {
-			return; }
-		if ( false === get_option( 'filewarden_schema', false ) ) {
-			add_option( 'filewarden_first_setup', '1', '', false );
+		if ( self::requirement_issue() || get_option( WordPressTables::CHECKPOINT ) ) {
+			return;
 		}
+		$fresh = false === get_option( 'filewarden_schema', false );
 		// An interrupted engine repair must remain accessible after reactivation, without schema writes.
-		if ( ! get_option( BackupJobs::BARRIER ) && ! get_option( DatabaseUpgrade::CHECKPOINT ) && ! get_option( WordPressTables::CHECKPOINT ) ) {
-			self::migrate(); }
+		if ( ! get_option( BackupJobs::BARRIER ) && ! get_option( DatabaseUpgrade::CHECKPOINT ) ) {
+			$previous = $wpdb->suppress_errors( true );
+			try {
+				self::migrate();
+			} catch ( \Throwable $error ) {
+				wp_die( esc_html__( 'FileWarden could not initialize its tables. Check database permissions, named locks and InnoDB availability, then retry activation.', 'filewarden' ), '', array( 'back_link' => true ) );
+			} finally {
+				$wpdb->suppress_errors( $previous );
+			}
+			if ( $fresh ) {
+				add_option( 'filewarden_first_setup', '1', '', false );
+			}
+		}
 		$role = get_role( 'administrator' );
 		if ( $role ) {
 			foreach ( self::CAPABILITIES as $capability ) {
@@ -126,6 +157,10 @@ final class Installer {
 				if ( $wpdb->last_error ) {
 					throw new \RuntimeException( 'FileWarden schema installation failed.' );
 				}
+			}
+			// Only require our own tables on fresh installs. Existing sites need access to engine repair.
+			if ( false === get_option( 'filewarden_schema', false ) ) {
+				Repository::require_transactions();
 			}
 			// Nullable unique UUIDs allow upgrades with existing rows; conditional writes are retry-safe.
 			do {

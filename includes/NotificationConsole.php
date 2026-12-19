@@ -21,7 +21,7 @@ final class NotificationConsole {
 			echo '<a ' . ( (bool) $i === $design ? 'aria-current="page"' : '' ) . ' href="' . esc_url( ( $i ? add_query_arg( 'fw_notice_design', 1, $url ) : $url ) . '#fw-settings-notifications' ) . '">' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';
-		$key    = 'fw_notification_result_' . get_current_user_id();
+		$key    = 'filewarden_notification_result_' . get_current_user_id();
 		$result = get_transient( $key );
 		if ( $result ) {
 			delete_transient( $key );

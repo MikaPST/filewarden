@@ -60,24 +60,21 @@ final class Receive {
 		return empty( $box['extra'] ) ? self::STANDARD : array_merge( self::STANDARD, self::EXTRA );
 	}
 
-	/** Derive the site-bound secret for this deposit.
-	 *
-	 * @param string $id Deposit identifier.
-	 */
-	private static function token( $id ) {
-		return hash_hmac( 'sha256', 'filewarden/receive/' . $id, wp_salt( 'auth' ) );
-	}
-
 	/** Build the depositor URL.
 	 *
-	 * @param string $id Deposit identifier.
+	 * @param string     $id Deposit identifier.
+	 * @param array|null $box Current deposit when already available.
 	 */
-	public static function link( $id ) {
+	public static function link( $id, $box = null ) {
+		$box ??= self::read( $id );
+		if ( ! is_array( $box ) ) {
+			return '';
+		}
 		return add_query_arg(
 			array(
 				'action' => 'filewarden_receive',
 				'box'    => $id,
-				'k'      => self::token( $id ),
+				'k'      => RecipientKeys::token( 'receive', $id, $box ),
 			),
 			admin_url( 'admin-post.php' )
 		);
@@ -199,6 +196,7 @@ final class Receive {
 			$lock = $service->repository->lock( 'receive:' . $id );
 			try {
 				$box = $new ? array(
+					'link_seed'      => RecipientKeys::generate(),
 					'owner'          => get_current_user_id(),
 					'files'          => array(),
 					'used'           => 0,
@@ -336,7 +334,7 @@ final class Receive {
 		$receipt = wp_generate_uuid4();
 		$url     = add_query_arg( 'fw_result', $receipt, admin_url( 'admin.php?page=filewarden-receive' ) );
 		set_transient(
-			'fw_flash_receive_' . get_current_user_id() . '_' . $receipt,
+			'filewarden_flash_receive_' . get_current_user_id() . '_' . $receipt,
 			array(
 				'operation' => $op,
 				'created'   => $new ? $id : '',
@@ -382,26 +380,24 @@ final class Receive {
 		header( 'X-Content-Type-Options: nosniff' );
 		header( "Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self' 'nonce-" . FrontendAppearance::nonce() . "'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" );
 		$id      = sanitize_text_field( wp_unslash( $_GET['box'] ?? '' ) );
-		$key     = sanitize_text_field( wp_unslash( $_GET['k'] ?? '' ) );
 		$box     = null;
 		$message = '';
 		$locked  = true;
 		try {
-			if ( wp_is_uuid( $id, 4 ) && '' !== $key && ! hash_equals( self::token( $id ), $key ) ) {
-				AttemptGuard::failure( 'receive_key' );
+			if ( ! wp_is_uuid( $id, 4 ) || ! in_array( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ), array( 'GET', 'POST' ), true ) ) {
 				throw new \DomainException();
 			}
-			if ( ! wp_is_uuid( $id, 4 ) || ! hash_equals( self::token( $id ), $key ) ) {
-				throw new \DomainException();
-			}
+			$key  = RecipientKeys::submitted( 'receive' );
 			$lock = $service->repository->lock( 'receive:' . $id );
 			try {
-				$box = self::read( $id );
+				$record = self::read( $id );
+				RecipientKeys::verify( 'receive', $id, $record, $key );
+				$box = $record;
 				if ( ! self::active( $box ) || ! self::owner_active( $box ) ) {
 					$box = null;
 					throw new \DomainException();
 				}
-				$locked = $box['password'] && ! RecipientPage::grant( $id, $box['password'] );
+				$locked = $box['password'] && ! RecipientPage::grant( 'receive', $id, $box );
 				if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
 					if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) ), 'fw-deposit-' . $id ) ) {
 						$message = __( 'Refresh the page and submit your files again.', 'filewarden' );
@@ -410,8 +406,8 @@ final class Receive {
 					if ( $locked ) {
 						// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate the exact password bytes before hashing.
 						$pass     = wp_unslash( $_POST['password'] ?? '' );
-						$throttle = 'fw_recv_' . $id;
-						$count    = (int) get_transient( $throttle );
+						$throttle = 'filewarden_receive_fail_' . $id;
+						$count    = max( (int) get_transient( $throttle ), (int) get_transient( 'fw_recv_' . $id ) );
 						if ( $count >= 10 || ! is_string( $pass ) || strlen( $pass ) > 256 || ! wp_check_password( hash( 'sha256', $pass ), $box['password'] ) ) {
 							$message = $count >= 10 ? __( 'Check the deposit password or try again later.', 'filewarden' ) : __( 'Incorrect password. Please try again.', 'filewarden' );
 							if ( $count < 10 ) {
@@ -421,18 +417,19 @@ final class Receive {
 							throw new \DomainException();
 						}
 						delete_transient( $throttle );
+						delete_transient( 'fw_recv_' . $id );
 						$locked = false;
-						RecipientPage::grant( $id, $box['password'], true );
+						RecipientPage::grant( 'receive', $id, $box, true );
 					}
 					if ( isset( $_POST['unlock'] ) ) {
-						wp_safe_redirect( self::link( $id ), 303 );
+						wp_safe_redirect( self::link( $id, $box ), 303 );
 						return;
 					}
 					// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validate provenance, structure and content inside deposit().
 					$names   = self::deposit( $service, $id, $box, $_FILES['documents'] ?? array(), $message );
 					$receipt = bin2hex( random_bytes( 20 ) );
 					set_transient(
-						'fw_receipt_' . $receipt,
+						'filewarden_receipt_' . $receipt,
 						array(
 							'id'    => $id,
 							'names' => $names,
@@ -440,7 +437,7 @@ final class Receive {
 						300
 					);
 					setcookie(
-						'fw_receipt_' . $id,
+						'filewarden_receipt_' . $id,
 						$receipt,
 						array(
 							'expires'  => time() + 300,
@@ -450,7 +447,7 @@ final class Receive {
 							'samesite' => 'Strict',
 						)
 					);
-					wp_safe_redirect( add_query_arg( 'received', '1', self::link( $id ) ), 303 );
+					wp_safe_redirect( add_query_arg( 'received', '1', self::link( $id, $box ) ), 303 );
 					return;
 				}
 			} finally {
@@ -462,17 +459,17 @@ final class Receive {
 		}
 		$names = array();
 		if ( self::active( $box ) && isset( $_GET['received'] ) ) {
-			$receipt = sanitize_key( wp_unslash( $_COOKIE[ 'fw_receipt_' . $id ] ?? '' ) );
+			$receipt = sanitize_key( wp_unslash( $_COOKIE[ 'filewarden_receipt_' . $id ] ?? '' ) );
 			if ( preg_match( '/^[a-f0-9]{40}$/D', $receipt ) ) {
-				$record = get_transient( 'fw_receipt_' . $receipt );
+				$record = get_transient( 'filewarden_receipt_' . $receipt );
 				if ( is_array( $record ) && $id === $record['id'] ) {
 					$names = $record['names'];
-					delete_transient( 'fw_receipt_' . $receipt );
+					delete_transient( 'filewarden_receipt_' . $receipt );
 				}
 			}
 		}
 		if ( $locked && self::active( $box ) ) {
-			RecipientPage::gate( self::link( $id ), 'fw-deposit-' . $id, 'receive', $message );
+			RecipientPage::gate( self::link( $id, $box ), 'fw-deposit-' . $id, 'receive', $message );
 			echo '<p class="fw-expiry">' . esc_html__( 'This link expires on', 'filewarden' ) . ' ' . esc_html( wp_date( __( 'd/m/Y H:i T', 'filewarden' ), $box['until'] ) ) . '</p></div></section></main></body></html>';
 			exit;
 		}

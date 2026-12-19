@@ -31,7 +31,7 @@ final class AttemptSettings {
 		$page = max( 1, absint( $_GET['fw_block_page'] ?? 1 ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Read only active scoped records; cursor expires at the stored deadline.
 		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT option_name,option_value FROM $wpdb->options WHERE option_name LIKE %s AND JSON_EXTRACT(option_value,'$.blocked')=true AND CAST(JSON_UNQUOTE(JSON_EXTRACT(option_value,'$.until')) AS UNSIGNED)>%d ORDER BY option_id DESC LIMIT 26 OFFSET %d", $wpdb->esc_like( AttemptGuard::PREFIX ) . '%', time(), ( $page - 1 ) * 25 ), ARRAY_A );
-		$flash = 'fw_attempt_notice_' . get_current_user_id();
+		$flash = 'filewarden_attempt_notice_' . get_current_user_id();
 		if ( get_transient( $flash ) ) {
 			delete_transient( $flash );
 			Notice::show( __( 'Changes saved.', 'filewarden' ), 'success' );
@@ -153,7 +153,7 @@ final class AttemptSettings {
 		} finally {
 			$repo->unlock( $lock );
 		}
-		set_transient( 'fw_attempt_notice_' . get_current_user_id(), true, MINUTE_IN_SECONDS );
+		set_transient( 'filewarden_attempt_notice_' . get_current_user_id(), true, MINUTE_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'admin.php?page=filewarden-settings#fw-settings-storage' ) );
 		exit;
 	}

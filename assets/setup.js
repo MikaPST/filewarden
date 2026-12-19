@@ -8,12 +8,19 @@
 	const errorBox = root.querySelector('#fwsetup-error');
 	const s = Object.assign({}, cfg.initial, cfg.draft || {});
 	if (cfg.locked) Object.assign(s, {store:'custom', path:cfg.initial.path});
+	// Empty PHP maps are serialized as arrays. Keep keyed updates when resuming a draft.
+	s.routes = { ...s.routes };
+	s.rights = { ...s.rights };
 	s.verified = false;
 	let busy = false, edit = false, tuned = false, directory;
+	let applyIssue = null, prerequisiteIssue = null, checkingPrerequisites = false, prerequisitesVerified = false;
+	let conversionPanel = null, conversionBusy = false;
+	const conversionTemplate = root.querySelector('#fwsetup-conversion-template');
 	const t = key => cfg.labels[key] || key;
 	const titles = [t("Installation"),t("Storage"),t("Features"),t("Permissions"),t("File formats"),t("Protection"),t("Notifications"),t("Summary")];
 	const stepHints = ["Choose the installation mode.", "Choose where to store files.", "Enable site features.", "Assign permissions by role.", "Choose accepted files.", "Limit repeated attempts.", "Choose events to report.", "Review and apply your choices."].map(t);
 	const sectionIcons = ["brand","folder-lock","layout-grid","users","files","shield-check","bell"];
+	const sectionSteps = {installation:0, storage:1, formats:4, protection:5, notifications:6};
 	const questions = [t("How would you like to use FileWarden?"), t("Where would you like to store your documents?"), t("Which features should appear on this site?"), t("Who can use Send and Receive?"), t("Which file types should be accepted?"), t("Protection against repeated attempts"), t("How would you like to receive notifications?"), t("Review configuration")];
 	const features = {library:[t("Library"),t("Organize site documents into folders and choose who can read them."),'library-big'],publication:[t("Publication"),t("Display a library folder on a WordPress page. Visitors see the documents they can access."),'code'],send:['Send',t("Share a file or text using a temporary link. You can add a password and limit the number of visits."),'send'],receive:['Receive',t("Invite someone to send files through a private deposit link. Choose its capacity and the number of files accepted."),'inbox']};
 	const grants = {send:t("Share a personal file or text"),send_library:t("Share an accessible library document"),receive:t("Create and manage own Receive deposits")};
@@ -31,13 +38,98 @@
 	const events = () => Object.keys(cfg.events).filter(k=>s.use.includes(k.split('.')[0]));
 	const members = g => Object.keys(cfg.roles).filter(r=>s.rights[r]?.includes(g)).map(r=>cfg.roles[r]).join(', ') || t("No roles");
 	const toggle = (items,key,on) => on ? [...new Set([...items,key])] : items.filter(k=>k!==key);
-	const valid = () => s.step===0 ? s.mode : s.step===1 ? s.store==='managed'||s.verified : true;
+	const valid = () => s.step===0 ? s.mode : s.step===1 ? !checkingPrerequisites&&!prerequisiteIssue&&(s.store==='managed'||s.verified) : true;
 	const report = msg => {errorBox.hidden=!msg;errorBox.textContent=msg; if(msg)errorBox.scrollIntoView({block:'nearest'});};
 	async function api(op,data={}) {
 		const response = await fetch(window.ajaxurl,{method:'POST',credentials:'same-origin',body:new URLSearchParams({action:'filewarden_setup',nonce:cfg.nonce,op,data:JSON.stringify(data)})});
 		const result = await response.json();
-		if(!result.success) throw Error(result.data || t("The operation could not be completed."));
+		if(!response.ok || !result.success) {
+			const feedback = result.data;
+			const message = typeof feedback==='string' ? feedback : feedback?.message;
+			throw Object.assign(new Error(message || t("The operation could not be completed.")), {feedback});
+		}
 		return result.data;
+	}
+	function issueFrom(error, fallback) {
+		const feedback = error.feedback;
+		if (!feedback || typeof feedback.message!=='string') return {step:null, message:t(fallback)};
+		return {
+			step:Object.hasOwn(sectionSteps, feedback.section) ? sectionSteps[feedback.section] : null,
+			message:feedback.message, title:feedback.title, field:feedback.field, diagnostic:feedback.diagnostic===true,
+			conversion:conversionTemplate && typeof globalThis.filewardenMountWordPressTables==='function' && feedback.conversion?.options
+				? feedback.conversion : null
+		};
+	}
+	const diagnosticLink = (secondary=false) => '<a class="'+(secondary?'setup-diagnostic-secondary':'setup-diagnostic')+'" href="'+esc(cfg.diagnostic)+'" target="_blank" rel="noopener">'+icon('stethoscope')+esc(t("Open Diagnostics"))+'</a>';
+	function issuePanel(heading, message, action='', id='fwsetup-issue') {
+		return '<div class="setup-issue" id="'+id+'" role="alert" tabindex="-1">'+icon('triangle-alert')+'<div><strong>'+esc(heading)+'</strong><p>'+esc(message)+'</p>'+action+'</div></div>';
+	}
+	function failureSummary() {
+		if (!applyIssue) return '';
+		const step = applyIssue.step;
+		const detail = step===null
+			? [applyIssue.title, applyIssue.message].filter(Boolean).join(' — ')
+			: t("Check the highlighted section below. Your choices are still available.");
+		const actions = applyIssue.conversion
+			? '<div class="setup-issue-actions">'+button('database',t("Prepare conversion to InnoDB"),'primary',false,'rotate-ccw')+diagnosticLink(true)+'</div>'
+			: step===null&&applyIssue.diagnostic?diagnosticLink():'';
+		return issuePanel(t("Configuration could not be applied"),detail,actions);
+	}
+	function prerequisitePanel() {
+		if (checkingPrerequisites) return '<p class="note" role="status">'+esc(t("Checking database prerequisites…"))+'</p>';
+		if (prerequisitesVerified) return '<p class="setup-prerequisites-ok" role="status" tabindex="-1">'+icon('circle-check')+esc(t("Database prerequisites verified"))+'</p>';
+		if (!prerequisiteIssue) return '';
+		const prepare = prerequisiteIssue.conversion
+			? '<button type="button" class="primary" data-act="table-conversion" aria-controls="fwsetup-conversion" aria-expanded="'+Boolean(conversionPanel)+'">'+icon('rotate-ccw')+esc(t("Prepare conversion to InnoDB"))+'</button>'
+			: '';
+		return issuePanel(
+			prerequisiteIssue.title || t("Database prerequisites"),
+			prerequisiteIssue.message,
+			'<div class="setup-issue-actions">'+prepare+(prerequisiteIssue.diagnostic?diagnosticLink(Boolean(prepare)):'')+button('preflight',t("Check again"))+'</div>',
+			'fwsetup-prerequisites'
+		);
+	}
+	async function checkPrerequisites() {
+		checkingPrerequisites = true;
+		prerequisiteIssue = null;
+		prerequisitesVerified = false;
+		conversionPanel = null;
+		render();
+		try {
+			await api('preflight');
+			prerequisitesVerified = true;
+			if (applyIssue?.conversion) applyIssue=null;
+		} catch (error) {
+			prerequisiteIssue = issueFrom(error, "Could not verify the database prerequisites. Check your connection and try again.");
+		} finally {
+			checkingPrerequisites = false;
+			render();
+			main.querySelector(prerequisiteIssue?'#fwsetup-prerequisites':'.setup-prerequisites-ok')?.focus();
+		}
+	}
+	function conversionActivity(active) {
+		conversionBusy = active;
+		for (const section of main.children) {
+			if (section.id!=='fwsetup-conversion') section.inert=active;
+		}
+	}
+	async function toggleConversion() {
+		if (!prerequisiteIssue?.conversion) return;
+		if (conversionPanel) {
+			conversionPanel=null;
+			render();
+			main.querySelector('[data-act="table-conversion"]').focus();
+			return;
+		}
+		await api('draft',s);
+		conversionPanel=conversionTemplate.content.firstElementChild.cloneNode(true);
+		globalThis.filewardenMountWordPressTables(conversionPanel, {
+			engines:prerequisiteIssue.conversion,
+			onBusy:conversionActivity,
+			onComplete:checkPrerequisites
+		});
+		render();
+		conversionPanel.focus();
 	}
 	function summary(i) {
 		return [t("FileWarden WordPress"),(s.store==='managed'?t("Managed by FileWarden"):s.path)+' · '+(s.clear?t("Unencrypted storage"):t("Encryption enabled")),
@@ -67,14 +159,19 @@
 				details += '<small class="route">'+icon(key==='email'?'email':'chain')+esc(key==='email'?t("Email"):'Webhook')+' · '+esc(value)+'</small>';
 			}
 		} else details='<small>'+esc(summary(i))+'</small>';
-		return '<div class="review">'+icon(sectionIcons[i])+'<div class="review-info"><strong>'+esc(titles[i])+'</strong>'+details+'</div>'+button('edit'+i,t("Edit"))+'</div>';
+		const issue = applyIssue?.step===i ? applyIssue : null;
+		const badge = issue?'<span class="issue-badge">'+esc(t("Needs attention"))+'</span>':'';
+		const reason = issue?'<div class="issue-reason">'+(issue.title?'<strong>'+esc(issue.title)+'</strong>':'')+'<p>'+esc(issue.message)+'</p></div>':'';
+		return '<div class="review'+(issue?' review-issue':'')+'">'+icon(sectionIcons[i])+'<div class="review-info"><strong>'+esc(titles[i])+'</strong>'+badge+details+reason+'</div>'+button('edit'+i,t("Edit"))+'</div>';
 	}
 	function progress(finished=false) {
 		const flow=steps(),current=flow.indexOf(s.step);
 		root.querySelector('nav').innerHTML='<ol>'+flow.map((n,j)=>{
 			const done=finished || j<current, active=!finished && j===current;
-			const marker=done ? '<b aria-label="'+esc(t("Completed step"))+'">✓</b>' : '<b>'+(j+1)+'</b>';
-			return '<li '+(active?'class="active" aria-current="step"':done?'class="completed"':'')+'>'+marker+'<span>'+esc(titles[n])+'<small>'+esc(stepHints[n])+'</small></span></li>';
+			const issue=!finished&&applyIssue?.step===n;
+			const marker=issue?'<b aria-hidden="true">!</b>':done?'<b aria-label="'+esc(t("Completed step"))+'">✓</b>':'<b>'+(j+1)+'</b>';
+			const state=(active?'active ':'')+(issue?'step-issue':done?'completed':'');
+			return '<li class="'+state+'"'+(active?' aria-current="step"':'')+'>'+marker+'<span>'+esc(titles[n])+'<small>'+esc(issue?t("Needs attention"):stepHints[n])+'</small></span></li>';
 		}).join('')+'</ol>';
 	}
 	function screen() {
@@ -84,7 +181,7 @@
 		case 2:return '<p>'+t("These choices control the menu for the whole site. You can change them later in Settings.")+'</p>'+Object.entries(features).map(([k,[name,desc,symbol]])=>'<label class="tile">'+icon(symbol)+'<span><strong>'+name+'</strong><small>'+desc+'</small></span><input type="checkbox" data-key="use|'+k+'" '+(s.use.includes(k)?'checked':'')+'></label>').join('');
 		case 3:return '<p>'+t("Individual exceptions can be configured under Roles and access.")+'</p>'+activeGrants().map(g=>'<details><summary>'+grants[g]+'<small style="display:block">'+esc(members(g))+'</small></summary>'+Object.entries(cfg.roles).map(([r,n])=>check('role|'+g+'|'+r,n,s.rights[r]?.includes(g),r==='administrator'||(g==='send_library'&&!s.rights[r]?.includes('send')))).join('')+'</details>').join('');
 		case 4:return '<p>'+t("Accepted file extensions") + '</p><p class="note">' + esc(cfg.formats.join(", ").toUpperCase())+'</p>'+check('formats',t("Allow additional file types"),s.formats)+(s.formats?'<div class="warn">'+t("Additional formats are enabled. Files may contain scripts or macros.")+'</div>':'');
-		case 5:return '<p>'+t("After repeated failed attempts from the same IP address, FileWarden temporarily blocks further attempts from that address. This protects documents, Send links and Receive deposits.")+'</p><span class="pill recommended" data-selected="'+s.guard.enabled+'">'+t("Recommended protection")+'</span>'+check('guard',t("Enable temporary IP blocking"),s.guard.enabled)+(s.guard.enabled?check('tune',t("Customize parameters"),tuned)+(tuned?'<div class="nums">'+Object.entries({limit:t("Blocking threshold"),window:t("Observation window (min)"),duration:t("Block duration (min)")}).map(([k,n])=>field(k,n,s.guard[k],'type="number" min="1" max="'+(k==='limit'?100:1440)+'" required')).join('')+'</div>':'')+'<p class="note" data-policy>'+esc(policy())+'</p>':'');
+		case 5:return '<p>'+t("After repeated failed attempts from the same IP address, FileWarden temporarily blocks further attempts from that address. This protects documents, Send links and Receive deposits.")+'</p><span class="pill recommended" data-selected="'+s.guard.enabled+'">'+t("Recommended protection")+'</span>'+check('guard',t("Enable temporary IP blocking"),s.guard.enabled)+(s.guard.enabled?check('tune',t("Customize parameters"),tuned):'')+((s.guard.enabled&&tuned)||applyIssue?.step===5?'<div class="nums">'+Object.entries({limit:t("Blocking threshold"),window:t("Observation window (min)"),duration:t("Block duration (min)")}).map(([k,n])=>field(k,n,s.guard[k],'type="number" min="1" max="'+(k==='limit'?100:1440)+'" required')).join('')+'</div>':'')+(s.guard.enabled?'<p class="note" data-policy>'+esc(policy())+'</p>':'');
 		case 6:return channel('email',t("Enable email notifications"))+channel('webhook',t("Configure a webhook"));
 		case 7:return steps().filter(i=>i<7).map(reviewSection).join('')+(s.clear?warning:'');
 		}
@@ -92,7 +189,18 @@
 	function render() {
 		const flow=steps(),i=flow.indexOf(s.step);
 		progress();
-		main.innerHTML='<small>'+t("Step")+' '+(i+1)+' '+t("of")+' '+flow.length+'</small><h2>'+questions[s.step]+'</h2>'+screen()+'<footer>'+button('pause',t("Exit and resume later"),'quiet')+'<div class="actions">'+(i?button('back',t("Previous")):'')+button('next',s.step===7?t("Apply configuration"):edit?t("Return to summary"):t("Next"),'primary',!valid())+'</div></footer>';
+		const issue = applyIssue?.step===s.step ? applyIssue : null;
+		const notice = s.step===7?failureSummary():issue
+			? issuePanel(issue.title||t("Needs attention"),issue.message,issue.diagnostic?diagnosticLink():'')
+			: '';
+		const prerequisites=s.step===1?prerequisitePanel()+'<div id="fwsetup-conversion"></div>':'';
+		main.innerHTML='<small>'+t("Step")+' '+(i+1)+' '+t("of")+' '+flow.length+'</small><h2 tabindex="-1">'+questions[s.step]+'</h2>'+prerequisites+notice+screen()+'<footer>'+button('pause',t("Exit and resume later"),'quiet')+'<div class="actions">'+(i?button('back',t("Previous")):'')+button('next',s.step===7?t("Apply configuration"):edit?t("Return to summary"):t("Next"),'primary',!valid())+'</div></footer>';
+		if (s.step===1 && conversionPanel) main.querySelector('#fwsetup-conversion').append(conversionPanel);
+		const field = issue?.field && main.querySelector('[data-key="'+CSS.escape(issue.field)+'"]');
+		if (field) {
+			field.setAttribute('aria-invalid','true');
+			field.setAttribute('aria-describedby','fwsetup-issue');
+		}
 	}
 	function ask(title,body,yes,storage=false) {
 		return new Promise(resolve=>{
@@ -130,10 +238,10 @@
 		const k=e.target.dataset.key;
 		if(k==='path'){s.path=e.target.value;s.verified=false;main.querySelector('[data-path-status]').replaceChildren();s.clear=false;s.clearConfirmed=false;const clear=main.querySelector('[data-key=clear]');if(clear)clear.checked=false;main.querySelector('[data-act=next]').disabled=true;}
 		if(k==='url')s.url=e.target.value;
-		if(['limit','window','duration'].includes(k)){s.guard[k]=Number(e.target.value);main.querySelector('[data-policy]').textContent=policy();}
+		if(['limit','window','duration'].includes(k)){s.guard[k]=Number(e.target.value);const preview=main.querySelector('[data-policy]');if(preview)preview.textContent=policy();}
 	});
 	root.addEventListener('change',async e=>{
-		if(e.target.type!=='checkbox')return;
+		if(e.target.type!=='checkbox'||!e.target.dataset.key)return;
 		const [k,a,b]=e.target.dataset.key.split('|'),on=e.target.checked;
 		if(k==='clear'&&on){s.clearConfirmed=await ask(t("Allow unencrypted storage?"),t("Anyone with storage access will be able to read the files and their backups."),t("Confirm unencrypted storage"),true);s.clear=s.clearConfirmed;}
 		else if(k==='formats'&&on){s.formats=await ask(t("Allow more file types?"),t("Files containing macros or active content can put recipients at risk."),t("Allow additional formats"));s.formatsConfirmed=s.formats;}
@@ -151,9 +259,12 @@
 		main.innerHTML='<h2>'+t("Review storage")+'</h2><p>'+count+' '+t("unencrypted file(s).")+'</p><p>'+t("Conversion preserves links and verifies each file before removing its unencrypted copy.")+'</p>'+button('migrate',t("Encrypt remaining files"),'primary',!count)+' '+button('exit',t("Exit"));
 	}
 	root.addEventListener('click',async e=>{
-		const el=e.target.closest('[data-act]');if(!el||busy)return;
+		const el=e.target.closest('[data-act]');if(!el||busy||conversionBusy)return;
 		const k=el.dataset.act;busy=true;root.setAttribute('aria-busy','true');report('');
 		try{
+			if(k==='preflight'){await checkPrerequisites();return;}
+			if(k==='table-conversion'){await toggleConversion();return;}
+			if(k==='database'){s.step=1;edit=true;await checkPrerequisites();return;}
 			if(k==='browse'||k.startsWith('dir|')){await browse(k==='browse'?'':k.slice(4));return;}
 			if(k==='newfolder'){el.hidden=true;dialog.querySelector('[data-new]').hidden=false;dialog.querySelector('input').focus();return;}
 			if(k==='mkdir'){await browse(directory.dir,dialog.querySelector('input').value);return;}
@@ -163,7 +274,7 @@
 			if(k==='migrate'){el.disabled=true;let left;do {left=await api('migrate');main.querySelector('p').textContent=left+' '+t("file(s) remaining.");}while(left);await review();return;}
 			if(k==='pause'){await api('draft',s);location.assign(cfg.settings);return;}
 			if(k==='auto')s.mode=true;
-			if(k==='managed'||k==='custom'){if(k!==s.store){s.clear=false;s.verified=false;}s.store=k;}
+			if(k==='managed'||k==='custom'){if(k!==s.store){s.clear=false;s.verified=false;if(applyIssue?.step===1)applyIssue=null;}s.store=k;}
 			if(k==='verify'){const path=s.path;
 				s.verified=false;
 				main.querySelector('[data-path-status]').replaceChildren();
@@ -172,19 +283,39 @@
 				if(s.path!==path)return;
 				s.verified=true;}
 			if(k==='test'){await api('email');el.textContent=t("Test email submitted to WordPress");return;}
-			if(k.startsWith('edit')){s.step=Number(k.slice(4));edit=true;}
-			if(k==='back'){s.step=steps()[steps().indexOf(s.step)-1];edit=false;}
+			if(k.startsWith('edit')){
+				s.step=Number(k.slice(4));edit=true;
+				if(applyIssue?.step===s.step){
+					if(applyIssue.field==='path')s.verified=false;
+					render();
+					const field=main.querySelector('[aria-invalid="true"]');
+					if(field?.closest('details'))field.closest('details').open=true;
+					(field&&!field.readOnly?field:main.querySelector('#fwsetup-issue')).focus();
+					return;
+				}
+			}
+			if(k==='back'){s.step=steps()[steps().indexOf(s.step)-1];edit=false;conversionPanel=null;}
 			if(k==='next'){
 				for(const input of main.querySelectorAll('input'))if(!input.reportValidity())return;
 				if(!valid())return;
 				if(s.step===7){
 					if(s.clear){s.finalConfirmed=await ask(t("Apply unencrypted storage?"),t("New documents will be readable on disk. A warning will remain visible in Settings."),t("Confirm and apply"),true);if(!s.finalConfirmed)return;s.clearConfirmed=true;}
-					await api('apply',s);
+					try {
+						await api('apply',s);
+					} catch (error) {
+						applyIssue = issueFrom(error, "The server response could not be verified. Your choices are still available.");
+						if (!steps().includes(applyIssue.step)) applyIssue.step=null;
+						render();
+						main.querySelector('#fwsetup-issue').focus();
+						return;
+					}
+					applyIssue=null;
 					progress(true);
 					main.innerHTML='<div class="finish"><span class="success-mark" aria-hidden="true">✓</span><h2>'+t("Configuration applied")+'</h2><p>'+t("Your FileWarden settings have been saved for this site.")+'</p>'+(s.clear?warning:'')+button('exit',t("Exit setup wizard"),'primary')+'</div>';return;
 				}
 				s.step=edit?7:steps()[steps().indexOf(s.step)+1];edit=false;
 				await api('draft',s);
+				if(s.step===1){await checkPrerequisites();return;}
 			}
 			render();
 		}catch(err){if(dialog.open&&dialog.querySelector('[role=alert]'))dialog.querySelector('[role=alert]').textContent=err.message;else if(k==='verify'){
@@ -194,5 +325,5 @@
 			}else report(err.message);if(k==='migrate')el.disabled=false;}
 		finally{busy=false;root.removeAttribute("aria-busy");}
 	});
-	if(cfg.review)review().catch(e=>report(e.message));else render();
+	if(cfg.review)review().catch(e=>report(e.message));else if(s.step===1)checkPrerequisites();else render();
 })();

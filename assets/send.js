@@ -1,6 +1,4 @@
 (() => {
-    const button = document.getElementById('fw-copy-text');
-    const text = document.getElementById('fw-send-text');
     const kind = document.querySelector('.fw-send-console [name=kind]');
     if (kind) {
         const section = document.getElementById('fw-send-create');
@@ -335,15 +333,6 @@
                 delete form.dataset.pending;
             }
         });
-    });
-    if (!button || !text) return;
-    button.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(text.value);
-        } catch {
-            text.focus();
-            text.select();
-        }
     });
 })();
 

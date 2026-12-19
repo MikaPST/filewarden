@@ -34,8 +34,15 @@ if ( 'rc4' === $phase ) {
 } else {
 	$assert( ! get_option( 'filewarden_first_setup' ), 'Existing site redirected' );
 	$managed = new FileWarden\ManagedStorage();
-	( new ReflectionProperty( $managed, 'verified' ) )->setValue( $managed, true );
 	$backend = new FileWarden\StorageService( '', array( ABSPATH ), false, $managed );
+	if ( class_exists( FileWarden\StorageMigration::class ) ) {
+		wp_set_current_user( 1 );
+		$assert( FileWarden\StorageMigration::pending(), 'Managed migration not detected' );
+		FileWarden\StorageMigration::advance( $backend );
+		$assert( ! FileWarden\StorageMigration::pending(), 'Managed migration incomplete' );
+	} else {
+		( new ReflectionProperty( $managed, 'verified' ) )->setValue( $managed, true );
+	}
 	$managed_id = get_option( 'fw_fixture_managed' );
 	$handle = $backend->open( $managed_id, $size );
 	$assert( stream_get_contents( $handle ) === $payload, 'Existing managed ciphertext changed' );

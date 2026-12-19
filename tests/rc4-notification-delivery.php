@@ -77,7 +77,7 @@ try {
 	Notifications::deliver( ...$jobs[0] );
 	fw_notification_require( $admin->user_email === $mail['to'] );
 	$catalog = new MO();
-	fw_notification_require( $catalog->import_from_file( FILEWARDEN_PATH . 'languages/filewarden-fr_FR.mo' ) );
+	fw_notification_require( $catalog->import_from_file( is_readable( WP_LANG_DIR . '/plugins/filewarden-fr_FR.mo' ) ? WP_LANG_DIR . '/plugins/filewarden-fr_FR.mo' : FILEWARDEN_PATH . 'languages/filewarden-fr_FR.mo' ) );
 	fw_notification_require( 'Consulter les fichiers reçus' === $catalog->translate( 'View received files' ) );
 	// Permit only the reserved test endpoint; pre_http_request intercepts its transport.
 	add_filter( 'http_request_host_is_external', static fn( $allowed, $host ) => '192.0.2.1' === $host || $allowed, 10, 2 );

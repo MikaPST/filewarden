@@ -22,18 +22,12 @@ final class AttemptGuard {
 		return (array) get_option( self::RULE, array() ) + self::DEFAULTS;
 	}
 
-	/** Origin resolved with the same trust boundary as the audit log. */
-	private static function ip() {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- AuditIp validates each literal address.
-		return AuditIp::resolve( $_SERVER['REMOTE_ADDR'] ?? '', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '', defined( 'FILEWARDEN_TRUSTED_PROXIES' ) && is_array( FILEWARDEN_TRUSTED_PROXIES ) ? FILEWARDEN_TRUSTED_PROXIES : array() );
-	}
-
 	/** Storage name for an origin.
 	 *
 	 * @param string $ip Validated address.
 	 */
 	private static function key( $ip ) {
-		return self::PREFIX . hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) );
+		return self::PREFIX . wp_hash( $ip, 'auth', 'sha256' );
 	}
 
 	/** Read live state only.
@@ -53,7 +47,7 @@ final class AttemptGuard {
 		if ( ! self::rule()['enabled'] ) {
 			return 0;
 		}
-		$ip  = self::ip();
+		$ip  = AuditIp::origin();
 		$row = $ip ? self::state( self::key( $ip ) ) : array();
 		return ! empty( $row['blocked'] ) ? max( 0, $row['until'] - time() ) : 0;
 	}
@@ -97,7 +91,7 @@ final class AttemptGuard {
 		if ( ! $rule['enabled'] ) {
 			return;
 		}
-		$ip = self::ip();
+		$ip = AuditIp::origin();
 		if ( '' === $ip ) {
 			return;
 		}

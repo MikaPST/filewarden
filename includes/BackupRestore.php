@@ -257,6 +257,10 @@ final class BackupRestore {
 	 * @throws \RuntimeException If atomic option/logo activation cannot be established.
 	 */
 	public static function require_transactions() {
+		$checkpoint = get_option( WordPressTables::CHECKPOINT );
+		if ( PostmetaConversion::blocks() || ( is_array( $checkpoint ) && WordPressTables::ADVANCED_POSTMETA === WordPressTables::checkpoint_scope( $checkpoint ) ) ) {
+			throw new \RuntimeException( 'Restoration requires transactional WordPress metadata tables.' );
+		}
 		global $wpdb;
 		Repository::require_transactions();
 		$rows     = $wpdb->get_results( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name IN (%s, %s, %s)', $wpdb->options, $wpdb->posts, $wpdb->postmeta ), ARRAY_A );

@@ -281,3 +281,43 @@ document.getElementById('fw-test-duration')?.addEventListener('click', event => 
 document.getElementById('fw-setting-upload_mb')?.addEventListener('input', event => {
     document.querySelector('.fw-size-notice output').value = event.target.value || '—';
 });
+
+// The server owns the inventory and the commit point. Never retry a failed request automatically.
+(() => {
+    const panel = document.querySelector('#fw-migrate-storage');
+    if (!panel) return;
+    const consent = panel.querySelector('input');
+    const start = panel.querySelector('button');
+    const status = panel.querySelector('[role="status"]');
+    consent.addEventListener('change', () => { start.disabled = !consent.checked; });
+    start.addEventListener('click', async () => {
+        if (start.disabled || !consent.checked) return;
+        consent.disabled = start.disabled = true;
+        status.textContent = start.textContent + '…';
+        const body = new URLSearchParams({
+            action: 'filewarden_migrate_storage', nonce: panel.dataset.nonce, confirmed: '1'
+        });
+        try {
+            for (;;) {
+                const response = await fetch(window.ajaxurl, {
+                    method: 'POST', credentials: 'same-origin', mode: 'same-origin', body
+                });
+                const {success, data} = await response.json();
+                if (!response.ok || !success) {
+                    status.textContent = typeof data === 'string' ? data : panel.dataset.error;
+                    break;
+                }
+                status.textContent = data.cursor + ' / ' + data.total;
+                if (data.phase === 'active') {
+                    status.textContent += ' — ' + panel.dataset.success;
+                    return;
+                }
+                if (data.phase !== 'copy' || data.cursor >= data.total) throw new Error();
+            }
+        } catch {
+            status.textContent = panel.dataset.error;
+        }
+        consent.disabled = false;
+        consent.checked = false;
+    });
+})();

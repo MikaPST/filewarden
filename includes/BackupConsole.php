@@ -113,6 +113,28 @@ final class BackupConsole {
 		);
 	}
 
+	/** Decode a bounded JSON form field. Each consumer then checks its own schema.
+	 *
+	 * @param mixed $json Unslashed field.
+	 * @param int   $limit Maximum size in bytes.
+	 * @throws \InvalidArgumentException When a field cannot be a configuration map.
+	 */
+	private static function fields( $json, $limit = 4096 ) {
+		if ( ! is_string( $json ) || strlen( $json ) > $limit ) {
+			throw new \InvalidArgumentException( 'Invalid backup input.' );
+		}
+		$fields = json_decode( $json, true, 4, JSON_THROW_ON_ERROR );
+		if ( ! is_array( $fields ) ) {
+			throw new \InvalidArgumentException( 'Invalid backup input.' );
+		}
+		foreach ( $fields as $value ) {
+			if ( ! is_string( $value ) && ! is_bool( $value ) && ! is_int( $value ) ) {
+				throw new \InvalidArgumentException( 'Invalid backup input.' );
+			}
+		}
+		return $fields;
+	}
+
 	/** Handle authenticated job work; raw exception details never reach clients.
 	 *
 	 * @param DocumentService $service Services.
@@ -120,6 +142,10 @@ final class BackupConsole {
 	 */
 	public static function handle( DocumentService $service ) {
 		check_ajax_referer( 'filewarden_backup' );
+		if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) )
+			|| ( ! current_user_can( 'filewarden_export_library' ) && ! current_user_can( 'filewarden_restore_library' ) ) ) {
+			wp_send_json_error( null, 403 );
+		}
 		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Strict scalar/schema checks below and complete service validation. Backup passwords must remain byte-exact.
 		try {
 			$operation = isset( $_POST['operation'] ) && is_string( $_POST['operation'] ) ? sanitize_key( $_POST['operation'] ) : '';
@@ -136,9 +162,7 @@ final class BackupConsole {
 				}
 				$components = null;
 				if ( 'backup' === $operation && isset( $_POST['components'] ) ) {
-					if ( ! is_string( $_POST['components'] ) ) {
-						throw new \InvalidArgumentException( 'Invalid backup components.' ); }
-					$components = BackupComponents::options( json_decode( wp_unslash( $_POST['components'] ), true, 16, JSON_THROW_ON_ERROR ) );
+					$components = BackupComponents::options( self::fields( wp_unslash( $_POST['components'] ) ) );
 				}
 				$result = BackupService::start( $service, $operation, $phrase, $upload, $components );
 			} else {
@@ -147,19 +171,20 @@ final class BackupConsole {
 					$result = BackupService::tick( $service, $id ); } elseif ( 'apply' === $operation ) {
 					if ( '1' !== wp_unslash( $_POST['acknowledge'] ?? '' ) ) {
 						throw new \InvalidArgumentException( 'Restoration confirmation required.' ); }
-					$roles = json_decode( wp_unslash( is_string( $_POST['roles'] ?? null ) ? $_POST['roles'] : '' ), true, 32, JSON_THROW_ON_ERROR );
-					$users = json_decode( wp_unslash( is_string( $_POST['users'] ?? null ) ? $_POST['users'] : '' ), true, 32, JSON_THROW_ON_ERROR );
-					if ( ! is_array( $roles ) || ! is_array( $users ) ) {
-						throw new \InvalidArgumentException( 'Invalid mappings.' ); }
-					$choices = null;
-					if ( isset( $_POST['choices'] ) ) {
-						if ( ! is_string( $_POST['choices'] ) ) {
-							throw new \InvalidArgumentException( 'Invalid restoration choices.' ); }
-						$choices = json_decode( wp_unslash( $_POST['choices'] ), true, 16, JSON_THROW_ON_ERROR );
-						if ( ! is_array( $choices ) ) {
-							throw new \InvalidArgumentException( 'Invalid restoration choices.' ); }
+					$roles = self::fields( wp_unslash( $_POST['roles'] ?? null ), 4 * MB_IN_BYTES );
+					$users = self::fields( wp_unslash( $_POST['users'] ?? null ), 4 * MB_IN_BYTES );
+					foreach ( $roles as $target ) {
+						if ( ! is_string( $target ) || ! isset( wp_roles()->roles[ $target ] ) ) {
+							throw new \InvalidArgumentException( 'Invalid role mapping.' );
+						}
 					}
-					$result = BackupRestore::apply( $service, $id, $roles, $users, $choices );
+					foreach ( $users as $source => $target ) {
+						if ( ! is_int( $source ) || $source < 1 || is_bool( $target ) || ! RestController::integer( $target ) ) {
+							throw new \InvalidArgumentException( 'Invalid user mapping.' );
+						}
+					}
+					$choices = isset( $_POST['choices'] ) ? self::fields( wp_unslash( $_POST['choices'] ) ) : null;
+					$result  = BackupRestore::apply( $service, $id, $roles, $users, $choices );
 					} elseif ( 'cancel' === $operation ) {
 						$result = BackupJobs::exclusive(
 							static function () use ( $service, $id ) {

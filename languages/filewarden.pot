@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: filewarden.php
-msgid "Private document management for WordPress (release candidate)."
+msgid "Private document management for WordPress."
 msgstr ""
 
 #. Author of the plugin
@@ -2221,9 +2221,6 @@ msgid "Private storage protection could not be verified. Review Storage and secu
 msgstr ""
 
 #: includes/Diagnostics.php:155
-msgid "Private create, read and cleanup"
-msgstr ""
-
 #: includes/Diagnostics.php:155
 msgid "The private random witness was written, read and removed successfully."
 msgstr ""
@@ -2593,9 +2590,6 @@ msgid "The FileWarden storage directory is a symbolic link. Use a regular direct
 msgstr ""
 
 #: includes/ManagedStorage.php:40
-msgid "PHP cannot create or write the FileWarden storage directory. Check the owner and permissions of wp-content and filewarden-storage with your host."
-msgstr ""
-
 #: includes/Notice.php:30
 msgid "Attention required"
 msgstr ""
@@ -4998,4 +4992,424 @@ msgstr ""
 
 msgctxt "Setup wizard"
 msgid "Completed step"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Check again"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Check the highlighted section below. Your choices are still available."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Checking database prerequisites…"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Configuration could not be applied"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Could not verify the database prerequisites. Check your connection and try again."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Database prerequisites"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Database prerequisites verified"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Needs attention"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Open Diagnostics"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The server response could not be verified. Your choices are still available."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden needs its database tables to be present and use InnoDB. Open Diagnostics to verify them."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Database · FileWarden tables"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The server could not save the settings. Run Diagnostics before trying again."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden needs a WordPress options table using InnoDB to save these settings. Open Diagnostics to check the database."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Database · WordPress options"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Select FileWarden WordPress as the installation mode."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Choose a storage location."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Finish the backup, restore or database maintenance before applying your settings again."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Confirm that you want to allow additional file types."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden could not confirm through HTTPS that the storage directory is inaccessible from the Internet. Check the site HTTPS configuration and the server rules for this directory."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The managed storage directory is invalid. Ask your host to check its location and make sure it is a regular directory."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The encryption key could not be verified. Run Diagnostics and check your WordPress backup before changing the storage."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "HTTPS check inconclusive"
+msgstr ""
+
+msgid "The next screen lets you review the affected tables before confirming any conversion."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "FileWarden reviews the WordPress options, posts and postmeta tables. Only the tables among these three that still use MyISAM will be converted."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "The WordPress options table must use InnoDB before FileWarden can save these settings. Review the conversion here to continue."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Resume the WordPress table conversion, then check the database again."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "A WordPress table conversion is pending. Open Diagnostics before continuing."
+msgstr ""
+
+msgid "WordPress could not read the required table metadata. Ask your host to check access to the WordPress database."
+msgstr ""
+
+msgid "A WordPress table uses an engine that the guided converter cannot handle. Ask your host to review its engine."
+msgstr ""
+
+msgid "A WordPress table exceeds the guided conversion limits. Ask your host to convert the affected tables during maintenance."
+msgstr ""
+
+msgid "The database denied access to the required table locks. Ask your host to check the LOCK TABLES and SELECT privileges for the WordPress database account, or to perform the conversion."
+msgstr ""
+
+msgid "The database did not grant the locks in time. Keep maintenance active, stop other writers and check again when the database is idle."
+msgstr ""
+
+msgid "The database could not lock the WordPress tables. Ask your host to check why locking is unavailable."
+msgstr ""
+
+msgid "The database denied permission to convert a WordPress table. Keep maintenance active and ask your host to check the ALTER privilege."
+msgstr ""
+
+msgid "The database rejected the table conversion. Keep maintenance active and ask your host to check the database error."
+msgstr ""
+
+msgid "There is not enough measured space on the database server. Ask your host to free space or perform the conversion."
+msgstr ""
+
+msgid "Confirm that your host has checked database disk space before starting the conversion."
+msgstr ""
+
+msgid "Another administrator owns the pending conversion. Ask them to resume it before trying again."
+msgstr ""
+
+msgid "The conversion review has expired or the tables have changed. Check the prerequisites again before confirming."
+msgstr ""
+
+msgid "The table contents changed during maintenance. Keep the site in maintenance and ask your host to review the database before continuing."
+msgstr ""
+
+msgid "The conversion prerequisites could not be verified. Share this reference with your host if the check fails again."
+msgstr ""
+
+msgid "The server did not return a readable response to the prerequisite check. Try again, then share this reference with your host if it persists."
+msgstr ""
+
+msgid "The server refused the request. Reload the page after signing in again. If it persists, ask your host to check the request filtering rules."
+msgstr ""
+
+msgid "Prerequisite check blocked"
+msgstr ""
+
+msgid "Conversion interrupted"
+msgstr ""
+
+msgid "WordPress options table converted and verified"
+msgstr ""
+
+msgid "WordPress options conversion pending"
+msgstr ""
+
+msgid "Resume the options conversion in the setup wizard before preparing the restoration tables."
+msgstr ""
+
+msgid "Open the setup wizard"
+msgstr ""
+
+msgid "A different WordPress table conversion is pending. Resume it from its original screen before starting another conversion."
+msgstr ""
+
+msgid "FileWarden restoration is blocked until the WordPress options, posts and postmeta tables all use InnoDB."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "This step converts only the WordPress options table so FileWarden can save its settings. Diagnostics checks the tables required for restoration."
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "Convert / resume the options table"
+msgstr ""
+
+msgctxt "Setup wizard"
+msgid "WordPress options table verified."
+msgstr ""
+
+msgid "WordPress table converted and verified"
+msgstr ""
+
+msgid "WordPress table conversion pending"
+msgstr ""
+
+msgid "Run the Diagnostic and resume the selected table."
+msgstr ""
+
+msgid "Open Diagnostic"
+msgstr ""
+
+msgid "FileWarden checks and converts the selected table only."
+msgstr ""
+
+msgid "Confirm table conversion"
+msgstr ""
+
+msgid "The selected table was verified as InnoDB."
+msgstr ""
+
+msgid "A database repair or table conversion is pending. Resume it from its original screen."
+msgstr ""
+
+msgid "Running the diagnostic makes no database repairs. Table conversion requires a separate confirmation."
+msgstr ""
+
+msgid "Resume conversion"
+msgstr ""
+
+msgid "Resume the pending conversion in Storage and security"
+msgstr ""
+
+msgid "A conversion is pending. Resume it before starting another table."
+msgstr ""
+
+msgid "The %s table was verified as InnoDB."
+msgstr ""
+
+msgid "Eligible for review"
+msgstr ""
+
+msgid "Exceeds the guided conversion limit of 200,000 rows or 64 MiB. Ask your host to convert this table during maintenance."
+msgstr ""
+
+msgid "Eligibility could not be verified."
+msgstr ""
+
+msgid "Conversion pending"
+msgstr ""
+
+msgid "The table exceeds the advanced limits. Ask your host to convert it during maintenance."
+msgstr ""
+
+msgid "FileWarden cannot verify the customized postmeta structure. Ask your host to review the conversion."
+msgstr ""
+
+msgid "The server task is unavailable. Configure the FileWarden WP-CLI task or ask your host for help."
+msgstr ""
+
+msgid "An advanced postmeta conversion is already queued or running."
+msgstr ""
+
+msgid "The WordPress options table must use InnoDB before an advanced conversion can be scheduled."
+msgstr ""
+
+msgid "The current postmeta state does not require the advanced converter. Run Diagnostic again."
+msgstr ""
+
+msgid "Confirm the backup, maintenance and the higher conversion limits before scheduling."
+msgstr ""
+
+msgid "The request expired before the conversion started. Check the prerequisites and confirm again during maintenance."
+msgstr ""
+
+msgid "The server stopped before verification finished. Keep maintenance active and check the table before confirming recovery. If your host limits request duration, use WP-CLI or contact your host."
+msgstr ""
+
+msgid "FileWarden restoration remains blocked until the advanced postmeta conversion is verified."
+msgstr ""
+
+msgid "Advanced postmeta conversion"
+msgstr ""
+
+msgid "Converting this WordPress table can temporarily block site access and uses additional database disk space. Keep maintenance active until the result is verified."
+msgstr ""
+
+msgid "Advanced limits are 1,000,000 rows and 512 MiB. FileWarden verifies the table contents before and after conversion."
+msgstr ""
+
+msgid "I confirm conversion beyond the guided size limit during this maintenance window."
+msgstr ""
+
+msgid "Convert postmeta to InnoDB"
+msgstr ""
+
+msgid "Prepare advanced conversion"
+msgstr ""
+
+msgid "Copy details for your host"
+msgstr ""
+
+msgid "Conversion details copied."
+msgstr ""
+
+msgid "Copy the selected text and share it with your host."
+msgstr ""
+
+msgid "Please review this WordPress postmeta table and plan its conversion from MyISAM to InnoDB during maintenance."
+msgstr ""
+
+msgid "Direct launch is disabled. Run this WP-CLI command from the WordPress directory, then rerun Diagnostic. Run the command again after confirmation."
+msgstr ""
+
+msgid "Observed size: %1$s rows, %2$s MiB including indexes."
+msgstr ""
+
+msgid "Guided row limit exceeded (200,000)."
+msgstr ""
+
+msgid "Guided size limit exceeded (64 MiB)."
+msgstr ""
+
+msgid "This table also exceeds the advanced conversion limits."
+msgstr ""
+
+msgid "Measured database disk space covers the current estimate (%s MiB)."
+msgstr ""
+
+msgid "Available database disk space could not be measured. Confirm at least %s MiB with your host."
+msgstr ""
+
+msgid "Checking the server and conversion prerequisites…"
+msgstr ""
+
+msgid "The conversion status could not be retrieved. Retry Diagnostic to check the latest result."
+msgstr ""
+
+msgid "Waiting for the server task. You can reopen Diagnostic to follow the conversion."
+msgstr ""
+
+msgid "The server is converting or verifying postmeta. Keep maintenance active."
+msgstr ""
+
+msgid "Conversion requires attention."
+msgstr ""
+
+msgid "Conversion verified. The postmeta table uses InnoDB."
+msgstr ""
+
+msgid "Site writes, other scheduled tasks and external database writers are stopped for maintenance."
+msgstr ""
+
+msgid "Starting the conversion on the server…"
+msgstr ""
+
+msgid "Direct launch was not confirmed. Run the WP-CLI command during this maintenance window to process the queued conversion."
+msgstr ""
+
+msgid "WordPress starts the conversion directly after confirmation. No scheduled task is required. Keep this tab open until the result is verified. If the connection drops, run Diagnostic again."
+msgstr ""
+
+msgid "After confirmation, run the WP-CLI command within three minutes unless it is already scheduled."
+msgstr ""
+
+msgid "Welcome to FileWarden"
+msgstr ""
+
+msgid "Set up your document library and choose your security settings. You can also start the wizard later from FileWarden settings."
+msgstr ""
+
+msgid "Set up FileWarden"
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "FileWarden is paused. SQLite is not supported. Use MySQL or MariaDB with InnoDB and named locks, then reactivate FileWarden."
+msgstr ""
+
+msgid "FileWarden is paused. Update to WordPress 6.8 or later and PHP 8.2 or later, then reactivate FileWarden."
+msgstr ""
+
+msgid "FileWarden is paused. Enable the PHP Fileinfo extension, then reactivate FileWarden."
+msgstr ""
+
+msgid "FileWarden could not initialize its tables. Check database permissions, named locks and InnoDB availability, then retry activation."
+msgstr ""
+
+msgid "PHP cannot create or write the FileWarden storage directory. Check permissions for the WordPress uploads directory with your host."
+msgstr ""
+
+msgid "Protected uploads: create, read and cleanup"
+msgstr ""
+
+msgid "Check free space and write quotas in WordPress uploads before resuming the copy."
+msgstr ""
+
+msgid "The storage identity is missing or does not match. Restore the matching folder and database together."
+msgstr ""
+
+msgid "Copy stopped. Keep the originals and database together. Check the key, file integrity and destination before resuming."
+msgstr ""
+
+msgid "Connection interrupted. Reload the page to check progress and resume."
+msgstr ""
+
+msgid "Copy verified. Reload the page and check your files. The originals have been retained."
+msgstr ""
+
+msgid "Move encrypted files to protected WordPress uploads"
+msgstr ""
+
+msgid "FileWarden copies encrypted files and backup jobs in batches, then switches storage after verification. Custom document folders stay in place. Keep the original folder protected."
+msgstr ""
+
+msgid "I have a verified backup of the database and files, enough space for a second copy, and have paused site writes."
+msgstr ""
+
+msgid "Copy and verify files"
+msgstr ""
+
+msgid "Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations."
 msgstr ""

@@ -20,7 +20,7 @@ final class ByteRange {
 	 * @return mixed Operation result.
 	 */
 	public static function parse( $header, $size ) {
-		if ( ! is_string( $header ) || $size < 1 || ! preg_match( '/^bytes=(\d*)-(\d*)$/D', $header, $matches ) || ( '' === $matches[1] && '' === $matches[2] ) ) {
+		if ( ! is_string( $header ) || strlen( $header ) > 128 || $size < 1 || ! preg_match( '/^bytes=(\d*)-(\d*)$/D', $header, $matches ) || ( '' === $matches[1] && '' === $matches[2] ) ) {
 			throw new \InvalidArgumentException( 'Unsatisfiable range.' );
 		}
 		if ( '' === $matches[1] ) {

@@ -30,7 +30,7 @@ $conversionAuditBefore=(int)$wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}
 foreach([$wpdb->options,$wpdb->posts,$wpdb->postmeta]as$table)fwu_assert(false!==$wpdb->query($wpdb->prepare('ALTER TABLE %i ENGINE=MyISAM',$table)),'Cannot set disposable MyISAM fixture');
 $r=WordPressTables::preflight();fwu_assert(count(array_filter($r['engines'],fn($e)=>$e==='myisam'))===3,'Preflight changed an engine');
 $remote=static fn($sql)=>'SELECT @@hostname'===$sql?"SELECT 'different-disposable-database-host'":$sql;add_filter('query',$remote);
-try{fwu_assert(!WordPressTables::preflight()['disk_measured'],'PHP disk was mistaken for a remote SQL disk');fwu_assert('Core table disk unknown.'===fwu_reject(fn()=>WordPressTables::step($r['reviewed_at'],$r['proof'],true,false),'Unmeasured SQL disk skipped explicit host confirmation'),'Wrong remote-capacity refusal');}finally{remove_filter('query',$remote);}
+try{fwu_assert(!WordPressTables::preflight()['disk_measured'],'PHP disk was mistaken for a remote SQL disk');fwu_assert('FWDB_DISK_UNKNOWN'===fwu_reject(fn()=>WordPressTables::step($r['reviewed_at'],$r['proof'],true,false),'Unmeasured SQL disk skipped explicit host confirmation'),'Wrong remote-capacity refusal');}finally{remove_filter('query',$remote);}
 fwu_reject(fn()=>WordPressTables::step($r['reviewed_at'],$r['proof'],false,true),'Missing maintenance/backup acknowledgment accepted');
 fwu_reject(fn()=>WordPressTables::step($r['reviewed_at'],'forged',true,true),'Forged conversion review accepted');
 $s=WordPressTables::step($r['reviewed_at'],$r['proof'],true,true);fwu_assert(!$s['done']&&$s['completed']===1,'Unbounded conversion step');

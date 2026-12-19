@@ -1,9 +1,9 @@
 === FileWarden ===
-Contributors: mikapst
+Contributors: mikatchu
 Tags: documents, file management, access control
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@ Private document management, inherited access rules and encrypted library migrat
 
 FileWarden provides a private document library and shortcode folder publication for single-site WordPress.
 
-* First-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
+* Optional first-install setup wizard, resumable from Storage and security. New objects in verified custom private folders are encrypted by default.
 * Nested folders, authorized search, sorting, rename and reviewed multi-selection actions.
 * Document details, optional private descriptions (400 characters), exact-content duplicate review and independent copies.
 * File and ancestor access rules applied together; public file rules never override a restricted folder. Administrator global reading does not grant modification rights.
@@ -23,19 +23,37 @@ FileWarden provides a private document library and shortcode folder publication 
 * Encrypted backup and migration with selective contents. No WordPress accounts, account passwords or source encryption keys are exported.
 * French and English interfaces, protected PDF/image previews and local PDF.js.
 
-The RC also corrects Office imports containing validated static SVG and WDP media. Standalone SVG imports, active scripts, macros and external Office relationships remain refused by default. RC3 adds temporary Send links and role/account library delegation. File version history, native editor widgets, delegated frontend uploads, multisite and external object storage are future scope.
+Office imports support validated static SVG and WDP media embedded in documents. Standalone SVG imports, active scripts, macros and external Office relationships remain refused by default. Share a file or text with Send, collect uploads with Receive and delegate access by role or user. File version history, native editor widgets, delegated frontend uploads, multisite and external object storage are future scope.
 
 == Installation ==
 
-1. Back up your preproduction site, database and storage keys independently.
+1. Test on a staging site first. Back up your database, stored files and encryption keys together, independently of FileWarden.
 2. Install the supplied ZIP through Plugins > Add New > Upload Plugin, or replace the existing plugin through WordPress.
-3. Open Settings > Storage and security, then Diagnostics. Verify actual hosting protection before using confidential documents.
+3. Activate FileWarden. On the Plugins screen, choose Set up FileWarden or Later. You can reopen setup from FileWarden > Settings > Storage and security. Run Diagnostic before storing confidential documents.
 4. Create a folder, import a test document and check access with a separate account.
 5. Use Publication to copy the generated shortcode into a WordPress Shortcode block or an Elementor Shortcode widget.
 
-PHP 8.2+, Fileinfo and a single-site WordPress 6.8+ installation are required. PHP Sodium is required for managed encrypted storage and portable backups. ZIP and DOM/XML support are required to inspect Office/archive files. Imagick is not required. See the included docs/setup.md, docs/deployment.md and docs/backup.md.
+Use single-site WordPress 6.8+, PHP 8.2+ with Fileinfo, and MySQL or MariaDB with InnoDB and named locks. We target MySQL 8.0+ and MariaDB 10.11+. SQLite is unsupported. If FileWarden is paused, check the Plugins screen for instructions. PHP Sodium is required for managed encrypted storage and portable backups. ZIP and DOM/XML support are required to inspect Office/archive files. Imagick is not required. Managed storage requires an HTTPS uploads URL and a web server that denies direct requests to the protected folder. The same check applies to the managed workspace for portable backups.
+
+== Privacy and external services ==
+
+Storage checks send anonymous HTTPS requests to the site's configured uploads URL, which may be on a separate media host. FileWarden uses temporary probe files for these checks. Configure private media delivery before importing documents.
+
+Optional notifications use WordPress mail or an HTTPS webhook endpoint selected by the administrator. Check the recipients, endpoint and their privacy terms before enabling delivery. The included PDF viewer runs locally.
+
+== Source code ==
+
+FileWarden source and guides: https://github.com/MikaPST/filewarden
+The viewer uses the local PDF.js 6.5.438 distribution from Mozilla. Upstream source: https://github.com/mozilla/pdf.js/tree/v6.5.438
+The packaged assets/pdfjs/README.md lists the distribution archive, integrity value and build files. See docs/LICENSING.md for component notices.
 
 == Frequently Asked Questions ==
+
+= How do I update a site with an existing managed library? =
+Keep the database, encryption keys and original files together. Pause writes, check free space for a second copy, and open Settings > Storage and security. If prompted, use Copy and verify files. Wait for verification, reload and test access before resuming writes. Keep the original folder protected. It is not kept in sync after migration. Custom document folders remain in place.
+
+= How do I change the interface language? =
+Choose Automatic, French or English under Settings > General. Automatic follows the site language. The directory package uses WordPress language packs. If the French pack is missing, English remains available. Check Dashboard > Updates for translations.
 
 = Are all storage modes encrypted at rest? =
 Managed storage encrypts documents and requires verified anonymous HTTPS denial. Custom storage outside the web root encrypts new files by default. Existing unencrypted files can be reviewed and converted in Settings. Portable backup packages are encrypted in both modes. A public Media Library source remains public after FileWarden imports a private copy.
@@ -47,12 +65,17 @@ No. Viewing and downloading share the read permission. Preview is not DRM.
 Restored content becomes private and reserved to administration, subject to the explicit global-read capability. No source user accounts or WordPress role privileges are created. Review the selected contents and destination before restoring.
 
 = Is the release production-certified? =
-No. Follow docs/checklist-stable.md. Automated checks do not replace hosting, security, accessibility and recovery acceptance. The owner's remote Plugin Check Performance GUI returned HTTP 400 with body 0; that observation is indeterminate, not a passing performance test. Local CLI results are tracked separately.
+No. Automated checks do not replace hosting, security, accessibility and recovery acceptance. Test on a staging site and verify that you can restore a backup before using confidential documents.
 
 = How do I report a security issue? =
-Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewarden/security/advisories/new . Do not post sensitive documents or exploitation details in a public issue. See SECURITY.md.
+Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewarden/security/advisories/new . Do not post sensitive documents or exploitation details in a public issue.
 
 == Changelog ==
+
+= 1.1.0 =
+* Verify database requirements in the setup wizard. Review and convert eligible WordPress tables individually in Diagnostic.
+* Move existing managed files into protected WordPress uploads with an administrator-confirmed, resumable copy and verification.
+* Improve activation checks, temporary sharing links, request validation, translation loading and page-specific scripts and styles.
 
 = 1.0.1 =
 * Library: accessible subfolder cards, a parent folder link, and faster folder listings and searches.
@@ -63,30 +86,13 @@ Use private GitHub vulnerability reporting at https://github.com/MikaPST/filewar
 = 1.0.0 =
 * First stable release based on RC5, with guided setup and encryption by default in custom private storage.
 
-= 1.0.0-rc.4 =
-* Receive document transfer and deletion controls, clearer receipts and consistent management dialogs.
-
-= 1.0.0-rc.3 =
-* Temporary document and text shares, individual and role-based delegation, folder permissions dialog and sign-in for anonymous empty-folder views.
-
-= 1.0.0-rc.2 =
-* Release Candidate: current documentation, stable checklist and metadata.
-* Restricted static SVG and bounded WDP support inside Office media paths, with security regressions.
-* No stable or publication approval implied. See docs/releases/v1.0.0-rc.2.md.
-
-= 0.1.19-beta.1 =
-* Plugin Check metadata, SQL and localization corrections; published Beta baseline.
-
-= 0.1.19-alpha.1 =
-* First public Alpha of the document library, publication, audit and encrypted migration features.
-
 == Upgrade Notice ==
+
+= 1.1.0 =
+Back up the database, keys and files together. Pause writes, allow space for a second copy, and complete any managed storage migration in Settings > Storage and security.
 
 = 1.0.1 =
 Back up the WordPress database and storage together before updating. This release improves Library navigation, previews and performance.
 
 = 1.0.0 =
 Back up the WordPress database and storage together. Existing RC5 settings and stored documents are retained.
-
-= 1.0.0-rc.2 =
-Preproduction candidate. Preserve storage and keys, back up independently and follow the included validation checklist. No document deletion on deactivation or uninstall.

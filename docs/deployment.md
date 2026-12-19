@@ -1,6 +1,6 @@
 # Mise à jour et déploiement
 
-Le code se trouve dans `wp-content/plugins/filewarden`. En mode géré, les documents persistants se trouvent séparément dans `wp-content/filewarden-storage` et leur clé dans la base. Les dossiers de la bibliothèque sont virtuels.
+Le code se trouve dans `wp-content/plugins/filewarden`. En mode géré, les documents persistants se trouvent séparément sous `filewarden/private` dans le dossier de téléversement effectif et leur clé dans la base. Pour une installation utilisant encore `wp-content/filewarden-storage`, suivre la [procédure de copie vérifiée](setup.md#mise-à-jour-dun-stockage-existant) avant de rouvrir le site. Les dossiers de la bibliothèque sont virtuels.
 
 ## Avant une mise à jour
 

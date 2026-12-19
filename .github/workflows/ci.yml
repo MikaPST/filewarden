@@ -106,12 +106,17 @@ jobs:
           wp plugin install plugin-check --version=2.2.0 --path=/tmp/fw-fresh
           wp --require=/tmp/fw-fresh/wp-content/plugins/plugin-check/cli.php plugin check filewarden --path=/tmp/fw-fresh --format=strict-json > build/plugin-check.json
           python3 tools/check-pcp-result.py build/plugin-check.json
+          version="$(sed -n 's/^ \* Version: //p' filewarden.php)"
+          php tools/build.php "v$version" --wordpress-org
+          wp plugin install "$GITHUB_WORKSPACE/build/wordpress-org/filewarden-$version.zip" --force --activate --path=/tmp/fw-fresh
+          wp --require=/tmp/fw-fresh/wp-content/plugins/plugin-check/cli.php plugin check filewarden --path=/tmp/fw-fresh --format=strict-json > build/plugin-check-directory.json
+          python3 tools/check-pcp-result.py build/plugin-check-directory.json
       - name: Preserve official Plugin Check report
         uses: actions/upload-artifact@v4
         if: always()
         with:
           name: plugin-check-report
-          path: build/plugin-check.json
+          path: build/plugin-check*.json
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
@@ -142,6 +147,7 @@ jobs:
           - {version: '1.0.0-rc.4', schema: '9'}
           - {version: '1.0.0-rc.5', schema: '9'}
           - {version: '1.0.0', schema: '9'}
+          - {version: '1.0.1', schema: '9'}
     services:
       mysql:
         image: mysql:8.0
@@ -205,11 +211,16 @@ jobs:
         shell: bash
         run: |
           mkdir -p /tmp/fw-wordpress/wp-content/mu-plugins
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=127.0.0.1' \
+            -addext 'subjectAltName=IP:127.0.0.1' -keyout "$RUNNER_TEMP/fw-uploads.key" -out "$RUNNER_TEMP/fw-uploads.crt"
+          python3 tests/ci-uploads.py "$RUNNER_TEMP/fw-uploads.crt" "$RUNNER_TEMP/fw-uploads.key" &
+          uploads_pid=$!
+          cp tests/ci-uploads.php /tmp/fw-wordpress/wp-content/mu-plugins/
           cp tests/corrections-http-fixture.php /tmp/fw-wordpress/wp-content/mu-plugins/filewarden-test-corrections.php
           cp tests/v16-http-fixture.php /tmp/fw-wordpress/wp-content/mu-plugins/filewarden-test-v16.php
           php -S 127.0.0.1:8080 -t /tmp/fw-wordpress > /tmp/fw-http.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid"' EXIT
+          trap 'kill "$server_pid" "$uploads_pid"' EXIT
           for attempt in {1..20}; do
             if curl --silent --fail http://127.0.0.1:8080/wp-login.php > /dev/null; then break; fi
             sleep 1
@@ -235,13 +246,15 @@ jobs:
           wp config set FILEWARDEN_STORAGE_VERIFIED true --raw --path=/tmp/fw-restore
           wp core install --path=/tmp/fw-restore --url=http://127.0.0.1:8081 --title=FileWarden --admin_user=fw_admin --admin_password=disposable-test-password --admin_email=admin@example.test --skip-email
           wp plugin install "$GITHUB_WORKSPACE/build/$(basename build/filewarden-*.zip)" --activate --path=/tmp/fw-restore
+          mkdir -p /tmp/fw-restore/wp-content/mu-plugins
+          cp tests/ci-uploads.php /tmp/fw-restore/wp-content/mu-plugins/
           FW_DOCUMENT_STAGE=restore wp eval-file "$GITHUB_WORKSPACE/tests/v19-document-integration.php" --path=/tmp/fw-restore
           wp eval-file "$GITHUB_WORKSPACE/tests/security-atomic-integration.php" --path=/tmp/fw-wordpress
           wp eval-file "$GITHUB_WORKSPACE/tests/security-http-setup.php" --path=/tmp/fw-wordpress
           FILEWARDEN_SECURITY_FIXTURE="$FILEWARDEN_ACCEPTANCE_DIR/security-http-fixture.json" python3 tests/security-http.py
       - name: Preserve the exact ZIP installed and tested
         uses: actions/upload-artifact@v4
-        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.0'
+        if: success() && matrix.wordpress == '6.8' && matrix.previous.version == '1.0.1'
         with:
           name: filewarden-tested-candidate
           path: build/filewarden-*.zip

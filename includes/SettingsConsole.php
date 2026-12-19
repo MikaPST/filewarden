@@ -175,7 +175,9 @@ final class SettingsConsole {
 			$message = __( 'Storage directory checks passed.', 'filewarden' );
 		} catch ( \Throwable $error ) {
 			$status  = str_contains( $error->getMessage(), 'verified' ) ? 'unverified' : 'critical';
-			$message = __( 'Storage protection could not be verified. File operations remain blocked. Check your hosting configuration.', 'filewarden' );
+			$message = $error instanceof StorageCheckFailed && 'migration' === $error->reason
+				? __( 'Your encrypted files need to be migrated. Open Storage and security to copy and verify them before resuming file operations.', 'filewarden' )
+				: ( $error instanceof StorageCheckFailed ? StorageMigrationConsole::message( $error ) : __( 'Storage protection could not be verified. File operations remain blocked. Check your hosting configuration.', 'filewarden' ) );
 		}
 		$database       = DatabaseUpgrade::status();
 		$pending        = (bool) get_option( DatabaseUpgrade::CHECKPOINT );
@@ -242,6 +244,7 @@ final class SettingsConsole {
 				echo '<p><a class="button fw-button-accent" href="' . esc_url( SetupWizard::url() ) . '"><span class="fw-action-icon fw-icon-rotate-ccw" aria-hidden="true"></span>' . esc_html_x( 'Relaunch setup wizard', 'Setup wizard', 'filewarden' ) . '</a></p>';
 				echo '<p>' . esc_html__( 'Documents are stored separately from the plugin. Storage operations remain blocked until protection is verified.', 'filewarden' ) . '</p><p>' . esc_html( $message ) . '</p>'; }
 			if ( 'storage' === $id ) {
+				StorageMigrationConsole::render( $service->storage );
 				self::import_panel();
 				submit_button( __( 'Save settings', 'filewarden' ), 'primary', 'save_storage', false );
 				AttemptSettings::panel();

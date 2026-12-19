@@ -306,7 +306,7 @@
 .fw-workspace .fw-audit-ip-settings>label{display:flex;align-items:flex-start;gap:9px}
 .fw-workspace .fw-audit-ip-settings>label input{flex:none;margin-top:3px}
 .fw-workspace .fw-diagnostic h2{display:flex;align-items:center;gap:9px}
-.fw-workspace .fw-diagnostic-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.fw-workspace .fw-diagnostic-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}
 .fw-workspace .fw-diagnostic-summary{padding:14px 16px;border-radius:8px}
 .fw-workspace .fw-diagnostic-good{color:#167348;background:#edf8f2}
 .fw-workspace .fw-diagnostic-blocked{color:var(--fw-action-danger);background:#fff1ef}
@@ -318,6 +318,23 @@
 .fw-workspace .fw-diagnostic-check>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .fw-workspace .fw-diagnostic-check p{font-size:12px;color:var(--fw-brand-slate);margin:7px 0}
 .fw-workspace .fw-diagnostic-check code{font-size:11px;overflow-wrap:anywhere}
+.fw-workspace .fw-diagnostic-repair{margin:8px 0 12px;padding:14px 16px;border:1px solid #dce4ee;border-inline-start:4px solid #3b556d;border-radius:8px;background:#f4f7fb}
+.fw-workspace .fw-diagnostic-repair-blocked{border-color:#e4b7b0;border-inline-start-color:#b42318;background:#fff4f2}
+.fw-workspace .fw-diagnostic-check>.fw-diagnostic-repair-actions{justify-content:flex-start;gap:12px;margin-top:8px}
+.fw-workspace .fw-diagnostic-table>.fw-diagnostic-repair-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;min-width:0;max-width:100%}
+.fw-workspace .fw-diagnostic-repair-actions:empty{display:none}
+.fw-workspace .fw-diagnostic-repair-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:782px){
+    .fw-workspace .fw-diagnostic-table>.fw-diagnostic-repair-actions{flex-basis:100%}
+    .fw-workspace .fw-diagnostic-repair-actions .button,.fw-workspace .fw-diagnostic-actions .button{width:100%;margin:0;white-space:normal;justify-content:center}
+}
+@media(max-width:782px),(pointer:coarse){.fw-workspace .fw-diagnostic-repair-actions .button{min-height:44px}}
+.fw-workspace .fw-diagnostic-tables{margin:12px 0 0;padding:0;list-style:none}
+.fw-workspace .fw-diagnostic-table{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px;margin:0 0 6px;border:1px solid var(--fw-line);border-radius:8px;background:var(--fw-brand-white)}
+.fw-workspace .fw-diagnostic-table p{margin-block:4px 0}
+.fw-workspace .fw-diagnostic-table .fw-diagnostic-table-limit{color:var(--fw-action-danger)}
+.fw-workspace .fw-diagnostic-table-panel{flex-basis:100%;min-width:0;margin:6px 0 0}
+.fw-workspace .fw-diagnostic-converted{font-weight:600}
 .fw-workspace .fw-diagnostic-report{margin-top:20px}
 .fw-workspace .fw-diagnostic-report>summary{cursor:pointer;color:var(--fw-brand-slate);font-size:12px}
 .fw-workspace .fw-diagnostic-report pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--fw-control-soft);border-radius:7px;font-size:11px}
@@ -386,8 +403,11 @@
 .fw-workspace [data-backup-restore-options]{margin:18px 0}
 .fw-workspace .fw-wp-conversion{padding:20px;border:1px solid var(--fw-line);border-radius:10px;margin:24px 0;background:var(--fw-control-soft)}
 .fw-workspace .fw-wp-conversion [data-wp-table-review]{margin:18px 0}
-.fw-workspace .fw-wp-conversion label{display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.65}
+.fw-workspace .fw-wp-conversion label:not([hidden]){display:flex;align-items:flex-start;gap:8px;margin:12px 0;line-height:1.65}
 .fw-workspace .fw-wp-conversion label input{margin:4px 0 0;flex:none;accent-color:var(--fw-brand-navy)}
+.fw-workspace .fw-table-error{margin:12px 0 0;padding:10px 12px;border-inline-start:4px solid #b42318;border-radius:7px;color:#8f2018;background:#fff4f2}
+.fw-workspace .fw-table-error :is(strong,span){display:block}
+.fw-workspace .fw-table-error code{display:inline-block;margin:6px 6px 0 0}
 .fw-workspace .fw-helper-highlight{outline:2px solid var(--fw-brand-navy);outline-offset:5px}
 .fw-workspace .fw-diagnostic-check>a{margin:10px 0;display:inline-flex}
 .fw-workspace .fw-trash-policy{font-size:12px;color:var(--fw-brand-slate);margin:-10px 0 20px}
@@ -853,3 +873,7 @@ body.fw-pointer-focus :is(.fw-workspace,.filewarden-admin) :is(input,textarea,se
 .fw-mail-preview {display:block;height:450px}
 .fw-example-action .dashicons {color:inherit}
 @media(max-width:900px){.fw-mail-layout{grid-template-columns:minmax(0,1fr)}}
+
+.fw-workspace .fw-postmeta-content textarea{display:block;width:100%;margin-top:8px;min-height:96px}
+.fw-workspace .fw-postmeta-progress:empty{display:none}
+.fw-workspace .fw-postmeta-progress{font-weight:600}

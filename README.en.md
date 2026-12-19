@@ -4,11 +4,11 @@
 <p align="center"><strong>Your files. Your control.</strong><br />Private document management and controlled folder publishing for WordPress.</p>
 
 <p align="center"><a href="README.md">Français</a> · <strong>English</strong><br />
-<a href="https://github.com/MikaPST/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.0.1.md">Validation report</a></p>
+<a href="https://github.com/MikaPST/filewarden/releases/latest">Download the stable release</a> · <a href="https://filewarden.org/docs/index.en.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Validation report</a></p>
 
 FileWarden is an open-source WordPress plugin for organizing private documents, publishing a folder on a page, sharing files through temporary links and collecting files from partners. The files stay on your server. You decide who can read them.
 
-**[Download the installable ZIP](https://github.com/MikaPST/filewarden/releases/latest)** · [What's new in 1.0.1](docs/releases/v1.0.1.md) · [Project guides](https://filewarden.org/docs/index.en.html)
+**[Download the installable ZIP](https://github.com/MikaPST/filewarden/releases/latest)** · [What's new in 1.1.0](docs/releases/v1.1.0.md) · [Project guides](https://filewarden.org/docs/index.en.html)
 
 ## What you can do
 
@@ -27,12 +27,14 @@ Open a full-size screenshot · [Document library](https://github.com/MikaPST/fil
 
 ## Install and configure
 
-1. Use a **single-site WordPress installation running 6.8 or later**, with **PHP 8.2 or later** and HTTPS. Download the installable ZIP above.
+1. Use **single-site WordPress 6.8 or later** over HTTPS. Check that you have **PHP 8.2 or later**, the Fileinfo extension and a MySQL or MariaDB database with InnoDB. SQLite is unsupported. Download the installable ZIP above.
 2. In **Plugins → Add Plugin → Upload Plugin**, select the ZIP, install it and activate FileWarden.
-3. In the setup wizard, select managed storage or a private directory outside the web root. Choose the features, permissions and notifications for your site. You can reopen the wizard under **FileWarden → Settings → Storage and security**.
+3. Under **Plugins**, choose **Set up FileWarden** or **Later**. In the wizard, select managed storage or a private directory outside the web root. Choose the features, permissions and notifications for your site. You can reopen the wizard under **FileWarden → Settings → Storage and security**.
 4. Check storage in **Diagnostics**. Upload a first document and open its page as an authorized user and then as a visitor to check the effective permissions.
 
-To **update** an installation, back up the database, storage directory and WordPress configuration together. Upload the official ZIP and confirm replacement of the installed plugin. [Installation guide](docs/setup.md) · [Deployment guide](docs/deployment.md)
+To **update** an installation, back up the database, storage directory and WordPress configuration together. Upload the official ZIP and confirm replacement of the installed plugin. If FileWarden detects the previous managed storage location, pause writes and allow room for a second copy. In **Settings → Storage and security**, start the copy and verification. Managed files remain unavailable until this completes. Documents in custom private folders stay in place.
+
+[Installation guide](docs/setup.md) · [Deployment guide](docs/deployment.md)
 
 ## Storage, permissions and backups
 

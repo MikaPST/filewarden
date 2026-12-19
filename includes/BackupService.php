@@ -307,7 +307,10 @@ final class BackupService {
 	 * @throws \RuntimeException If the operation cannot complete safely.
 	 */
 	private static function space( DocumentService $service, $required ) {
-		$free = disk_free_space( $service->storage->root() );
+		$free = disk_free_space( $service->storage->workspace() );
+		if ( $service->storage instanceof PrivateStorage ) {
+			$free = min( $free, disk_free_space( $service->storage->root() ) );
+		}
 		if ( false === $free ) {
 			throw new \RuntimeException( 'Backup free space unavailable.' );
 		}

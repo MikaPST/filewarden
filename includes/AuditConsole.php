@@ -352,6 +352,8 @@ final class AuditConsole {
 			'database_repair_requested'        => __( 'Database repair requested', 'filewarden' ),
 			'database_repaired'                => __( 'Database tables repaired and verified', 'filewarden' ),
 			'wordpress_tables_converted'       => __( 'WordPress restoration tables converted and verified', 'filewarden' ),
+			'wordpress_table_converted'        => __( 'WordPress table converted and verified', 'filewarden' ),
+			'wordpress_options_converted'      => __( 'WordPress options table converted and verified', 'filewarden' ),
 			'all_file_types_enabled'           => __( 'All file types enabled', 'filewarden' ),
 			'all_file_types_disabled'          => __( 'File type restrictions restored', 'filewarden' ),
 			'folder_policy_change_requested'   => __( 'Folder permission change requested', 'filewarden' ),

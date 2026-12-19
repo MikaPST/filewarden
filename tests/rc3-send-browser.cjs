@@ -5,6 +5,15 @@ const base = process.env.FILEWARDEN_URL;
 assert.equal(process.env.FILEWARDEN_TESTING, '1');
 assert.equal(new URL(base).hostname, '127.0.0.1');
 
+// WordPress distinguishes an unregistered menu from a forbidden registered menu on 7.2.
+async function assertAdminDenied(response) {
+    if (response.status() === 404) {
+        assert.match(await response.text(), /The requested page does not exist\./);
+    } else {
+        assert.equal(response.status(), 403);
+    }
+}
+
 (async () => {
     const browser = await chromium.launch();
     try {
@@ -176,7 +185,7 @@ assert.equal(new URL(base).hostname, '127.0.0.1');
         await deposit.locator('[type=submit]').click();
         await portal.waitForURL(/page=filewarden-library/);
         assert.equal(await portal.locator('select[name=folder]').count(), 0);
-        assert.equal((await member.request.get(consoleUrl)).status(), 403);
+        await assertAdminDenied(await member.request.get(consoleUrl));
         await grants.locator('[value=send]').check();
         await grants.locator('[name=save]').click();
         await portal.goto(consoleUrl);
@@ -243,7 +252,7 @@ assert.equal(new URL(base).hostname, '127.0.0.1');
         assert.equal((await visitor.request.get(memberLink)).status(), 404);
         await page.locator('[data-fw-grants] [name=remove]').click();
         assert.equal((await visitor.request.get(memberLink)).status(), 200);
-        assert.equal((await member.request.get(base+'/wp-admin/admin.php?page=filewarden-library')).status(), 403);
+        await assertAdminDenied(await member.request.get(base+'/wp-admin/admin.php?page=filewarden-library'));
         await member.close();
         await page.goto(base + '/wp-admin/admin.php?page=filewarden');
         const folderLink = page.getByRole('link', {name:/^RC3 shared/}).first();

@@ -21,6 +21,4 @@
         setTimeout(ready, Number(retry.dataset.retryAfter) * 1000);
         retry.addEventListener('click', () => location.assign(location.href));
     }
-    const textForm = document.querySelector('form[data-open-text]');
-    if (textForm && !document.prerendering) textForm.requestSubmit();
 })();

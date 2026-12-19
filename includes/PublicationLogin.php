@@ -90,13 +90,21 @@ final class PublicationLogin {
 	 * @param array        $input Submitted setting.
 	 * @param AuditService $audit Existing audit service.
 	 * @throws \DomainException For unauthorized writes.
+	 * @throws \InvalidArgumentException On a destination altered by sanitization.
 	 * Persistence and audit failures are propagated from the transaction.
 	 */
 	public static function save( array $input, AuditService $audit ) {
 		if ( ! current_user_can( 'filewarden_manage_settings' ) ) {
 			throw new \DomainException( 'Access denied.' );
 		}
-		$value      = self::validate( $input );
+		$value = self::validate( $input );
+		if ( 'custom' === $value['mode'] ) {
+			$url = sanitize_url( $value['url'], array( 'https', 'http' ) );
+			if ( $url !== $value['url'] ) {
+				throw new \InvalidArgumentException( 'Invalid login destination.' );
+			}
+			$value['url'] = $url;
+		}
 		$repository = new Repository();
 		$lock       = $repository->lock( 'access-rules' );
 		try {

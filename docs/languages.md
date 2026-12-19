@@ -6,6 +6,12 @@ Le choix de Réglages → Général concerne les textes produits par FileWarden 
 
 Après l’enregistrement, la redirection recharge PHP/JS/cadres avec le choix enregistré. Un test de changement de catalogue dans un même processus doit décharger réellement les traductions : un simple déchargement « reloadable » peut conserver les fichiers en mémoire dans WordPress récent.
 
+## Deux modes de distribution
+
+Le domaine `filewarden` utilise d’abord le paquet installé par WordPress dans `WP_LANG_DIR/plugins`. WordPress choisit le format natif `.l10n.php` ou `.mo`. À défaut, l’archive autonome contient les catalogues du projet. Sans catalogue exploitable, les chaînes sources et la langue déclarée reviennent à l’anglais. Le choix sauvegardé ne change pas. Une nouvelle requête prend en compte un paquet installé entre-temps. Aucun téléchargement n’est lancé par FileWarden.
+
+L’archive pour WordPress.org se construit avec `php tools/build.php vVERSION --wordpress-org` en remplaçant VERSION par la version du plugin. Elle ne contient aucun catalogue ni guide de développement. Vérifier les traductions sur translate.wordpress.org après admission et proposer le français à la validation communautaire. La présence ultérieure d’un paquet dépend du processus WordPress.org. Le ZIP autonome se construit sans le dernier argument.
+
 ## Maintenir une traduction
 
 ```sh
@@ -18,4 +24,4 @@ python3 tools/translation-catalogs.py --check
 
 Utiliser des chaînes littérales, commentaires de traduction, placeholders et pluriels natifs. Le JS reçoit ses textes localisés ; pas de labels anglais codés en dur. Le compilateur PO/MO de développement utilise Python standard, ne traduit pas automatiquement et n’ajoute pas de dépendance runtime. Le catalogue anglais est généré par identité.
 
-Toute nouvelle langue nécessite un catalogue relu, son endonyme et locale dans Language::LANGUAGES, son inclusion dans le ZIP et les vérifications, ainsi que ses pluriels/replis, retours à la ligne et, si nécessaire, le sens RTL. Aucun drapeau ou catalogue supplémentaire n’est ajouté par cette préparation RC.
+Pour étendre la liste des langues proposées, ajouter la locale et son endonyme dans Language::LANGUAGES, puis vérifier les pluriels, le repli, les retours à la ligne et le sens de lecture. Prévoir un catalogue relu pour le paquet autonome.

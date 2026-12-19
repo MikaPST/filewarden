@@ -11,11 +11,11 @@
 </p>
 
 <p align="center"><strong>Français</strong> · <a href="https://github.com/MikaPST/filewarden/blob/main/README.en.md">English</a><br />
-<a href="https://github.com/MikaPST/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.0.1.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
+<a href="https://github.com/MikaPST/filewarden/releases/latest">Télécharger la version stable</a> · <a href="https://filewarden.org/docs/index.html">Documentation</a> · <a href="docs/validation/v1.1.0.md">Rapport de tests</a> · <a href="https://github.com/MikaPST/filewarden/issues">Signaler un problème</a></p>
 
 FileWarden est une extension WordPress libre qui permet de classer des documents privés, de publier un dossier sur une page, d’envoyer un fichier par lien temporaire ou d’en recevoir d’un partenaire. Les fichiers sont hébergés sur votre serveur. Vous choisissez qui peut les consulter.
 
-**[Télécharger le ZIP installable](https://github.com/MikaPST/filewarden/releases/latest)** · [Évolutions de la 1.0.1](docs/releases/v1.0.1.md) · [Guides du projet](https://filewarden.org/docs/index.html)
+**[Télécharger le ZIP installable](https://github.com/MikaPST/filewarden/releases/latest)** · [Évolutions de la 1.1.0](docs/releases/v1.1.0.md) · [Guides du projet](https://filewarden.org/docs/index.html)
 
 ## Quatre usages
 
@@ -34,12 +34,14 @@ Voir les captures en grand · [Bibliothèque](https://github.com/MikaPST/filewar
 
 ## Installer et configurer
 
-1. Préparez un site **WordPress monosite 6.8 ou supérieur**, avec **PHP 8.2 ou supérieur** et HTTPS. Téléchargez le ZIP installable ci-dessus.
+1. Préparez un site **WordPress monosite 6.8 ou supérieur** sous HTTPS. Vérifiez que vous disposez de **PHP 8.2 ou supérieur**, du module Fileinfo et d’une base MySQL ou MariaDB avec InnoDB. SQLite n’est pas pris en charge. Téléchargez le ZIP installable ci-dessus.
 2. Dans **Extensions → Ajouter une extension → Téléverser une extension**, choisissez le ZIP, installez-le puis activez FileWarden.
-3. Dans l’assistant de première configuration, choisissez le stockage géré ou un dossier privé hors de la racine web. Sélectionnez les usages du site, les droits et les notifications. Vous pouvez relancer l’assistant depuis **FileWarden → Réglages → Stockage et sécurité**.
+3. Dans **Extensions**, sélectionnez **Configurer FileWarden** ou **Plus tard**. Dans l’assistant, choisissez le stockage géré ou un dossier privé hors de la racine web. Sélectionnez les usages du site, les droits et les notifications. Vous pouvez relancer l’assistant depuis **FileWarden → Réglages → Stockage et sécurité**.
 4. Vérifiez le stockage dans **Diagnostic**. Importez un premier fichier et ouvrez sa page avec un compte autorisé, puis comme visiteur, pour contrôler les droits appliqués.
 
-Pour **mettre à jour** une installation, sauvegardez ensemble la base, le stockage et la configuration WordPress. Téléversez ensuite le ZIP officiel et confirmez le remplacement de l’extension. [Guide d’installation](docs/setup.md) · [Guide de déploiement](docs/deployment.md)
+Pour **mettre à jour** une installation, sauvegardez ensemble la base, le stockage et la configuration WordPress. Téléversez ensuite le ZIP officiel et confirmez le remplacement de l’extension. Si FileWarden détecte l’ancien stockage géré, suspendez les écritures et prévoyez la place pour une seconde copie. Dans **Réglages → Stockage et sécurité**, lancez la copie et la vérification. Les fichiers gérés restent indisponibles jusqu’à la fin de cette opération. Les documents des dossiers privés personnalisés restent à leur emplacement.
+
+[Guide d’installation](docs/setup.md) · [Guide de déploiement](docs/deployment.md)
 
 ## Stockage, droits et sauvegardes
 

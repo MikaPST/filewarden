@@ -27,6 +27,29 @@ const {chromium} = require('playwright');
         await page.request.get(base+'/wp-login.php');
         await page.request.post(base+'/wp-login.php',{maxRedirects:0,form:{log:'fwadmin',pwd:'disposable-test-password',testcookie:'1'}});
         await page.goto(base+'/wp-admin/index.php');
+        assert.equal(new URL(page.url()).pathname,'/wp-admin/index.php');
+        assert.equal(await page.locator('#filewarden-setup-invitation').count(),0);
+        await page.goto(base+'/wp-admin/plugins.php');
+        await page.getByRole('button',{name:'Configurer FileWarden',exact:true}).click();
+        await page.waitForURL(/page=filewarden-setup/);
+        const cfg = await page.evaluate(() => window.fwSetup);
+        const draft = (data, nonce = cfg.nonce) => page.request.post(base+'/wp-admin/admin-ajax.php', {
+            form:{action:'filewarden_setup',nonce,op:'draft',data:JSON.stringify(data)}
+        });
+        assert.equal((await draft(cfg.initial, 'invalid')).status(), 403);
+        for (const invalid of [[],{...cfg.initial,mode:'false'},{...cfg.initial,step:-1},
+            {...cfg.initial,rights:{administrator:['unknown']}},{...cfg.initial,guard:{enabled:true,limit:[]}},
+            {...cfg.initial,path:'a'.repeat(4097)},{...cfg.initial,extra:'a'.repeat(262145)}]) {
+            assert.equal((await draft(invalid)).status(), 400);
+        }
+        const accepted = await draft({...cfg.initial, extra:'removed',verified:true,clearConfirmed:true,finalConfirmed:true});
+        assert.equal(accepted.status(),200);
+        assert.equal((await accepted.json()).success,true);
+        await page.reload();
+        const resumed = await page.evaluate(() => window.fwSetup.draft);
+        assert.equal(resumed.step,0);
+        for (const key of ['extra','verified','clearConfirmed','finalConfirmed']) assert.ok(!Object.hasOwn(resumed,key));
+        console.log('PASS draft nonce, JSON size, field schema and discarded authorizations.');
         page.on('response',async r=>{if(r.status()>=400&&r.url().includes('admin-ajax'))console.error('AJAX',r.status(),await r.text());});
         const act = async key => {
             await page.locator('[data-act="'+key+'"]').click({timeout:10000});

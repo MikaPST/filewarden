@@ -291,7 +291,7 @@ final class Notifications {
 		} catch ( \Throwable $error ) {
 			$ok = false;
 		}
-		set_transient( 'fw_notification_result_' . get_current_user_id(), $ok ? ( 'save' === $op ? 'saved' : 'tested' ) : 'failed', 60 );
+		set_transient( 'filewarden_notification_result_' . get_current_user_id(), $ok ? ( 'save' === $op ? 'saved' : 'tested' ) : 'failed', 60 );
 		wp_safe_redirect( admin_url( 'admin.php?page=filewarden-settings' . ( $design ? '&fw_notice_design=1' : '' ) . '#fw-settings-notifications' ) );
 		exit;
 	}

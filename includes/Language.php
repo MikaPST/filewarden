@@ -22,6 +22,12 @@ final class Language {
 		return array_merge( array( 'auto' ), array_keys( self::LANGUAGES ) );
 	}
 
+	/** Actual language loaded in the current request, including the English fallback.
+	 *
+	 * @var string|null
+	 */
+	private static $active;
+
 	/** Read a validated persistent choice.
 	 *
 	 * @return string Selected locale or auto.
@@ -37,7 +43,7 @@ final class Language {
 	 */
 	public static function locale() {
 		// WordPress may switch the request locale to the user's profile in administration.
-		return self::resolve( get_option( 'WPLANG', 'en_US' ), self::choice() );
+		return self::$active ?? self::resolve( get_option( 'WPLANG', 'en_US' ), self::choice() );
 	}
 
 	/** Resolve a choice against the supported catalogs, including regional variants.
@@ -69,22 +75,32 @@ final class Language {
 		return str_replace( '_', '-', self::locale() );
 	}
 
-	/** Redirect only FileWarden's catalog, including WordPress JIT loading.
+	/** Prefer installed language packs. Core chooses between PHP and MO files.
 	 *
 	 * @param string $file Requested translation file.
 	 * @param string $domain Translation domain.
 	 * @return string Translation file, unchanged for other plugins/core.
 	 */
 	public static function catalog( $file, $domain ) {
-		return 'filewarden' === $domain ? FILEWARDEN_PATH . 'languages/filewarden-' . self::locale() . '.mo' : $file;
+		if ( 'filewarden' !== $domain ) {
+			return $file;
+		}
+		$name = 'filewarden-' . self::locale();
+		$pack = WP_LANG_DIR . '/plugins/' . $name;
+		if ( is_readable( $pack . '.mo' ) || is_readable( $pack . '.l10n.php' ) ) {
+			return $pack . '.mo';
+		}
+		return FILEWARDEN_PATH . 'languages/' . $name . '.mo';
 	}
 
-	/** Register at init, before translating the plugin UI.
-	 */
+	/** Register at init, before translating the plugin UI. */
 	public static function register() {
+		self::$active = null;
 		add_filter( 'load_textdomain_mofile', array( self::class, 'catalog' ), 20, 2 );
-		add_filter( 'load_translation_file', array( self::class, 'catalog' ), 20, 2 );
-		// Explicit loading preserves the independent choice and bundled fallback outside the directory.
-		load_textdomain( 'filewarden', FILEWARDEN_PATH . 'languages/filewarden-' . self::locale() . '.mo' );
+		// Keep the request locale intact. Only the FileWarden catalog follows the site or explicit choice.
+		$catalog = self::catalog( '', 'filewarden' );
+		if ( ! load_textdomain( 'filewarden', $catalog ) ) {
+			self::$active = 'en_US';
+		}
 	}
 }

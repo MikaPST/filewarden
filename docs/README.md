@@ -1,6 +1,6 @@
 # Documentation FileWarden
 
-Pour utiliser l’extension, consultez la documentation officielle en [français](https://filewarden.org/docs/index.html) ou en [anglais](https://filewarden.org/docs/index.en.html). Les rapports de validation sont disponibles pour [la version 1.0.1](validation/v1.0.1.md) et [la version 1.0.0](validation/v1.0.0.md).
+Pour utiliser l’extension, consultez la documentation officielle en [français](https://filewarden.org/docs/index.html) ou en [anglais](https://filewarden.org/docs/index.en.html). Les rapports de validation sont disponibles pour [la version 1.1.0](validation/v1.1.0.md), [la version 1.0.1](validation/v1.0.1.md) et [la version 1.0.0](validation/v1.0.0.md).
 
 ## Utiliser FileWarden
 

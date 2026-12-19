@@ -71,7 +71,7 @@ final class AdminBrand {
 	/** Preserve the outline and use WordPress's native menu-state colors. */
 	public static function menu_style() {
 		$icon = plugins_url( 'assets/branding/filewarden-menu-bouclier-cadenas.svg', FILEWARDEN_PATH . 'filewarden.php' );
-		echo '<style>#adminmenu #toplevel_page_filewarden .wp-menu-image:before{content:"";display:inline-block;width:20px;height:20px;padding:0;margin-top:7px;background:currentColor;mask:url("' . esc_url( $icon ) . '") center/contain no-repeat;-webkit-mask:url("' . esc_url( $icon ) . '") center/contain no-repeat}</style>';
+		wp_add_inline_style( 'admin-menu', '#adminmenu #toplevel_page_filewarden .wp-menu-image:before{content:"";display:inline-block;width:20px;height:20px;padding:0;margin-top:7px;background:currentColor;mask:url("' . esc_url( $icon ) . '") center/contain no-repeat;-webkit-mask:url("' . esc_url( $icon ) . '") center/contain no-repeat}' );
 	}
 
 	/** Render the shared header.

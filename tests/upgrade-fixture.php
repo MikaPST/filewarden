@@ -24,9 +24,9 @@ if ( 'before' === getenv( 'FILEWARDEN_UPGRADE_STAGE' ) ) {
     $temp = tempnam( sys_get_temp_dir(), 'fw-upgrade-' ); file_put_contents( $temp, $bytes );
     $uuid = wp_generate_uuid4();
     $repo->insert( 'documents', array( 'uuid' => $uuid, 'folder_id' => $folder, 'name' => 'upgrade-fixture.pdf', 'storage_key' => $storage->put( $temp, strlen( $bytes ) ), 'mime' => 'application/pdf', 'size' => strlen( $bytes ), 'sha256' => hash( 'sha256', $bytes ), 'policy' => array( 'type' => 'inherit' ) ) );
-    if ( '1.0.0-rc.5' === FILEWARDEN_VERSION ) {
+    if ( version_compare( FILEWARDEN_VERSION, '1.0.0-rc.5', '>=' ) ) {
         $row = $repo->document( $uuid );
-        if ( ! str_ends_with( $storage->path( $row['storage_key'] ), '.bin' ) ) { throw new RuntimeException( 'RC5 upgrade fixture must use encrypted custom storage.' ); }
+        if ( ! str_ends_with( $storage->path( $row['storage_key'] ), '.bin' ) ) { throw new RuntimeException( 'The upgrade fixture must use encrypted custom storage from RC5 onwards.' ); }
     }
     unlink( $temp );
     $service->audit->record('upgrade_history_fixture');

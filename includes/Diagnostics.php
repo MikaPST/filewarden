@@ -94,8 +94,11 @@ final class Diagnostics {
 			throw new \DomainException( 'Access denied.' );
 		}
 		global $wpdb;
-		$checks = array();
-		$add    = static function ( $id, $group, $label, $state, $message, $reference = '' ) use ( &$checks ) {
+		$advanced     = PostmetaConversion::blocks();
+		$checkpoint   = get_option( WordPressTables::CHECKPOINT );
+		$verification = is_array( $checkpoint ) && WordPressTables::ADVANCED_POSTMETA === WordPressTables::checkpoint_scope( $checkpoint );
+		$checks       = array();
+		$add          = static function ( $id, $group, $label, $state, $message, $reference = '' ) use ( &$checks ) {
 			$check = array(
 				'id'        => $id,
 				'group'     => $group,
@@ -147,26 +150,33 @@ final class Diagnostics {
 		$writable = false;
 		if ( $root ) {
 			try {
-				$writable = self::witness( $root );
+				$writable = self::witness( $service->storage->workspace() );
 			} catch ( \Throwable $error ) {
 				$writable = false;
 			}
 		}
-		$add( 'write', 'storage', __( 'Private create, read and cleanup', 'filewarden' ), $root ? ( $writable ? 'good' : 'blocked' ) : 'unknown', $writable ? __( 'The private random witness was written, read and removed successfully.', 'filewarden' ) : __( 'The private write/read/cleanup check did not complete. Ask your host to check permissions and quotas.', 'filewarden' ), $writable ? '' : 'FWB_STORAGE_WRITE' );
+		$add( 'write', 'storage', __( 'Protected uploads: create, read and cleanup', 'filewarden' ), $root ? ( $writable ? 'good' : 'blocked' ) : 'unknown', $writable ? __( 'The private random witness was written, read and removed successfully.', 'filewarden' ) : __( 'The private write/read/cleanup check did not complete. Ask your host to check permissions and quotas.', 'filewarden' ), $writable ? '' : 'FWB_STORAGE_WRITE' );
 		foreach ( array(
 			'plugin_tables' => array( __( 'FileWarden tables', 'filewarden' ), array( $wpdb->prefix . 'filewarden_documents', $wpdb->prefix . 'filewarden_folders', $wpdb->prefix . 'filewarden_audit_logs' ) ),
 			'wp_tables'     => array( __( 'WordPress restoration tables', 'filewarden' ), array( $wpdb->options, $wpdb->posts, $wpdb->postmeta ) ),
 		) as $id => $item ) {
-			$state   = self::tables( $item[1] );
+			$state   = 'wp_tables' === $id && ( $advanced || $verification ) ? 'blocked' : self::tables( $item[1] );
 			$message = match ( $state ) {
 				'good' => __( 'All required tables were found and use InnoDB.', 'filewarden' ),
-				'blocked' => __( 'At least one required table is nontransactional. No automatic conversion was performed.', 'filewarden' ),
+				'blocked' => 'wp_tables' === $id
+					? ( $advanced || $verification
+						? __( 'FileWarden restoration remains blocked until the advanced postmeta conversion is verified.', 'filewarden' )
+						: __( 'FileWarden restoration is blocked until the WordPress options, posts and postmeta tables all use InnoDB.', 'filewarden' ) )
+					: __( 'At least one required table is nontransactional. No automatic conversion was performed.', 'filewarden' ),
 				default => __( 'The required tables or their engines could not be verified.', 'filewarden' ),
 			};
 			$add( $id, 'database', $item[0], $state, $message, 'good' === $state ? '' : 'FWB_DATABASE' );
 		}
 		$lock = null;
 		try {
+			if ( $advanced ) {
+				throw new \RuntimeException( 'Document is busy.' );
+			}
 			$lock = $service->repository->lock( 'diagnostic-metadata' );
 			BackupManifest::capture();
 			$add( 'manifest', 'database', __( 'Backup metadata consistency', 'filewarden' ), 'good', __( 'The library metadata passed the backup schema and size checks without creating an archive.', 'filewarden' ) );
@@ -187,16 +197,16 @@ final class Diagnostics {
 		/* translators: %s: effective PHP upload limit. */
 		$add( 'upload', 'capacity', __( 'Restoration upload limit', 'filewarden' ), wp_max_upload_size() > 0 ? 'good' : 'blocked', sprintf( __( '%s per uploaded backup. This limit does not apply to creating an export.', 'filewarden' ), size_format( wp_max_upload_size() ) ) );
 		$barrier = (bool) get_option( BackupJobs::BARRIER );
-		$repair  = (bool) get_option( DatabaseUpgrade::CHECKPOINT ) || (bool) get_option( WordPressTables::CHECKPOINT );
-		$add( 'jobs', 'jobs', __( 'Library write availability', 'filewarden' ), $barrier || $repair ? 'unknown' : 'good', $barrier ? __( 'A backup or restoration holds the write barrier. Resume or cancel that task from Backup and migration.', 'filewarden' ) : ( $repair ? __( 'A database repair is pending. Review Storage and security.', 'filewarden' ) : __( 'No FileWarden backup or repair barrier is active.', 'filewarden' ) ) );
+		$repair  = (bool) get_option( DatabaseUpgrade::CHECKPOINT ) || (bool) $checkpoint || $advanced;
+		$add( 'jobs', 'jobs', __( 'Library write availability', 'filewarden' ), $barrier || $repair ? 'unknown' : 'good', $barrier ? __( 'A backup or restoration holds the write barrier. Resume or cancel that task from Backup and migration.', 'filewarden' ) : ( $repair ? __( 'A database repair or table conversion is pending. Resume it from its original screen.', 'filewarden' ) : __( 'No FileWarden backup or repair barrier is active.', 'filewarden' ) ) );
 		return array(
-			'format'         => 1,
-			'checked_at_UTC' => gmdate( 'c' ),
-			'plugin'         => array(
+			'format'           => 1,
+			'checked_at_UTC'   => gmdate( 'c' ),
+			'plugin'           => array(
 				'version' => FILEWARDEN_VERSION,
 				'schema'  => (string) get_option( 'filewarden_schema' ),
 			),
-			'environment'    => array(
+			'environment'      => array(
 				'native_sodium'        => CryptoSupport::native(),
 				'php'                  => PHP_VERSION,
 				'wordpress'            => sanitize_text_field( get_bloginfo( 'version' ) ),
@@ -204,7 +214,8 @@ final class Diagnostics {
 				'execution_seconds'    => (int) ini_get( 'max_execution_time' ),
 				'restore_upload_bytes' => wp_max_upload_size(),
 			),
-			'checks'         => $checks,
+			'checks'           => $checks,
+			'wordpress_tables' => WordPressTables::diagnostic_status(),
 		);
 	}
 }
